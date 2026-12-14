@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_low_reset_36d_v1,5,full,base,0.20387526165904735,0.1958261607818681,-0.1432660220049662
+
+global_etf_low_reset_36d_v1,4,full,base,0.2057629590594674,0.19763339208743047,-0.14457940912192468
+

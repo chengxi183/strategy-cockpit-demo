@@ -1,0 +1,86 @@
+{
+  "strategy_version": "us_minimum_vol_style_gate_v1",
+  "registered_on": "2026-12-02",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 187825.5451718499,
+      "units": 3412900.0,
+      "holding": 1,
+      "nav": 5382259.192196481
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 156926.64875548007,
+      "units": 3483500.0,
+      "holding": 1,
+      "nav": 5458813.492615629
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "us_minimum_vol_style_gate_v1",
+    "assets": [
+      "159915.SZ",
+      "159949.SZ",
+      "513500.SH",
+      "511010.SH",
+      "511260.SH"
+    ],
+    "us_symbols": [
+      "usmv",
+      "spy"
+    ],
+    "index_symbols": [],
+    "method": "quality",
+    "signal_kind": "diversification",
+    "initial_cash_cny": 1000000.0,
+    "description": "USMV 与 SPY 对数净值比低于其过去 120 个美股交易日均值时，从创业板 ETF、创业板50 ETF、标普500 ETF 中选 120 日收益最高的一只。其他时段在两只国债 ETF 的正动量标的中轮换。",
+    "execution": "月末最后一个A 股交易日复查。 收盘确定目标，下一交易日开盘模拟成交，持有一只 ETF 或现金。标的须具有效报价和 20 日平均成交额至少 2,000 万元。按前收上浮 5% 或 4% 限价、100 份整手、佣金万 0.5（每单最低 5 元）、单边万 5 滑点和 2% ADV20 容量撮合。境外使用早于 A 股信号日期的美股收盘，现金收益为零。",
+    "signal_parameters": {
+      "risk": [
+        "159915.SZ",
+        "159949.SZ",
+        "513500.SH"
+      ],
+      "defense": [
+        "511010.SH",
+        "511260.SH"
+      ],
+      "signal": "usmv/spy:zdown",
+      "window": 120,
+      "clock": "month",
+      "offset": 0,
+      "active_defense": true,
+      "positive_risk": false
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/收益机制分散研究_20261202/预登记.md": "a998ccc50816adb20aae956a67f3ddb24c7631b71c4b61289b30957327ea61c3",
+    "开发中策略/收益机制分散研究_20261202/冻结前选择.md": "385a3bc3c99a66dc768802aa496051412fc8607e9015c36147b2795b1641d65e",
+    "开发中策略/收益机制分散研究_20261202/etf_scan.py": "4456b7823ce4294b20adebb9b100145a9ce24d7d3665b9a9cfa17007ec4636f4",
+    "开发中策略/收益机制分散研究_20261202/etf_review.py": "778a8361f199e66c36c02d3db34e986ca25fc2a93b5474b64066ff24ee365070",
+    "开发中策略/收益机制分散研究_20261202/final_candidates.py": "b4c2a9d256d38df5e85a0e3fb12a455ddba59c907b8b357be9c33c2ab87ff55c",
+    "策略研究流水线_本地版/etf_diversification.py": "f76d9189eb64e267d32094f9d8134f1c9ec7c19579a42827d824d545aa908119",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/us_minimum_vol_style_gate_v1/历史账户.csv": "15b29c16566703a3652b88b33aa1816cc5215b38679d1805066bd529b3d80eae",
+    "策略研究流水线_本地版/strategies/us_minimum_vol_style_gate_v1/历史净值.csv": "e13294692eaf7d6467d340cc47f5f08270d727b5668bafb3422f6f1cb0160777",
+    "策略研究流水线_本地版/strategies/us_minimum_vol_style_gate_v1/历史逐笔.csv": "0198f87a26c6661b039d1d14e466726cbbb89ea5feb0221634ffb34398295b4c",
+    "策略研究流水线_本地版/strategies/us_minimum_vol_style_gate_v1/historical_state.json": "f9ace063702dc650abbe419a6b4205d11270019a798af5cf600506cc36dcf92e",
+    "策略研究流水线_本地版/strategies/us_minimum_vol_style_gate_v1/profile.json": "99b0ebdbfc9a265d0d9bf0f2d5e158ec08292e7bc54654a1c41ee96dea5e778d",
+    "策略研究流水线_本地版/strategies/us_minimum_vol_style_gate_v1/历史评审.md": "6fa1c6715a3913beee1faf6f1bb0b6bd8f5eaa0146c27c4d0a3bc0ab9d892814"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

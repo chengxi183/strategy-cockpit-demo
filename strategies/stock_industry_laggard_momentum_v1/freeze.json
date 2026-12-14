@@ -1,0 +1,83 @@
+{
+  "strategy_version": "stock_industry_laggard_momentum_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 5273545.0151038,
+      "nav": 5273545.0151038,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 5589130.43582371,
+      "nav": 5589130.43582371,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "factor": "sector_leader_early",
+    "window": 80,
+    "pool": "small",
+    "weight": 0.4,
+    "style": "plain",
+    "gate": "season",
+    "step": 12,
+    "seats": 6,
+    "cap": 0.94,
+    "phase": 0,
+    "market_cap_cny": [
+      1000000000.0,
+      8000000000.0
+    ],
+    "minimum_adv": 15000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "选择市值 10–80 亿元且20日平均成交额至少 1500 万元的合格 A 股。每 12 个交易日收盘更新，最多 6 席，目标仓位 94%。2、3、5、7、8、10、11 月可开新仓。旧仓按同一时钟退出，卖出受阻则续挂。次日开盘以除权参考前收上浮5%或4%为买入保护，整百股，单票上限2% ADV20。双向佣金万3且每单最低5元，单边滑点万5，卖出按当时印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股趋势机制_20261204/预登记.md": "d5d6a25365cf6db3721a0b71b5da45239860f50476e9bb8c2be00e199463ceeb",
+    "开发中策略/A股个股趋势机制_20261204/持仓补充预登记.md": "3166ab8f0ab09118bf7be30563f742506ba26f6c8d540cf8a9cdcc440c99fb0e",
+    "开发中策略/A股个股趋势机制_20261204/趋势排序预登记.md": "e5c46685b6869e77bf060a6b4467934b056a12e77ccf0f4726e94edee91b0194",
+    "开发中策略/A股个股趋势机制_20261204/scan.py": "c5ba601624176bfacf99c0c48a78eca8bc68e2d0b8a8976e7fbd5d80cb4f0c28",
+    "开发中策略/A股个股趋势机制_20261204/holding.py": "efdc17c4136190b014f9a5d0d9425766b8c86bb3cbf6517e104b84739da56b1b",
+    "开发中策略/A股个股趋势机制_20261204/confirmation.py": "5c9e3ffdc337699366de5f2abb1f39551047ea7a6706449ebfae5addf82431e8",
+    "开发中策略/A股个股趋势机制_20261204/trend_rules.py": "79c188dbff3d5aed33d29560c01fd2388702bd0f7d36378b5faeb0aee56cad74",
+    "开发中策略/A股个股趋势机制_20261204/verify_trends.py": "bdad09fee4b1de5ad8b5bf44f287b1d72c83cee83604234a8d8f559efe5de45d",
+    "开发中策略/A股个股趋势机制_20261204/冻结复核.csv": "e77a6ac4d7e93297ba647c1c6d0673be42f89f1f016d9cc9e631c8e29f93f47d",
+    "开发中策略/A股个股趋势机制_20261204/冻结数据审计.json": "08cdd97cc61a4e3c0dd8d5d3f5ee14b96d1da828b36183a8fe404dddeda28c9b",
+    "开发中策略/A股个股趋势机制_20261204/同批历史相关.csv": "3d8f05f28e367a4d32c70bfb16645cd566dd22cc128126dba858b3c8ac53152a",
+    "开发中策略/A股个股趋势机制_20261204/共同信号选股.csv": "2b12f655a52cc46eac63bec35d2dbb3923fa556c76fe9f623d282d2e384df45a",
+    "开发中策略/A股个股趋势机制_20261204/hold_sector_qualified.csv": "0cdd190fa6c691890c15e085c202bc1051c7c551c4b1e239daabe19a372f52cc",
+    "策略研究流水线_本地版/stock_trend_mechanisms_forward.py": "8156e75824b1799bac08278df6216a205fd3fa324479904f41fafe6826977b12",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/strategies/stock_industry_laggard_momentum_v1/历史账户.csv": "27a93bcf362333940c9b8c8260b8c9f26fc2eb4be063ecca69ba03f9ea31c097",
+    "策略研究流水线_本地版/strategies/stock_industry_laggard_momentum_v1/历史净值.csv": "18d68936d87aed325caeb7fe036994d40023fc54c2cfc15869203aec598cb2c9",
+    "策略研究流水线_本地版/strategies/stock_industry_laggard_momentum_v1/历史逐笔.csv": "5043010d89a296123bb37d52213ebcc181728e8826f04c2a21b2cef064f02b78",
+    "策略研究流水线_本地版/strategies/stock_industry_laggard_momentum_v1/historical_state.json": "b75dd470360aed227cd21b242dc97a9b698e094ddf38d8e8987461fe5e79bee0",
+    "策略研究流水线_本地版/strategies/stock_industry_laggard_momentum_v1/profile.json": "af1b44eec060c43ac2f299a2c7b7d53943b6516051e7fd3043aeedc6d4920c9e",
+    "策略研究流水线_本地版/strategies/stock_industry_laggard_momentum_v1/历史评审.md": "58c09c037816f594a56e6dfbafefb6bd230be3611bab90a70c796e419ef001a0"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

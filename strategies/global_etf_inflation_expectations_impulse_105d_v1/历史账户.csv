@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_inflation_expectations_impulse_105d_v1,5,full,base,0.24127161013968568,0.23160955196307476,-0.16808231940393326
+
+global_etf_inflation_expectations_impulse_105d_v1,4,full,base,0.24367459319067653,0.2339075457601969,-0.16957207404696284
+

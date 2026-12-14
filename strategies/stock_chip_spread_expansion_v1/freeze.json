@@ -1,0 +1,75 @@
+{
+  "strategy_version": "stock_chip_spread_expansion_v1",
+  "registered_on": "2026-12-02",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 8147151.70480963,
+      "nav": 8147151.70480963,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 8122061.851490982,
+      "nav": 8122061.851490982,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "factor": "p1_cyq_cost_spread_increasing_20",
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "step": 8,
+    "seats": 12,
+    "cap": 0.82,
+    "phase": 0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "指标滞后一交易日。选 4–50 亿元、20 日均额至少 1000 万元的合格 A 股。每 8 个交易日收盘复查，偏移 0 日，最多 12 席，账户目标仓位 82%。2、3、5、7、8、10、11 月开新仓，旧仓同一时钟退出。次日开盘按 5% 或 4% 买入保护、整手及 2% ADV20 上限模拟。双向佣金万 3、最低 5 元，单边滑点万 5，卖出按历史印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股十策略续研_20261202/预登记.md": "eb261cb96710f37729f0367522e6c8463c9a7a8951306fb114f5a46958bd561a",
+    "开发中策略/A股个股十策略续研_20261202/邻域预登记.md": "e9900d1c1223865a717a384fe1b99e47f0f2d4141cbd525faa6fdc8589502bba",
+    "开发中策略/A股个股十策略续研_20261202/scan.py": "d6c2e4fd0174dc037137dc0b463fc7ce65e9c8549deee5f524f425727740f701",
+    "开发中策略/A股个股十策略续研_20261202/robustness.py": "1019ff242aebb38901d36cc0fb626e8db7553d812e8f590e0655b99166ede06f",
+    "开发中策略/A股个股十策略续研_20261202/评审矩阵.py": "3345d08a544bf7537c2e2cca5652b9927300990f51bdbaa3a5efe5af8f64598b",
+    "开发中策略/A股个股十策略续研_20261202/finalize.py": "52e9aabb2454165ec69dbf808f4f7d82c4fb46d68be12640b5fd4410e66cbb00",
+    "开发中策略/A股个股十策略续研_20261202/historical_review.csv": "eaea91ba42922d20be25f369ac09d4177949314d50a443bec53c77ead6127761",
+    "开发中策略/A股个股十策略续研_20261202/stock_chip_spread_expansion_v1/audit.json": "cb95d613337614a9886bb3a890e9e6a438d2aea69f6c1a44419914f8ac8ad240",
+    "策略研究流水线_本地版/stock_continuation_factors.py": "5453cdacd4c31cb324ea7e544cb837167a50f07b0e8bbd01b6526fdbc5880d5b",
+    "策略研究流水线_本地版/stock_continuation_forward.py": "696423587d07ebf0e775e375c22be28a38a95463fa371657bf1b1aa296619561",
+    "策略研究流水线_本地版/stock_selection_factors.py": "2b59e2ee2315fed29bd6d539a6808102f5f90142b79f61fa473655330f9688e8",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/strategies/stock_chip_spread_expansion_v1/历史账户.csv": "c4bfdb633527c86233369ab1f41244aa3f3d42ec0fef5d04d50ecd4f40eadfda",
+    "策略研究流水线_本地版/strategies/stock_chip_spread_expansion_v1/历史净值.csv": "7d145e51f247cad85aea64791eb32ee55a20d18e3d0b4f173f49d0bb66dd7061",
+    "策略研究流水线_本地版/strategies/stock_chip_spread_expansion_v1/历史逐笔.csv": "3bb28d1eaea42bf66f68cd37c6cbe6641bc8e6f08bd103063de28169fb328357",
+    "策略研究流水线_本地版/strategies/stock_chip_spread_expansion_v1/historical_state.json": "1ee00a2a80955c8e7f5580843add8768046264c3aa351c155e29232c2123aa41",
+    "策略研究流水线_本地版/strategies/stock_chip_spread_expansion_v1/profile.json": "456ea951e10fec6814c026ba664f6d19cda5188a614a310ec223adff01773476",
+    "策略研究流水线_本地版/strategies/stock_chip_spread_expansion_v1/历史评审.md": "db61bb778f65ceaad56a940d06567d57f1d109eebf0d2c622c476305beb96914"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

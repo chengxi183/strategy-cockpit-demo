@@ -1,0 +1,175 @@
+{
+  "strategy_version": "stock_transmission_downside_lead_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 840799.6721479972,
+      "nav": 5947573.611035725,
+      "positions": {
+        "SH600768": {
+          "units": 612100.675973647,
+          "pending": false,
+          "cost": 929146.7019122314,
+          "entry": "2025-12-22",
+          "last_close": 1.5941815376281738
+        },
+        "SH603214": {
+          "units": 649262.3469308284,
+          "pending": false,
+          "cost": 919004.5964149475,
+          "entry": "2025-12-22",
+          "last_close": 1.355860948562622
+        },
+        "SH600785": {
+          "units": 1270180.055363331,
+          "pending": false,
+          "cost": 919905.3456207275,
+          "entry": "2025-12-22",
+          "last_close": 0.6720705628395081
+        },
+        "BJ920751": {
+          "units": 146161.11795079237,
+          "pending": false,
+          "cost": 582473.5840585327,
+          "entry": "2025-12-22",
+          "last_close": 3.798154592514038
+        },
+        "SZ000151": {
+          "units": 699070.5878041928,
+          "pending": false,
+          "cost": 921796.845079422,
+          "entry": "2025-12-22",
+          "last_close": 1.3000409603118896
+        },
+        "SH600128": {
+          "units": 1334218.0221914581,
+          "pending": false,
+          "cost": 924450.9793238067,
+          "entry": "2025-12-22",
+          "last_close": 0.6993244886398315
+        }
+      }
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 849869.3908543471,
+      "nav": 6204943.463338954,
+      "positions": {
+        "SH600768": {
+          "units": 645472.0184227125,
+          "pending": false,
+          "cost": 979803.1935516357,
+          "entry": "2025-12-22",
+          "last_close": 1.5941815376281738
+        },
+        "SH603214": {
+          "units": 684699.6680108737,
+          "pending": false,
+          "cost": 969164.6913459778,
+          "entry": "2025-12-22",
+          "last_close": 1.355860948562622
+        },
+        "SH600785": {
+          "units": 1336713.296358553,
+          "pending": false,
+          "cost": 968090.8637246704,
+          "entry": "2025-12-22",
+          "last_close": 0.6720705628395081
+        },
+        "BJ920751": {
+          "units": 147260.0737248585,
+          "pending": false,
+          "cost": 586853.0846905517,
+          "entry": "2025-12-22",
+          "last_close": 3.7981545925140376
+        },
+        "SZ000151": {
+          "units": 736537.1160394503,
+          "pending": false,
+          "cost": 971200.3361228943,
+          "entry": "2025-12-22",
+          "last_close": 1.3000409603118896
+        },
+        "SH600128": {
+          "units": 1404936.2919189206,
+          "pending": false,
+          "cost": 973450.1478392029,
+          "entry": "2025-12-22",
+          "last_close": 0.6993244886398315
+        }
+      }
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "version": "stock_transmission_downside_lead_v1",
+    "rule": "downside_lead:40:micro:0.50:0.25:proxy140:9:6:0.96:0",
+    "name": "行业扩散与相对下行风险",
+    "description": "行业上涨参与度扩大时，用个股相对行业的下行波动优势选股。",
+    "correlation": 0.49956112837712086,
+    "closest": "stock_sector_accel_smalltrend_v1",
+    "peers": 111,
+    "nearby": 3,
+    "weight_near": 1,
+    "best_cagr": 0.2190955849182376,
+    "worst_mdd": -0.2405853227882125,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "fields": [
+      "sw_l1"
+    ],
+    "model": "downside_lead",
+    "window": 40,
+    "pool": "micro",
+    "industry_weight": 0.5,
+    "stock_weight": 0.25,
+    "gate": "proxy140",
+    "step": 9,
+    "seats": 6,
+    "cap": 0.96,
+    "phase": 0,
+    "cohort": "industry",
+    "coverage": {
+      "sw_l1": 1500
+    },
+    "execution": "总市值 4–50 亿元，20 日均成交额至少 1000 万元。不限定月份，当市值至多 80 亿元的合格股等权代理高于完整 140 日均线时允许新开仓。以 2016 年末为锚每 9 个交易日复查。最多 6 席，目标仓位 96%。收盘确定计划，次日开盘成交。旧仓到期退出，卖出受阻续挂。前收上浮 5% 或 4% 买入保护、100 股整手、单票 2% ADV20。双向佣金万 3 且每笔最低 5 元、单边滑点万 5、历史印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股事件与传导_20261204/冻结名单.json": "b94eebbcbbc558000bae274bb8fc1df2bc8bda043110bbd681487a2d9bdc5702",
+    "开发中策略/A股个股事件与传导_20261204/register_batch.py": "8ac41f784b01f13ab53c7c2d335d4ed117c8e090889be3b3ab2ac53ce2cb081f",
+    "策略研究流水线_本地版/stock_event_transmission_forward.py": "403f1ed337c043eef5cec33ea70140308a555199481e9fdf4161f9fdab1fc1d5",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股个股事件与传导_20261204/industry/transmission_signals.py": "1d08fd3a1377b97577a25928da9ced1b59ac14ddad8c27f70c0b27d19de8282d",
+    "开发中策略/A股个股事件与传导_20261204/industry/scan_transmission.py": "4962c93cb317f5a8c0c01454c4179ff023ee8eb35ceb8b2bacdbcb03e9663e63",
+    "开发中策略/A股个股事件与传导_20261204/industry/verify_transmission.py": "b981b437b26238d19afe8f2f3b45fa53dea326884853946bc7ad0e5b33f66cc8",
+    "开发中策略/A股个股事件与传导_20261204/industry/selected_audit.json": "99299a80039175d64c53e8bc814df5aa4738701c7998dd2721436a2e8f6ddb76",
+    "开发中策略/A股个股事件与传导_20261204/industry/预登记.md": "13cfbc8c468d1848dd8208734eafcc1a28fd75cbab34bdf7c7592c6a61a599ae",
+    "开发中策略/A股个股事件与传导_20261204/industry/downside_lead_qualified.csv": "177e9006878172ea7a755a91a1b5567dd4467693eaf2329ef89ba5d69e8aa891",
+    "策略研究流水线_本地版/collect_event_transmission.py": "ac10d15acca53795be72da4a5327e5b0fe7353ebaebf20fb99b99f5e4ceff06e",
+    "策略研究流水线_本地版/strategies/stock_transmission_downside_lead_v1/历史账户.csv": "478fa258b6abe2e794ef2b5d874450b139ce4bcbe9bdcb993f50e05edac2f1f5",
+    "策略研究流水线_本地版/strategies/stock_transmission_downside_lead_v1/历史净值.csv": "686982a242c6209287e36729797c92c94d0f54421c777b2069f131caed325e70",
+    "策略研究流水线_本地版/strategies/stock_transmission_downside_lead_v1/历史逐笔.csv": "2888c2b73a42cd5387f51e1265f02c73b715fe5a50fb50c23b2eb1677cb81bf3",
+    "策略研究流水线_本地版/strategies/stock_transmission_downside_lead_v1/historical_state.json": "c13c11c349a16e9e53249bf2bfbef4cca25907677e3695c3d0ecd4f6449b2a7d",
+    "策略研究流水线_本地版/strategies/stock_transmission_downside_lead_v1/profile.json": "07f1eeceeee4f746e9a2ff6e7f7a522adf64677a46f7e75e94608bd9e59fe072",
+    "策略研究流水线_本地版/strategies/stock_transmission_downside_lead_v1/历史评审.md": "46c37d098c62285c7c4ef6529841a5bab06160bbb307f7019ea480879d0bf015"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T22:01:37+08:00"
+}

@@ -1,0 +1,86 @@
+{
+  "strategy_version": "small_cap_profit_defense_trend_v1",
+  "registered_on": "2026-11-28",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "initial_cash_cny": 1000000,
+    "benchmark": "000852.SH",
+    "index_sma": 100,
+    "defense_momentum_days": 60,
+    "defense_funds": [
+      "518880.SH",
+      "511010.SH",
+      "511260.SH",
+      "511360.SH"
+    ],
+    "stock_cap_cny": [
+      1000000000,
+      8000000000
+    ],
+    "min_adv_cny": 20000000,
+    "report_age_days": [
+      1,
+      180
+    ],
+    "profit_min_exclusive": 0,
+    "rebalance_sessions": 20,
+    "sleeve_offsets": [
+      0,
+      6,
+      13
+    ],
+    "slots": 8,
+    "retain_rank": 12,
+    "stock_trailing_stop": 0.12,
+    "target_budget": 0.98,
+    "adv_participation_total": 0.02,
+    "stock_commission": 0.0003,
+    "etf_commission": 5e-05,
+    "min_commission_cny": 5,
+    "slippage": 0.0005,
+    "sell_stamp_before_20230828": 0.001,
+    "sell_stamp_from_20230828": 0.0005,
+    "buy_limits": [
+      0.05,
+      0.04
+    ]
+  },
+  "historical_data_sha256": "f45ced2b700fd8073b89f4afd693801611430ce54b666b9a32060f7e869464f4",
+  "engine_module": "forward_small_cap",
+  "engine_path": "开发中策略/趋势策略研究_2017至2025/续研_个股趋势",
+  "files_sha256": {
+    "策略研究流水线_本地版/strategies/small_cap_profit_defense_trend_v1/profile.json": "01ce020a818d13faff438f5a61f030a621235f99d462255267da08d409ac3c78",
+    "策略研究流水线_本地版/strategies/small_cap_profit_defense_trend_v1/历史账户.csv": "1a39007ccac30d83e143c08fb0557f77c99e0dbcef2c2b84529436c1cb246230",
+    "策略研究流水线_本地版/strategies/small_cap_profit_defense_trend_v1/历史期末状态.json": "08425fdc0bcfab6592db6742d6efae43377301db3a8493c8c2fd923f91cd80b1",
+    "策略研究流水线_本地版/strategies/small_cap_profit_defense_trend_v1/历史行情衔接.npz": "3f44262990fb9f01ab7ce7b24cef4ffcfff5044ad2de10f9d6cbeef94f451027",
+    "策略研究流水线_本地版/资料/趋势续研_20261128/历史评审.md": "4dd1044d9dd519ce1192513afa976822040468334186eb48f5ab852da63fa525",
+    "策略研究流水线_本地版/资料/趋势续研_20261128/历史账户衔接校验.json": "ab1a71d11fd878c1388b2a1ae7399d2ce606b5792e40551225e48a91ccef6ae2",
+    "策略研究流水线_本地版/small_cap_forward.py": "ac512fc3ec630f1a8f8ac04f54ec88b14b6f6f31351d300422b9211743b49ed2",
+    "策略研究流水线_本地版/trend_forward.py": "bebb352e429753080f49d56b26e725a5de55b8fd09e54c0d277a85d43e77191e",
+    "策略研究流水线_本地版/资料/A股非反转_20261123/fundamentals.py": "dfda9cbb6c887384bec02b71b59b1d99727ed16205b6576c46426e5bda14f401",
+    "策略研究流水线_本地版/strategies/simple_dual_trigger_v1/inputs/checksums.json": "fab06d3677413d679ba25e1e1dd7f317229a5e8c139a82f458b48d477441cf95",
+    "策略研究流水线_本地版/strategies/simple_dual_trigger_v1/tushare_market.py": "9297ae3c6ec2e29371054f07864bb708bbab23d468357be0fd039569ec884dc1",
+    "开发中策略/趋势策略研究_2017至2025/续研_个股趋势/forward_small_cap.py": "44f684f9a4134a42eb5c37a49137fb2bee4ec463271d6dde3eef575259aa649a",
+    "开发中策略/趋势策略研究_2017至2025/续研_个股趋势/rotation_engine.py": "387494aedf197746df70262efd6c05da94ea367ed396371684f0ffdb44d54688",
+    "开发中策略/趋势策略研究_2017至2025/续研_个股趋势/study.py": "234640d3683618154cc58f9f2dd09de9f249193d9a27187519fee54557d8dfa8",
+    "开发中策略/趋势策略研究_2017至2025/续研_个股趋势/rotation.py": "6cf29933ba830eb09aa49ffa8a30871f16fbb954ba965a272396825114f70e92",
+    "开发中策略/趋势策略研究_2017至2025/续研_个股趋势/candidate.py": "aa78fb766a0f5c9330f1a5ffdc7b13afdcfb49b770a0b1be2bd4acf3732de322",
+    "开发中策略/趋势策略研究_2017至2025/续研_个股趋势/momentum_review.py": "03ffa0fabe1bf372ec64f2417620085bdbd5258bf1b7cf9858e19e61a6adb808",
+    "开发中策略/趋势策略研究_2017至2025/续研_个股趋势/timing.py": "b0976f3adc0138952faf0ee7836cd0010c51b05289b4a44f158462a719b41dc1",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4",
+    "开发中策略/趋势策略研究_2017至2025/stocks.py": "c9fd92c35945936ea4466165c424679c5f9bc7d8235811dc0b5f8bae0f6828b0",
+    "策略研究流水线_本地版/parent_plans.py": "045f8bcdba8d27da52bd3a3a85f366a45dd187d16099eba486bac51dde80dde8"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "first_forward_year": 2026,
+    "status_at_freeze": "AWAITING_DATA",
+    "shadow_initial_cash_cny": 1000000
+  }
+}

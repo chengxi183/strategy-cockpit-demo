@@ -1,0 +1,89 @@
+{
+  "strategy_version": "stock_formula_gtja191_094_v1",
+  "registered_on": "2026-12-05",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 13338548.476118647,
+      "nav": 13338548.476118647,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 13519619.765213795,
+      "nav": 13519619.765213795,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "version": "stock_formula_gtja191_094_v1",
+    "model": "gtja191_094",
+    "fields": [
+      "gtja191_094"
+    ],
+    "directions": [
+      -1
+    ],
+    "weight": 0.26,
+    "pool": "small",
+    "gate": "season",
+    "step": 15,
+    "seats": 6,
+    "cap": 0.96,
+    "market_cap_cny": [
+      400000000.0,
+      10000000000.0
+    ],
+    "minimum_adv": 15000000.0,
+    "nearby": 5,
+    "coverage": {
+      "gtja191_094": {
+        "cells": 8623939,
+        "minimum": 2072,
+        "history_sha256": "09642e8b9c345cde4d149c5792f4b1cb561f8c24d8b7b51220c7e89f3c6941ac"
+      }
+    },
+    "year_end_plan": [],
+    "previous_corr": 0.6225441424887809,
+    "previous_version": "stock_event_pledge_collateral_release_v1",
+    "execution": "市值 4–100 亿元，近 20 日均成交额至少 1500 万元。开仓条件为 2、3、5、7、8、10、11 月。每 15 个交易日复查，最多 6 席，目标仓位 96%。信号次日开盘撮合，采用驾驶舱双档限价、费用和成交约束。",
+    "formulas": {
+      "gtja191_094": "SUM((CLOSE>DELAY(CLOSE,1)?VOLUME:(CLOSE<DELAY(CLOSE,1)?-VOLUME:0)),30)"
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股双Alpha因子_20261205/研究方案.md": "4db666d059931de49dace9e15f2912fa13a99476a728233ebb07ca5f4fe3fc6e",
+    "开发中策略/A股双Alpha因子_20261205/formula_research.py": "f7c503e4dd654afd03cfd3577dda8f3c7478fab9beaf1f2f4393f98a5d036c43",
+    "开发中策略/A股双Alpha因子_20261205/formula_alpha_rules.py": "48c163c8b9e55d3539ab74de3667edbe8605e86601de747609e37b07bd227152",
+    "开发中策略/A股双Alpha因子_20261205/verify.py": "7a00b76f663a784e42f557c244896e2dab20c25b0b41e5f1f4343bdcd4573813",
+    "开发中策略/A股双Alpha因子_20261205/历史输入审计.json": "3589cef453564222072946e5c36eb2e05aeb23c626efe4312631caa876267df8",
+    "开发中策略/A股双Alpha因子_20261205/冻结名单.json": "d72eb22e32942ac8282a268e719d6a007ac2e5a2b9deb89e133e3228d0b00484",
+    "开发中策略/A股双Alpha因子_20261205/同批历史相关.csv": "4d4a44b52a4ca174071a51fd34538a9fd393929c21dcef034c02060b7fbf2994",
+    "策略研究流水线_本地版/stock_formula_alpha_forward.py": "cc183e8e3eb9ed99593e22343809eca51bd9c4100f0731b3e5b78fc3ef2fb36f",
+    "策略研究流水线_本地版/collect_formula_alphas.py": "f0e02619f769f3b0c2def2bf7c334a61d67ff65de934a4e8a0e29315bd9a026a",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "开发中策略/A股双Alpha因子_20261205/gtja191_094_qualified.csv": "633eaed1dc2a9bf96dc4006b3d618940ad982393b23ca82037e6fec70e2db34f",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_094_v1/历史账户.csv": "8e738acfd25359e36db5a292f19aa2dd389139ef0b57ac36996a2742ee606c72",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_094_v1/历史净值.csv": "5c3676d70b9d790484a1f7532fa24128467f67a0f0fc7ef688ea170dc771b224",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_094_v1/历史逐笔.csv": "f535efe32a9cc6e6e22d46672b9956b851126c3d775ec4de7f3c3f625fcb8734",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_094_v1/historical_state.json": "b34e5eb9a93ac30544c4feda6c3af15f5cfd46dc254ee8e34891e22a669549cb",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_094_v1/profile.json": "710367578d0f847122f87698b0b1dd16387e7b980c80385b8f7ebdced4e145e7",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_094_v1/历史评审.md": "86da88f6c72f349916dcafc7bd85af9a2eebf139c07c39494d7847c5599aed2e"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-05T10:58:21+08:00"
+}

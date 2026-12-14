@@ -1,0 +1,93 @@
+{
+  "strategy_version": "stock_event_pledge_collateral_release_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 6090294.361601176,
+      "nav": 6090294.361601176,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 6050806.738131459,
+      "nav": 6050806.738131459,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "name": "pledge_collateral_release",
+    "width": 45,
+    "pool": "micro",
+    "mix": 0.4,
+    "gate": "season",
+    "step": 15,
+    "seats": 6,
+    "cap": 0.9,
+    "rule": "pledge_collateral_release:45:micro:0.40:season:15:6:0.90",
+    "table": "pledge_detail",
+    "nearby": 4,
+    "weight_near": 1,
+    "label": "质押解除后的供给压力缓和",
+    "description": "使用已公告的解除质押记录，优选近期解押规模相对股本较高的个股。",
+    "version": "stock_event_pledge_collateral_release_v1",
+    "phase": 0,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "cohort": "events",
+    "coverage": {},
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "总市值 4–50 亿元，20 日均成交额至少 1000 万元。在 2、3、5、7、8、10、11 月允许新开仓。以 2016 年末为锚每 15 个交易日复查。最多 6 席，目标仓位 90%。收盘确定计划，次日开盘成交。旧仓到期退出，卖出受阻续挂。前收上浮 5% 或 4% 买入保护、100 股整手、单票 2% ADV20。双向佣金万 3 且每笔最低 5 元、单边滑点万 5、历史印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股事件与传导_20261204/冻结名单.json": "b94eebbcbbc558000bae274bb8fc1df2bc8bda043110bbd681487a2d9bdc5702",
+    "开发中策略/A股个股事件与传导_20261204/register_batch.py": "8ac41f784b01f13ab53c7c2d335d4ed117c8e090889be3b3ab2ac53ce2cb081f",
+    "策略研究流水线_本地版/stock_event_transmission_forward.py": "403f1ed337c043eef5cec33ea70140308a555199481e9fdf4161f9fdab1fc1d5",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股事件催化续研_20261204/catalyst_events.py": "d2cf31cfe804557a966f40dee9f66e2ce7d2341a3dbd735f4b387296c9077a37",
+    "开发中策略/A股事件催化续研_20261204/run_catalysts.py": "3bf07d2a3f1319fd3e284871cc820ef4b3ca6bf46fcf8346b4f00708993c73b6",
+    "开发中策略/A股事件催化续研_20261204/review_catalysts.py": "63a3f4417be1677b481a5cb947e79e2c4860a094a96d9202e6f2ab93fe3152b2",
+    "开发中策略/A股事件催化续研_20261204/capital_audit.json": "e9e9b75ba3f12000dead8d509e94aa9bcaa941f0cc5a07b24fa0abf1b482540d",
+    "开发中策略/A股事件催化续研_20261204/capital_qualified.csv": "827bde3b441243ba5b1d7fad1ecb4fab2764e6f92e8fd76f355b8a3e2671497d",
+    "开发中策略/A股事件催化续研_20261204/预登记.md": "f0cdb91f26b3c17e528af304e60c3c3b40e83ab71481bf1f8579d3e86368984c",
+    "开发中策略/A股事件催化续研_20261204/pledge_collateral_release/spec.json": "5cd7f154e992a08162468251e1e09e2dfecd0d17202a7d99fc8ba2d4a8bc7833",
+    "开发中策略/A股个股事件与传导_20261204/events/event_replay_signals.py": "4991f9b20c7506282a333deeb785688eee8d982c378a011cec446ee5ef9587b7",
+    "开发中策略/A股个股事件与传导_20261204/events/collect_event_sources.py": "958fda97d8f4fe97aba2ae32d703ea7314741ef8848a081c141846c44c1423df",
+    "开发中策略/A股个股事件与传导_20261204/events/cutoff_audit.json": "ca4ee302558e9c49ed006715e4c01c85009601dd5424e83a00f726105e959aea",
+    "开发中策略/A股个股事件与传导_20261204/events/cutoff_pledge_detail.parquet": "d53ae9035a95e21659d6ab501bd72449eaac420fc6922d00580cff189a157e9d",
+    "策略研究流水线_本地版/collect_event_transmission.py": "ac10d15acca53795be72da4a5327e5b0fe7353ebaebf20fb99b99f5e4ceff06e",
+    "策略研究流水线_本地版/strategies/stock_event_pledge_collateral_release_v1/历史账户.csv": "42079f283247a13ef6808938733267133014b2a7de6b6d47fcb6f7610df82b3a",
+    "策略研究流水线_本地版/strategies/stock_event_pledge_collateral_release_v1/历史净值.csv": "76f4578afeb8a3aa39ebb3650fe87888f9e595346715e36037990e96576263d5",
+    "策略研究流水线_本地版/strategies/stock_event_pledge_collateral_release_v1/历史逐笔.csv": "c76e905c00e780e18392aa3bc327ad0f0b61630945117067e9805286353da8e9",
+    "策略研究流水线_本地版/strategies/stock_event_pledge_collateral_release_v1/historical_state.json": "885e31ba6ea79a364961b26b9c3afcaf246740e8d424a7483f00009334ea69bb",
+    "策略研究流水线_本地版/strategies/stock_event_pledge_collateral_release_v1/profile.json": "54422bee31561e08c9c1e97683259ad9e583ff8d670256831859e37039bafc48",
+    "策略研究流水线_本地版/strategies/stock_event_pledge_collateral_release_v1/历史评审.md": "e7819ea4aaad174b7c06a3fa314a174d1be24972f98f494b7ef162024410e999"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T22:01:37+08:00"
+}

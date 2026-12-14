@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_loss_contraction_84d_v1,5,full,base,0.21160102748267517,0.2032219569385625,-0.14626822754401947
+
+global_etf_loss_contraction_84d_v1,4,full,base,0.2136520021386079,0.20518504704487595,-0.1476138957101143
+

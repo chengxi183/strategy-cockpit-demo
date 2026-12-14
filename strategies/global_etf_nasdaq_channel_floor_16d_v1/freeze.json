@@ -1,0 +1,115 @@
+{
+  "strategy_version": "global_etf_nasdaq_channel_floor_16d_v1",
+  "registered_on": "2026-12-12",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "strategy_variant": "global_etf_nasdaq_channel_floor_16d_v1",
+    "trade_universe": [
+      "510300.SH",
+      "518880.SH",
+      "513100.SH",
+      "159915.SZ",
+      "511880.SH"
+    ],
+    "minimum_hold_sessions": 7,
+    "signal": "纳指ETF复权收盘对数价的16日滚动最低值严格高于4个交易日前时选纳指ETF，否则选黄金ETF。目标ETF未达到流动性要求或信号窗口不足时以现金为目标。最短持有7个境内交易日。",
+    "execution": "Signal at domestic close, execute at next tradable open. One account, one ETF at a time, CNY 1,000,000 observation capital.",
+    "historical_suspension_rule": "标的当日停牌按无法交易处理，其他标的的可交易判断独立。",
+    "forward_missing_input_rule": "实际轮换标的缺少可核验报价、成交额或信号窗口数据时暂停推进。",
+    "initial_cny": 1000000.0,
+    "buy_gap_limit": 0.05,
+    "liquidity": "20日平均成交额至少2000万元",
+    "sizing": "单账户，持有一个ETF或现金"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "observation_start": "2026-12-12",
+    "status_at_freeze": "AWAITING_DATA",
+    "prior_2026_replay_viewed": true
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "required_tables": [
+      {
+        "pattern": "market/observation/cn_etf.parquet",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "close",
+          "pre_close",
+          "adj_factor",
+          "amount"
+        ],
+        "minimum_non_null_ratio": {
+          "open": 0.99,
+          "close": 0.99,
+          "pre_close": 0.99,
+          "adj_factor": 0.99,
+          "amount": 0.99
+        },
+        "freshness_rule": "Required ETF fields cover the registered lookback and the latest published domestic session."
+      },
+      {
+        "pattern": "market/observation/global_etf_local_price.parquet",
+        "columns": [
+          "date",
+          "version",
+          "target",
+          "observed",
+          "values"
+        ],
+        "minimum_non_null_ratio": 1.0,
+        "freshness_rule": "逐版本逐日校验信号和所需行情窗口，缺失时停止推进。"
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "frozen_global_etf_signal",
+        "formula": "纳指ETF复权收盘对数价的16日滚动最低值严格高于4个交易日前时选纳指ETF，否则选黄金ETF。目标ETF未达到流动性要求或信号窗口不足时以现金为目标。最短持有7个境内交易日。",
+        "version": "global_etf_nasdaq_channel_floor_16d_v1",
+        "inputs": [
+          "513100.SH",
+          "518880.SH"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "point_in_time_rule": "信号只使用境内信号日收盘及之前可得的复权行情，次日开盘执行。仅消费显式指定的共享 Qlib 不可变快照。",
+    "coverage_rule": "信号标的复权价须覆盖最近 20 个交易日。实际轮换标的须有当日报价及最近20日成交额。缺项时保留最后可核验的账本日。",
+    "missing_data_rule": "Fail closed on missing required inputs and preserve the last verified ledger with DATA_BLOCKED provenance.",
+    "update_script": "global_etf_local_price_forward.py",
+    "snapshot_mode": "explicit_immutable_snapshot"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/global_etf_local_price_forward.py": "8ec50bc8693c454577c6c34bb7d816285b2af50b4a8fbb4abd7dba0c99abab46",
+    "策略研究流水线_本地版/global_etf_candidates_forward.py": "28996140ebb3fdc9817fd3576a3e2d181e2c35fd2b5266e584d1df0e5c3fb986",
+    "开发中策略/全球轮动/五机制扩展研究_20261209/run_research.py": "f010255d01d00944cf1055960d003fd4edbb24288d1e9e5ef7b2fedd009fd77e",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/global_etf_nasdaq_channel_floor_16d_v1/历史净值.csv": "4263630192e226d367697515c275448d159d6c151e90d5a116b440d9fb51b29f",
+    "策略研究流水线_本地版/strategies/global_etf_nasdaq_channel_floor_16d_v1/历史账户.csv": "cc5045b4d79f685553a4d0c911f8d9b875dff3a1657eaef85095323482cd94a2",
+    "策略研究流水线_本地版/strategies/global_etf_nasdaq_channel_floor_16d_v1/历史回测/daily.csv": "396c9da91d2b41d8eb80ae93dcb45eecd1c21644c064c1223e19157314488d89",
+    "策略研究流水线_本地版/strategies/global_etf_nasdaq_channel_floor_16d_v1/历史回测/fills.csv": "95a85cc5f521c5b707dbe0b760df63779aabd880664f2d86aae96113c1fd5edb",
+    "策略研究流水线_本地版/strategies/global_etf_nasdaq_channel_floor_16d_v1/历史回测/signals.csv": "fb80b39e00bc1e4a5f7f9521e7c5041adcbf80c41b56bae8435273cc8f8d70b4",
+    "开发中策略/全球轮动/第八批候选研究_20261212/历史入选规则.json": "ce93e0c695b7a324a604e92a11245992186ca6e39b9736a7c157803abc628c10",
+    "开发中策略/全球轮动/第八批候选研究_20261212/screen_batch8.py": "2a93e6a0592ad8c447a3845dc1f9d8863c84d80d8c70b241878ed56fcaf6c217"
+  },
+  "historical_source": {
+    "snapshot": "2026-12-11-ba30e66835593fbe",
+    "history_cutoff": "2025-12-31",
+    "manifest_sha256": "ba30e66835593fbe1744dd3542f986877d1fcfde110eab387269f774e292ed3b"
+  }
+}

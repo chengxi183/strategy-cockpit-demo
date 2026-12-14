@@ -1,0 +1,61 @@
+{
+  "strategy_version": "stock_low_abnormal_amount_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 5024876.1286516655,
+      "nav": 5024876.1286516655,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 5052061.485298168,
+      "nav": 5052061.485298168,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "forward_evaluation": "frozen_replay",
+  "rules": {
+    "factor": "low_abnormal_amount",
+    "window": 8,
+    "step": 8,
+    "seats": 9,
+    "cap": 0.9,
+    "phase": 0,
+    "market_cap_cny": [
+      1000000000.0,
+      10000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "历史账户采用次日开盘、前收上浮5%/4%、100股整手、2% ADV20容量及现行股票费用。"
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v1/历史账户.csv": "659e723859819377eb9439934d089fef5589852ca23827b0a27869a10305d9ef",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v1/历史净值.csv": "553d45d644e64031e0fe692644d33697f5e248d04082a27a348191c04519648b",
+    "开发中策略/A股个股收益来源扩展_20261202/more_trading_accounts.csv": "b3d6c1db2d129a1bb87aeaf255943d29374070f313d4d9877278e9e79e0de4ef",
+    "开发中策略/A股个股收益来源扩展_20261202/more_trading_qualified.csv": "de408bc858f27c7fc56d8065bbb39ed3e6a4acbdd1efd602b97982461b26e4ad",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v1/历史评审.md": "d3c516f1243221729cdc34591a0edf56b062cb71dc0bd12571ba376addbaecb6",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v1/profile.json": "4fcf3c26cf00a246d5dfa2e99a03b1ebbd7c2ec36b558f4427514d9026f9e47c",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v1/期末账户复核.json": "a72c21384e09f7022e161d07956af5b517d12f9f395568f061e0be8f62834bc8"
+  },
+  "historical_end_states_verified": true,
+  "year_end_plan": [],
+  "admission_withdrawal": "统一股票池后的修正规则见 stock_low_abnormal_amount_v2，原登记归档。"
+}

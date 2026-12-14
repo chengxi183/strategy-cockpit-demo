@@ -1,0 +1,206 @@
+{
+  "strategy_version": "cta_top10_momentum240_v1",
+  "registered_on": "2026-12-11",
+  "historical_sample": [
+    "2017-01-03",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "strategy_variant": "top10_momentum240",
+    "frozen_rule": "月末按最近240个交易日同物理合约累计对数收益选前10个商品；以56%期限结构、24%过去150日收益偏度和20%黄金多头构成被选商品目标；沿用期限结构资格首次失效后的月中减仓。风险预算12%，单商品30%、商品组100%、总名义敞口2倍上限，月末信号次一真实合约开盘执行。单边成本7.5bp，结算盯市，现金收益0。",
+    "execution": "Close-time signals execute at the next tradable open. Initialize a separate observation account with CNY 1,000,000 on 2026-12-11.",
+    "source_order": [
+      "observation_cta_selector.py",
+      "observation_cta.py",
+      "cta_product_selection_mechanisms_20261211.py",
+      "cta_exit_study.py",
+      "product_exit_engine.py",
+      "cta_private_manager_study.py",
+      "cta_diversification_study.py",
+      "gold_long_overlay_20261017.py",
+      "skew_cluster_20261015.py",
+      "repaired_curve_study.py",
+      "strategy_cluster.py",
+      "data3.py",
+      "data4.py",
+      "data5.py",
+      "features.py",
+      "account_risk_engine.py"
+    ]
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "observation_start": "2026-12-11",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "required_tables": [
+      {
+        "pattern": "market/observation/futures/*.parquet",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "settle",
+          "pre_close",
+          "volume",
+          "amount",
+          "oi"
+        ],
+        "minimum_non_null_ratio": {
+          "ts_code": 1.0,
+          "trade_date": 1.0,
+          "open": 0.45,
+          "high": 0.45,
+          "low": 0.45,
+          "close": 0.45,
+          "settle": 0.45,
+          "pre_close": 0.45,
+          "volume": 0.45,
+          "amount": 0.45,
+          "oi": 0.45
+        },
+        "freshness_rule": "The immutable snapshot must cover the 240-session score warm-up, all execution and mark-to-settlement inputs, and the latest futures session. Missing required held-contract opens or settlements stops the ledger update."
+      },
+      {
+        "pattern": "market/observation/futures_contracts.parquet",
+        "columns": [
+          "ts_code",
+          "product",
+          "group",
+          "group_id",
+          "contract_order",
+          "listing",
+          "expiry",
+          "exchange"
+        ],
+        "minimum_non_null_ratio": {
+          "ts_code": 1.0,
+          "product": 1.0,
+          "group": 1.0,
+          "group_id": 1.0,
+          "contract_order": 1.0,
+          "listing": 1.0,
+          "expiry": 1.0,
+          "exchange": 1.0
+        },
+        "freshness_rule": "Each contract code must map uniquely to product, strategy group, listing, expiry, and exchange. Contract eligibility is evaluated using the signal-date listing and expiry."
+      },
+      {
+        "pattern": "market/observation/futures_calendar.parquet",
+        "columns": [
+          "date"
+        ],
+        "minimum_non_null_ratio": {
+          "date": 1.0
+        },
+        "freshness_rule": "The sorted unique futures calendar covers every futures observation through the selected immutable snapshot end."
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "cta_same_contract_log_return_240",
+        "formula": "For each product, sum log(1+r) over the trailing 240 eligible same-physical-contract settlement returns; require at least 180 valid observations; rank only at month-end close and select the highest ten eligible products.",
+        "version": "cta_top10_momentum240_v1",
+        "inputs": [
+          "market/observation/futures/*.parquet: settle",
+          "market/observation/futures_contracts.parquet: ts_code, product, listing, expiry",
+          "market/observation/futures_calendar.parquet: date"
+        ],
+        "update_frequency": "daily"
+      },
+      {
+        "name": "cta_top10_signal_and_risk_targets",
+        "formula": "Apply the frozen 56% carry, 24% 150-session return-skew, and 20% gold signal mixture inside the selected product set, then apply the frozen 12% account risk budget, 30% product cap, 100% group cap, 2x gross cap, and 1.25x risk trigger with restoration to budget.",
+        "version": "cta_top10_momentum240_v1",
+        "inputs": [
+          "market/observation/futures/*.parquet",
+          "market/observation/futures_contracts.parquet",
+          "market/observation/futures_calendar.parquet"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "point_in_time_rule": "Read only the explicitly selected immutable Qlib snapshot. Form the 240-session score and other signals using observations available through the signal-session close. Execute at the next tradable real-contract open; never use a later session to select products.",
+    "coverage_rule": "All required contract rows, fields, rolling windows and futures calendar sessions must cover the snapshot end. Verify held-contract settlements, tradable opens, independent inventory, execution-price/cost checks, and net asset value reconciliation before advancing the ledger.",
+    "missing_data_rule": "Fail closed on a missing required input or audit failure. Preserve the last verified ledger and report the missing input; do not synthesize prices or skip an unresolved held position.",
+    "update_script": "observation_forward.py",
+    "snapshot_mode": "explicit_immutable_snapshot"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  },
+  "files_sha256": {
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_forward.py": "1df666497fdc4192c4cdf6e253aa8ef3c236e9e67562028a1e0092cf676ca0f6",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_cta.py": "bb0b42e3fbff7aa5634bbeb8aeb14a15f2c2b7770c8264fc9f02bda98987ef59",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_cta_selector.py": "55894a9ce314cc85198c2d14800677628d9ff0e8b60862a814950d91e1e8c7a5",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\qlib_daily.py": "a55a3b1753fdc769c8416445cb2510e7615e4baac89e9e36f5f84f8dad9e5168",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_product_selection_mechanisms_20261211.py": "b6facf20188d3a5bc1beaeff676bc771698b88233f3425e2915ed8547cbd9f2e",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_product_selection_2026_forward_review.py": "9785241b1f3691658f21c1dadb268efa91d0df150fdfa14fb7e14b3498e447d2",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_product_selection_mechanisms_20261211\\metrics.csv": "c4c0e4d98879579e027bff5af84871c05562d4d3dd0cbb0481119d5e338e7dbd",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_product_selection_mechanisms_20261211\\accounts\\top10_momentum240\\base\\daily.csv": "e5ffbbad0e4e36dcb118ecda2d0f4b25f4ba377dc145775b19ab04882faa6116",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_product_selection_mechanisms_20261211\\accounts\\top10_momentum240\\base\\audit.json": "16a3bd0556b2750938d5376bbef3932257795791e010eecdc937127e4e8e2374",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\data_receipt.json": "b74d9f86d1434214cba74def53147e37326311f04a5b245c14d5bc304de1feed",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\REPORT.md": "648e1053c67fd2cef5cfc11f20834883f2aa22cb9eaf6f5234df2134f16b5286",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\repaired_curve_study.py": "8e919b62c2f564234152adb008a5cec95ffa79dff5fd5cd8800cf90c0a1c7cd0",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\strategy_cluster.py": "9e8e2305fcfe009fad2a9d66a944198de907207abaa1d3ac11a9dd84b37ce13f",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_exit_research_20261209\\cta_exit_study.py": "ac4f3f413bc8a1bd6a6882df5c8dae926e8fd6052db29e70ba362cee3b112851",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_exit_research_20261209\\product_exit_engine.py": "66024da561bf4ce12c4414d15394cc1b02903bc794a35426753b81f836f38c46",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\private_cta_20261209\\cta_private_manager_study.py": "8b6e425e42a2fc17bf46680df2b7a35ef2365a49acf593e35e922470bcd3f0bd",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\private_cta_20261209\\cta_diversification_study.py": "c902619a8fc1cbda9b4beb5682d435a4ab6c5f04789e8028009950855c557a40",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\gold_long_overlay_20261017.py": "4cc89d6cdef4b71ec28524c738f7acf5a956c69bc95c950b09cf96d6d4783763",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\skew_cluster_20261015.py": "0bc9a56fd46e05941749911b07ccbf99da4107a7029aa87b6f5ac3bdca86327e",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\account_risk_engine.py": "ea31845f1c651d0215ff9a546cc714607e45bb86073209914392648ef1064722",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\cycle_trend_research.py": "7e2cd31229dc72e6ca5c66719529701f8940db0a5ff7d977b448f117d03ca7aa",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\conditional_short_research.py": "45d0b13d626e84062f279973d30fda94cde80ad92653555c70b4f82577cf6b8c",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\short_side_protection.py": "00ae13f867588fbd1c719fe73c65c890ed62b3769c5806133c19ded9c8dcfe76",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA合约信号换月研究_20261012\\data3.py": "a359caf97492ae73e67e4fd722a0ed61070c6a3659ef5ce311d5cbf9698e1ee0",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA曲线组合量价研究_20261012\\data4.py": "4e083b376e4990bc9260f315893f88a29abdba55935c1196ee5d97f6bfe8d90a",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA期限结构风险预算研究_20261012\\features.py": "bd3d9ef8ccb10f2f594030863439a70a1d6aa40862c88822dbb62fbbe928a649",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA环境品种门禁研究_20261012\\data5.py": "50a9fe73c7fca2d15683ec07a5e9096d3bb3e59a8bb59c431d5df3fefc820273",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA环境品种门禁研究_20261012\\study5.py": "328f6385e16d491f589f78bc4e1ea276542eeac2f56b61d7a7d88f6c250ba351",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA多品种趋势期限结构研究_20261012\\data\\contracts.npz": "bafe2f5784e54119c4c90d7b0d2fec127d573bffc405e73f82b3178e6c753122",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA多品种趋势期限结构研究_20261012\\data\\derived.npz": "faf825780c8999983873a85a0b585d6b8167440d5632bbc7551df151bf6c50f4"
+  },
+  "source_hash_revisions": [
+    {
+      "date": "2026-12-12",
+      "file": "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_forward.py",
+      "previous_sha256": "af1fa2bfc455334aec0e21283d532fae6ebd3c9fe40efca20da958c33d894561",
+      "current_sha256": "1df666497fdc4192c4cdf6e253aa8ef3c236e9e67562028a1e0092cf676ca0f6",
+      "reason": "统一观察更新分发新增其他CTA观察版本，既有选品更新规则保持不变。"
+    },
+    {
+      "date": "2026-12-12",
+      "file": "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\qlib_daily.py",
+      "previous_sha256": "21cdfadd5198da8fa4ee633c38b65f4ccd774b1858eda5a4a593e3cfe0cc2806",
+      "current_sha256": "a55a3b1753fdc769c8416445cb2510e7615e4baac89e9e36f5f84f8dad9e5168",
+      "reason": "共享Qlib覆盖核验扩展到其他CTA观察版本，既有数据发布口径保持不变。"
+    },
+    {
+      "date": "2026-12-12",
+      "file": "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\data_receipt.json",
+      "previous_sha256": "00622d1165f728e86f7a0cdea7e24f914bca91f8e03cf3c9bdb21cbc408c0693",
+      "current_sha256": "b74d9f86d1434214cba74def53147e37326311f04a5b245c14d5bc304de1feed",
+      "reason": "研究数据来源收据在原版本登记后补充了批次级记录，冻结的候选账户本身未重算。"
+    },
+    {
+      "date": "2026-12-12",
+      "file": "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\REPORT.md",
+      "previous_sha256": "53cdcbd7bd356c66cea299f4334f560e60a4b0b9dffab91b303771a6fc78e674",
+      "current_sha256": "648e1053c67fd2cef5cfc11f20834883f2aa22cb9eaf6f5234df2134f16b5286",
+      "reason": "研究报告在原版本登记后补充了批次审阅材料，冻结的候选账户与规则未改变。"
+    }
+  ]
+}

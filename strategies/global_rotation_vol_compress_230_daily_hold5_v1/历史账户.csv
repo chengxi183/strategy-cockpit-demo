@@ -1,0 +1,3 @@
+﻿rule,limit,variant,period,cagr,cagr_calendar,mdd
+global_rotation_vol_compress_230_daily_hold5_v1,5,base,full,0.23151624690151595,0.22227875704065503,-0.1762820367376634
+global_rotation_vol_compress_230_daily_hold5_v1,4,base,full,0.23370339687489028,0.22437095056907164,-0.17772795145485187

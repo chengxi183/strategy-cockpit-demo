@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_cross_session_agreement_26d_v1,5,full,base,0.19567910968196056,0.18797819242086655,-0.1319647383901159
+
+global_etf_cross_session_agreement_26d_v1,4,full,base,0.19750902920502367,0.18973054267350586,-0.13295199031634863
+

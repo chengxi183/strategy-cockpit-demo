@@ -1,0 +1,116 @@
+{
+  "strategy_version": "simple_dual_trigger_v1",
+  "status": "FROZEN_FOR_FORWARD_RESEARCH",
+  "research_only": true,
+  "production_authorized": false,
+  "registered_on": "2026-11-20",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "rules": {
+    "index": {
+      "code": "000906.SH",
+      "lookback": 20,
+      "return_max": -0.04,
+      "cooldown_sessions": 10
+    },
+    "breadth": {
+      "index_return_strictly_negative": true,
+      "min_market_cap_cny": 8000000000,
+      "stock_lookback": 5,
+      "stock_loss_min": 0.08,
+      "fraction_min": 0.25,
+      "cooldown_sessions": 10
+    },
+    "same_day_merge": true,
+    "candidate_fall20_fraction": 0.1,
+    "exclude_strongest_fall5_decile": true,
+    "selection_count": 20,
+    "position_cap_weak": 0.6,
+    "position_cap_other": 0.85,
+    "weak_market_prior_close_ma120_distance_max": -0.07,
+    "buy_limit_buffer": 0.05,
+    "sell_terms": {
+      "even_slot_close": 8,
+      "odd_slot_queue_close": 10
+    },
+    "buy_delay_sessions": 1,
+    "redistribution": 0.5,
+    "whole_lot_reserve_reuse": 0.5,
+    "pending_sale_release": 0.5,
+    "initial_cash_cny": 1000000,
+    "idle_cash_return": 0,
+    "leverage": false
+  },
+  "forward_model": {
+    "type": "ridge",
+    "alpha": 1,
+    "training_days": 83,
+    "training_rows": 28139,
+    "latest_label_maturity": "2025-12-05",
+    "features": [
+      "fall20_rank",
+      "scaled_rank",
+      "adjusted_rank",
+      "fall5_rank",
+      "contraction_rank",
+      "prior_vol_rank",
+      "distance_high200_rank"
+    ],
+    "coefficients": [
+      0.008226470046682607,
+      -0.005917510076451288,
+      -0.004369699247566176,
+      0.0028722732658774757,
+      0.005833730945982686,
+      0.009292044447637584,
+      -0.011536142217021992
+    ],
+    "intercept": 3.9399564939311936e-19,
+    "last_historical_selection_reproduced": "2025-11-21"
+  },
+  "forward_evaluation": {
+    "status": "AWAITING_POST_REGISTRATION_DAILY_DATA",
+    "local_calendar_last": "2026-09-15",
+    "observed_new_mature_rounds": 0,
+    "minimum_rounds_first_review": 10,
+    "opportunity_start": "first signal strictly after registration, with pre-registration cooldown history",
+    "merge_gap_trading_sessions": 10,
+    "compare": [
+      "same-day eligible deep-loss basket using identical 8/10 executable diagnostic windows",
+      "CSI 800 price return over the same diagnostic window"
+    ],
+    "track": [
+      "signals",
+      "orders",
+      "simulated fills",
+      "cash and fees",
+      "net cumulative return",
+      "close and open/close drawdown",
+      "both trigger branches",
+      "best-two-round concentration"
+    ],
+    "periodic_control": "historical diagnostic from round 164"
+  },
+  "sha256": {
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\沟通记录\\2026-11-20_日线股票策略开发SOP_v1.1.md": "363c12cc2dd5f756bcfc5967f43f776c839a1e484d492d99ed40ff921441a3d0",
+    "63_市值门槛与规模因子\\panel.parquet": "9eca5347d52c140cf5dbf0fa67ba9ce3f65ca366213654583a6b6bf485776555",
+    "105_年线高点距离复核与账户\\factor_values.parquet": "054819721cc493bf9369da58f3306d3472573f956167d324c1258bdac2ce06a1",
+    "101_新低短持有与基线仓位空间\\engine.py": "64cb15d21ee405be66db00edcb0887b48b0a94f30c2c8a92aacc42ea188b1c10",
+    "70_市场急跌触发复核\\research.py": "856c9dd015cb09815f976079c1d9badb1819519d8bada0210c1f29873f8b3256",
+    "72_全A普跌触发与机会归因\\research.py": "ffe77947a9407144cac01053a102427d005a473c386368851a0a7a2fea739791",
+    "105_年线高点距离复核与账户\\research.py": "f54eb9f2c2180c59333449b5d0b4cd5956714745612cbcb1a7194088a79fb574",
+    "145_候选新增行情验证登记\\PROTOCOL.md": "23382d30f0a6be246b3fb9664d7c5b27faf7039da6b77ff11b2aaa158b1426f9",
+    "165_简版指数门槛局部稳健性\\account_verification.json": "10b7bcd9227d741c3a1d74570505fe82b96644fff9481668ce1304392ddd3126",
+    "164_简版双触发完整评审\\PROTOCOL.md": "9a0e372b09de05edd6239238235c1efa4d1f9eaf0bc0834454db3774c8f76597",
+    "164_简版双触发完整评审\\research.py": "a457030c9cee658afad8fcd99c8f88431e5bb8c806a7cd35ac8b9e3d51ad66e6",
+    "164_简版双触发完整评审\\replay.py": "a6992b54105d820eebe9ed6cbbbff26159bc986e8910a1922423a8bc16405e41",
+    "164_简版双触发完整评审\\audit.py": "ff88759a1c07b2cad9c0eb241af8126a21d8de968856ffaabe7a27274213dd8f",
+    "164_简版双触发完整评审\\报告.md": "fd506ac9a0bf150350aaeba492874155b8e993b2ecf046c2cd740d1cd58f717a",
+    "164_简版双触发完整评审\\verification.json": "5a10002e74b2afd55f10792dde22dea71a2d49ae2dcb68fee8ced48fabddfafe",
+    "164_简版双触发完整评审\\account_verification.json": "34cb662c5c44360404dd959b137aff1684f3d58a37378bf6882c11f255feb9aa",
+    "164_简版双触发完整评审\\independent_verification.json": "f2602d692027ffca31ed15964fb49ea79d677028d6edf422a88852d7be178be8"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "strategy_version": "stock_multifactor_balance_sheet_repair_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 9117585.88146604,
+      "nav": 9117585.88146604,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 9210204.077607471,
+      "nav": 9210204.077607471,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "model": "balance_sheet_repair",
+    "pool": "micro",
+    "names": [
+      "sound_debt",
+      "cash_recovery",
+      "size"
+    ],
+    "weights": [
+      3,
+      3,
+      2
+    ],
+    "kind": "blend",
+    "gate": "season",
+    "step": 7,
+    "seats": 6,
+    "cap": 0.78,
+    "phase": 0,
+    "execution": "交易池市值 4–50 亿元，20 日均成交额至少 1000 万元。2、3、5、7、8、10、11 月开新仓。每 7 个交易日收盘更新，最多 6 只，目标仓位 78%。旧仓按期退出，卖出受阻续挂。次日开盘模拟成交，前收上浮 5% 或 4% 作为买入保护。整百股、单股 2% ADV20 上限、佣金万 3 且最低 5 元、单边滑点万 5、卖出按历史印花税。财报采用信号日已可得数据，当期财报距披露至多 185 日。",
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ]
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股多因子组合续研_20261204/预登记.md": "4a62baef7f827822a82e6c428cf2ee2542370e5b87df95222481b8d709d851b0",
+    "开发中策略/A股多因子组合续研_20261204/补充预登记.md": "c07abfe599d54ca067712e08d8203e3693b30262bcf29d88d9a8514561adafe2",
+    "开发中策略/A股多因子组合续研_20261204/factor_rules.py": "ba07c0974c9fd83fd60fba70a5df2077e993c6cc0c5dbd4e1c5c424372b95d68",
+    "开发中策略/A股多因子组合续研_20261204/scan_factors.py": "3f63a2c9affdca11a49c1f63ba165496b9b457928e43545a6bc3bffde5396db8",
+    "开发中策略/A股多因子组合续研_20261204/freeze_check.py": "98b7e7daac72aae61486168ceb6a827b06ad24a981e4efc28be5faf1d7e9a595",
+    "开发中策略/A股多因子组合续研_20261204/冻结复核.csv": "1bfe2d16215fdc84cae4bf38e311a600afb6ebee74d9e9d0a0a91f6e95b6c59b",
+    "开发中策略/A股多因子组合续研_20261204/冻结相关.csv": "a0dda09dcba96e04def1b75c39c6ef5d60dfbe3d9656eca31c407647d9ad4465",
+    "开发中策略/A股多因子组合续研_20261204/共同选股.csv": "78e3db00aab8f957ae0365ebea5234ccc82783c54945d9b52808567a9600bc9b",
+    "开发中策略/A股多因子组合续研_20261204/冻结数据审计.json": "c1413ba28199348098c0843050e7d7377920bde418339c13e89ed281a6c02164",
+    "开发中策略/A股多因子组合续研_20261204/balance_sheet_repair_qualified.csv": "19ce5c413fcd29761750af5fd2b994b150da9eb00af4507e6f987efebfce2bc4",
+    "策略研究流水线_本地版/stock_multifactor_forward.py": "24803a46fc4203d7ae16e1a3a06c189703ae41225cf3982b51541b716df8596c",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/strategies/stock_multifactor_balance_sheet_repair_v1/历史账户.csv": "9df33569c37b8548635ce281181233631f23e82f9aa5b0dbf76c020fdb494326",
+    "策略研究流水线_本地版/strategies/stock_multifactor_balance_sheet_repair_v1/历史净值.csv": "59969025c76afbdeca84440fa642fa7cab2c333af6127fa4ed403dd135ff0cbe",
+    "策略研究流水线_本地版/strategies/stock_multifactor_balance_sheet_repair_v1/历史逐笔.csv": "5e943a6753865dce2059c6e4514a8f9dc91cc947968febd8ccd76b733022d718",
+    "策略研究流水线_本地版/strategies/stock_multifactor_balance_sheet_repair_v1/historical_state.json": "c8b3bfd67a1caf84709067ab02d654eb9ebded2d213db97ad4304295d57332d1",
+    "策略研究流水线_本地版/strategies/stock_multifactor_balance_sheet_repair_v1/profile.json": "d3ff4a4fd568676ff2113746f51e06ad3dc7081227b1ea653a6d4a0e7c2b0778",
+    "策略研究流水线_本地版/strategies/stock_multifactor_balance_sheet_repair_v1/历史评审.md": "d10f4b856aa8b567ef3fcfabf3a06c4d770265002de2f7473a92ec9b69831d88"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

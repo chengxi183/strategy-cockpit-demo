@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_cyclical_drawdown_gap_26d_v1,5,full,base,0.28226903378611823,0.2707939721898287,-0.14460224897236174
+
+global_etf_cyclical_drawdown_gap_26d_v1,4,full,base,0.28490741718990975,0.27331411332184063,-0.1459531471330825
+

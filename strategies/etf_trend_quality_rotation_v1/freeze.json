@@ -1,0 +1,80 @@
+{
+  "strategy_version": "etf_trend_quality_rotation_v1",
+  "registered_on": "2026-11-30",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "assets": [
+      "510300.SH",
+      "510500.SH",
+      "159915.SZ",
+      "510880.SH",
+      "513100.SH",
+      "513500.SH",
+      "518880.SH",
+      "511010.SH",
+      "511260.SH",
+      "159980.SZ",
+      "159985.SZ"
+    ],
+    "us_symbols": [],
+    "method": "quality",
+    "signal_kind": "quality",
+    "signal_parameters": {
+      "span": 200,
+      "spread": 20,
+      "guard": 0.02,
+      "min_adv": 50000000,
+      "hurdle": 0.25,
+      "cooldown": 15
+    },
+    "initial_cash_cny": 1000000,
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "round_lot": 100,
+    "adv_order_max": 0.02,
+    "commission_rate_per_side": 5e-05,
+    "minimum_commission": 5,
+    "slippage_rate_per_side": 0.0005,
+    "cash_yield": 0,
+    "description": "把 180、200、220 日平均对数收益除以距 200 日高点回撤加 2 个百分点，对 11 只大类资产 ETF 统一排名。没有合格目标时持有现金。",
+    "clock": "每日收盘复查，换目标一般须距上次目标变化满 15 个交易日且得分领先至少 25%。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "files_sha256": {
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/adaptive_quality.py": "1a2080cbc4a5bfae823b2d59b2e20c1bcfc753a3f17019f989c1e3803063a3fd",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/冻结前复核.md": "ae50cd0a42e3a5b1f0076a66f81030c123c28cc4fd6ad8238b8685eac342b706",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/历史净值.csv": "36d4c9b3afee8a5ab9c6345dbb1b27bb62ee5e3feef1ca1387e9588c9eda9e25",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/压力复核.csv": "a7871300578537972b6eba7d0647e1bf52e38641a8eeee2bdc0368234e82ebb5",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/历史期末状态.json": "11aa6933cd86eef9e3d5840a615eb601ec51b8dc5d7c6c082f7ea8e785505c6f",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/历史账户.csv": "87f0c6ae07f12ce1360706b97bf822f5f6569a4e0eb2a3bd85c718da2b3ece83",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/历史逐笔_5%.csv": "9740fcb620c0f2113da62fd3d94bc8ec1f593df8de94af8fd36f831ffa12530a",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/历史逐笔_4%.csv": "67c7007190d508818fedf4b4e1b8d1802ad16698a4a3cdca0ef7edcc0d790f02",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/trend_quality.py": "7cf38da4f4768ba4cabc9478112d9be84ee2d0bde2f79e796b6768598fe1f0ab",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/study.py": "29d8d6a5105b9c06963c6a9a6d4ba17a8fea737d78cc981251d90ddf2088dc4e",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/verify_candidate.py": "952a133c51753e82e1943e60726fae7382bfb49d3752213ebe20b3e7dff19fcb",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/冻结前证据.json": "21fac376ffa4db028b7a35743f3835ec6d512aa3eed8b0a530326a0a0d1759d2",
+    "开发中策略/ETF大类资产轮动_20261130/趋势质量/预登记.md": "9aa9f6259ab731a40c39439dbe814bd42151d78c2e0c353897305c0d15ef8013",
+    "策略研究流水线_本地版/资料/大类资产ETF单账户轮动_20261130/etf_trend_quality_rotation_v1.md": "7ab2ffad579bf7e6a4047cab43945b46835dcf34f137f5cf6807196492329dd2",
+    "策略研究流水线_本地版/strategies/etf_trend_quality_rotation_v1/profile.json": "122cae9326d46f3ac807d42d1dd6a4331b43a80df4cd6d186afafdc1cc8111a3",
+    "策略研究流水线_本地版/strategies/etf_trend_quality_rotation_v1/历史账户.csv": "fc7bf076e4567719f3b1c6f628ca7e5dfb00e6a07613fe2b2d1094d6784bca3f",
+    "策略研究流水线_本地版/strategies/etf_trend_quality_rotation_v1/historical_state.json": "715fdf27342f125bb6bf83e9fedf65a1abbed119a420e693efc0527b52997409",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/bridge.py": "4d908f2e3b60ecfce9e7b1413d44f1988fa15d26c9774bd511549128d0508a3a",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/收益机制续研_20261129/ETF/research.py": "d00b716d0f5700d32ef9fb7ac508235fb53f0f2bbb677e8ce172b82b6267dce9"
+  }
+}

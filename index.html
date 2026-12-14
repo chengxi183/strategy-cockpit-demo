@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>策略开发驾驶台 · 公网快照</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light;--ink:#16252c;--muted:#56676d;--line:#dfe7e5;--paper:#f2f5f2;--white:#fff;--teal:#13766a;--deep:#102d31;--gold:#c58445;--sans:Inter,"Microsoft YaHei UI","PingFang SC",sans-serif;--mono:"IBM Plex Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:14px/1.6 var(--sans);color:var(--ink)}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #258d80;outline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,4vw,55px);font-weight:700;line-height:1.18;letter-spacing:-.035em}h2{font-size:21px;letter-spacing:-.02em}h3{font-size:16px}small{font-size:12px}.muted{color:var(--muted)}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:234px minmax(0,1fr);min-height:100vh}
+aside{background:#112a2e;color:#dceae6;padding:30px 18px 20px;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh}.brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:700;color:#f2fbf7;margin:0 5px 42px}.brand-mark{width:34px;height:34px;background:#bfe3d5;border-radius:9px;display:grid;place-items:center;flex:none}.brand-mark i{display:block;width:18px;height:17px;background:#17584f;clip-path:polygon(0 70%,31% 40%,50% 55%,84% 12%,100% 12%,100% 35%,88% 35%,54% 81%,33% 62%,0 95%)}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid transparent;border-radius:8px;background:none;text-align:left;color:#c4d8d2;width:100%;font-size:14px}.nav button:hover{background:#1c393b}.nav button[aria-current="page"]{background:#244548;color:#f4fff9;border-color:#345659}.nav-icon{width:20px;text-align:center;font-size:17px;color:#a9d9c8}.rail-foot{margin-top:auto;padding:18px 7px 0;border-top:1px solid #355155;color:#a7c2bc;font-size:12px}.rail-foot b{display:block;color:#e1f3ed;font-size:13px;margin-bottom:4px}
+main{min-width:0;padding:24px clamp(20px,3.25vw,52px) 40px;max-width:1590px;width:100%;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:1px 0 20px;color:var(--muted);font-size:13px}.top button{border:0;background:none;padding:3px 0;color:var(--teal)}.top .crumb{display:flex;align-items:center;gap:9px}.top .edition{color:#48585e;white-space:nowrap}.hero{background:var(--deep);position:relative;isolation:isolate;overflow:hidden;border-radius:15px;color:white;padding:31px 34px 29px;min-height:188px;display:flex;flex-direction:column;justify-content:center}.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.7;background:radial-gradient(ellipse at 97% 10%,#326d64 0,transparent 62%),repeating-linear-gradient(90deg,transparent 0,transparent 54px,#aad7c71a 55px,#aad7c71a 56px),repeating-linear-gradient(0deg,transparent 0,transparent 33px,#aad7c717 34px,#aad7c717 35px);mask-image:linear-gradient(90deg,transparent 4%,#000 70%)}.hero-status{display:flex;align-items:center;gap:8px;font-size:13px;color:#cbeadd;margin-bottom:12px}.dot{width:8px;height:8px;border-radius:50%;background:#8ed4b5;display:inline-block;flex:none}.hero .meta{color:#c2d8d5;margin-top:11px;font-size:13px}.hero .version{position:absolute;right:27px;top:24px;font-size:12px;color:#d0e6de}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:15px 0 16px}.metric{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:15px 16px 13px;min-width:0}.metric .key{color:var(--muted);font-size:13px}.metric strong{font:700 clamp(23px,2.65vw,36px)/1.3 var(--mono);display:block;letter-spacing:-.055em;margin:4px 0 3px}.metric:first-child strong{color:#136f61}.metric small{color:var(--muted);display:block}
+.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(235px,1fr);gap:15px}.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px 21px;min-width:0}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.switch{background:#eef4f0;border-radius:8px;display:inline-flex;padding:3px;gap:2px}.switch button,.range button{background:none;color:var(--muted);border:0;border-radius:6px;padding:5px 9px;white-space:nowrap;font-size:12px}.switch button[aria-pressed=true]{background:#fff;color:#174f46;box-shadow:0 1px 3px #182c2623;font-weight:700}.range button[aria-pressed=true]{background:#e6f2eb;color:#146056;font-weight:700}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center;margin-top:14px}.legend span{display:flex;gap:6px;align-items:center}.line{width:16px;border-top:2px solid var(--teal)}.line.compare{border-top:2px dashed #b57941}.chart{position:relative;margin:5px -6px 0}.chart canvas{display:block;width:100%;height:258px}.tooltip{pointer-events:none;position:absolute;min-width:149px;background:#143238;color:white;box-shadow:0 5px 14px #17342e35;border-radius:7px;padding:8px 10px;font-size:12px;white-space:nowrap}.tooltip small{color:#bad8cb}.chart-tail{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.chart-tail .muted{font-size:12px}
+.pressure{display:grid;margin-top:14px}.pressure-row{padding:10px 0;border-bottom:1px solid #edf0ed}.pressure-row:last-child{border-bottom:0}.pressure-label{display:flex;justify-content:space-between;gap:9px;font-size:13px;align-items:center}.pressure-label b{font-family:var(--mono);font-size:15px}.bar{height:5px;background:#edf0ec;border-radius:4px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:#73a995;border-radius:4px}.pressure-row:first-child .bar i{background:var(--teal)}.pressure-note{border-top:1px solid var(--line);color:var(--muted);font-size:12px;margin-top:12px;padding-top:12px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;margin-top:15px}.fact{padding:10px 0;border-bottom:1px solid #ebf0ed;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.fact:last-child{border:0}.fact strong{font-family:var(--mono)}.state{display:inline-flex;gap:7px;align-items:center;border-radius:6px;padding:3px 9px;background:#e4f2ea;color:#235e50;font-weight:600;font-size:12px;white-space:nowrap}.state.pending{background:#f7eee3;color:#77512d}.state .dot{background:currentColor;width:6px;height:6px}.links{display:flex;gap:9px 19px;flex-wrap:wrap;margin-top:17px;font-size:13px}.links a{white-space:nowrap}.foot{color:var(--muted);font-size:12px;margin-top:18px}
+.section-intro{margin-bottom:19px}.section-intro p{color:var(--muted);margin-top:8px}.section-intro h1{font-size:clamp(30px,4vw,43px)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:13px}th{color:var(--muted);font-weight:600;background:#f2f6f3}th,td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:last-child td{border-bottom:0}.strategy-cell{font-weight:700;font-size:15px;color:var(--teal);border:0;padding:0;background:none;text-align:left}.strategy-cell:hover{text-decoration:underline}.table-note{margin-top:15px;color:var(--muted);font-size:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.rule-list{display:grid;gap:0;margin:7px 0 0}.rule-list div{display:grid;grid-template-columns:68px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #edf0ed}.rule-list div:last-child{border:0}.rule-list dt{font-weight:700}.rule-list dd{margin:0;color:#42535a}.decision p{color:#42535a;margin:8px 0 18px}.section-gap{margin-top:15px}.number{font-family:var(--mono);color:var(--teal);white-space:nowrap}.notice{padding:13px 15px;border-left:3px solid #9d6839;background:#f8f2e9;color:#644a33;border-radius:0 8px 8px 0;margin-top:15px}[hidden]{display:none!important}
+@media(max-width:1100px){.layout{grid-template-columns:194px minmax(0,1fr)}aside{padding-inline:12px}.grid{grid-template-columns:minmax(0,1.65fr) minmax(222px,1fr)}.card{padding:16px}.metric{padding:13px 12px}}
+@media(max-width:850px){.layout{display:block}aside{position:static;height:auto;padding:13px 16px 9px;gap:9px}.brand{margin:0}.nav{display:flex;gap:4px;overflow:auto}.nav button{padding:7px 9px;min-width:max-content;width:auto}.nav-icon{width:16px}.rail-foot{display:none}main{padding-top:14px}.hero{padding:25px}.grid{grid-template-columns:1fr 250px}}
+@media(max-width:660px){.grid,.two,.lower{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:27px}.hero{min-height:170px;padding:21px}.hero .version{position:static;margin-top:10px}.chart canvas{height:234px}th,td{padding:10px 9px}.top{margin-bottom:13px}.nav button{font-size:12px}.section-intro{margin-block:10px 12px}}
+
+#forward-chart{width:100%;height:270px;display:block;margin-top:10px}
+.operations{margin:14px 0 16px}
+.operations .head{align-items:center}
+.operations .head span,.operations small{color:var(--muted);font-size:12px}
+.operations-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+.operations-grid>div{border-left:2px solid #d7e8e2;padding-left:12px}
+.operations-grid b{display:block;line-height:1.4;font-size:16px;color:var(--deep);margin:3px 0}
+.operations-grid>div:first-child{border-color:var(--teal)}
+.operations p{font-size:13px;color:#43575a}
+.operations details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.operations summary{cursor:pointer;color:var(--teal);font-size:13px;font-weight:600}
+.operations details p{margin-top:9px;overflow-wrap:anywhere}
+.operations .ops-dates{max-height:135px;overflow:auto;font-variant-numeric:tabular-nums}
+@media(max-width:1080px){.operations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.operations-grid{gap:12px 8px}.operations-grid>div{padding-left:7px}.operations-grid b{font-size:14px}}
+#forward .table-wrap{margin-top:12px}
+#catalog td:nth-child(n+3){white-space:nowrap}
+.refresh-controls{display:flex;align-items:center;gap:10px;text-align:right}
+#refresh-status{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#refresh-qlib,#recalculate-strategies{background:#13766a;color:white;border:0;border-radius:7px;padding:7px 14px;white-space:nowrap}
+#refresh-qlib:disabled,#recalculate-strategies:disabled{opacity:.65;cursor:default}
+</style>
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span>策略开发驾驶台</div>
+    <nav class="nav" aria-label="页面导航">
+      <button type="button" data-view="catalog" aria-current="page">策略总表</button>
+      <button type="button" data-view="forward">前向追踪</button>
+      <button type="button" data-view="review">策略研究</button>
+      <button type="button" data-view="panorama">全库比较</button>
+    </nav>
+    <div class="rail-foot"><b>A 股日线策略研究</b><span>前向行情截至 <span data-value="calendar"></span></span></div>
+  </aside>
+  <main>
+    <div class="top"><div class="crumb"><span>公网演示</span><span aria-hidden="true">/</span><strong id="crumb-label">策略总表</strong></div><div class="refresh-controls">
+      <span id="refresh-status" role="status">只读快照 · 行情截至 2026-12-11</span>
+      <button type="button" id="load-updated" class="secondary" hidden>载入更新</button>
+      <button type="button" id="refresh-qlib" hidden>刷新 Qlib 数据</button>
+      <button type="button" id="recalculate-strategies" hidden>从 Qlib 重算全部策略</button>
+      <a id="online-entry" class="secondary" hidden>打开在线驾驶舱</a>
+    </div></div>
+
+    <div class="strategy-context">
+      <div class="version-field"><span>策略版本</span><button type="button" id="switch-version" class="picker-trigger" aria-haspopup="dialog"></button><select id="strategy-select" hidden aria-label="策略版本"></select></div>
+      <div class="context-status"><span id="demo-label" class="state pending" hidden>演示数据</span><span id="context-mechanism" class="muted"></span><strong id="context-stage"></strong><span id="context-step" class="muted"></span><button type="button" class="secondary" id="edit-strategy" hidden>更新进度</button></div>
+    </div>
+    <section id="panorama" aria-labelledby="pan-title" hidden>
+      <header class="pan-heading"><div><h1 id="pan-title">策略研究总览</h1><p id="pan-intro"></p></div><button type="button" class="secondary" id="jump-batches">查看开发过程 ↓</button></header>
+      <div id="pan-metrics" class="pan-metrics"></div>
+      <article class="card pan-families">
+        <div class="head"><div><h2>策略家族与去重</h2><p class="muted">历史样本中的收益、回撤和压力日相似度，仅用于比较和展示。</p></div><span id="pan-sim-summary" class="muted"></span></div>
+        <div class="pan-tools">
+          <label>资产<select id="pan-sim-asset"><option value="">全部资产</option><option>A股</option><option>CTA</option><option>ETF</option><option>多资产</option></select></label>
+          <label>展示方式<select id="pan-sim-mode"><option value="representatives">只看家族代表</option><option value="families">按家族展开</option><option value="all">全部策略</option><option value="similar">仅看高度相似</option><option value="single">独立组</option><option value="new">最新登记日</option></select></label>
+          <label>成员显示门槛<select id="pan-sim-threshold"><option value="0.82">≥ 0.82</option><option value="0.90">≥ 0.90</option><option value="0.95">≥ 0.95</option></select></label>
+        </div>
+        <p id="pan-sim-note" class="table-note"></p>
+        <div class="pan-scroll pan-family-scroll"><table><thead><tr><th>策略家族</th><th>资产</th><th>成员数</th><th>策略详情</th><th>来源</th><th>相似度与对照</th><th>历史年化</th><th>历史回撤</th><th>2026收益</th><th>2026回撤</th><th>模拟区间</th></tr></thead><tbody id="pan-family-rows"></tbody></table></div>
+      </article>
+      <article class="card pan-comparison">
+        <div class="head"><h2>2026 年前向收益比较</h2></div>
+        <div class="pan-tools"><fieldset class="mechanism-field"><legend>策略标签</legend><div id="pan-family-buttons" class="filter-choices"></div></fieldset><select id="pan-family" hidden aria-label="研究机制"><option value="">全部标签</option></select><label>开发批次<select id="pan-filter-batch"><option value="">全部冻结批次</option></select></label></div>
+        <div class="compare-picks"><div><span>观察策略</span><button type="button" id="pan-pick" class="picker-trigger" aria-haspopup="dialog"></button></div><div><span>对照策略</span><button type="button" id="pan-pair" class="picker-trigger" aria-haspopup="dialog"></button></div><button type="button" id="pan-clear-pair" class="text-control" hidden>移除对照</button></div>
+        <div class="period-controls"><p id="pan-period" class="muted" aria-live="polite"></p><label>比较区间<select id="pan-window"><option value="all">全部共同日期</option><option value="60">近 60 个共同收益日</option><option value="20">近 20 个共同收益日</option></select></label></div>
+        <p class="table-note" id="pan-sample-note"></p>
+        <div class="pan-plot"><canvas id="pan-chart" aria-label="所选策略累计收益、中位数和分布区间" tabindex="0"></canvas><p id="pan-empty" hidden></p></div>
+        <div id="pan-legend" class="pan-legend"></div><div id="pan-point" class="pan-point" aria-live="polite"></div>
+        <div id="pan-rules" class="rule-comparison" hidden>
+          <div class="head"><h3>冻结规则对照</h3><label><input id="pan-diff-only" type="checkbox" checked>仅显示差异</label></div>
+          <div class="table-wrap"><table><thead><tr><th>比较项目</th><th id="pan-rule-left"></th><th id="pan-rule-right"></th></tr></thead><tbody id="pan-rule-rows"></tbody></table></div>
+        </div>
+        <details class="pan-list" open><summary id="pan-list-title">策略收益明细</summary><div id="pan-history-period" class="muted"></div><div class="pan-scroll"><table><thead><tr><th>策略 / 开发记录</th><th><button data-order="cagr">历史扣费 CAGR</button></th><th><button data-order="histdd">历史最大回撤</button></th><th><button id="pan-sort" data-order="net">累计扣费收益</button></th><th><button data-order="dd">区间最大回撤</button></th><th>账本状态</th></tr></thead><tbody id="pan-rows"></tbody></table></div></details>
+      </article>
+      <article class="card pan-development" id="pan-development"><div class="head"><h2>策略开发过程</h2><a href="资料/策略开发SOP.md">开发 SOP ↗</a></div><p class="muted"><a href="资料/20261123_研发复盘与改进提案.md">研发复盘 ↗</a>　<a href="资料/20261122_存量准入复核.csv">存量准入复核 ↗</a></p>
+        <div id="pan-batches" class="pan-batches"></div><div class="head pan-batch-head"><div><h3 id="pan-batch-title"></h3><p id="pan-batch-stats" class="muted"></p></div><div id="pan-evidence"></div></div>
+        <div class="pan-tools"><label>评审结果<select id="pan-outcome"></select></label><label>查找候选<input type="search" id="pan-search" placeholder="名称、机制或规则"></label></div>
+        <div class="pan-scroll"><table><thead><tr><th>候选 / 研究详情</th><th>结论</th><th>自然年 CAGR</th><th>历史回撤</th><th>相邻限价 CAGR</th><th>同池抽样 CAGR</th><th>评审记录</th></tr></thead><tbody id="pan-candidates"></tbody></table></div>
+      </article>
+    </section>
+    <section id="catalog" aria-labelledby="catalog-title" hidden>
+      <header class="section-intro head"><div><h1 id="catalog-title">策略总表</h1><p>收益、回撤与分级均按 2026 年初至各版本截止日的费后前向回放计算。</p></div><button type="button" class="primary" id="new-strategy" hidden>新建策略</button></header>
+      <article class="card">
+        <div class="catalog-filters"><label>搜索策略<input type="search" id="strategy-search" placeholder="名称、版本、机制或标签"></label><label>前向评审<select id="catalog-life"><option value="">跟踪中</option><option>实盘测试候选</option><option>重点跟踪</option><option>继续观察</option><option>待补数据</option><option value="已剔除">已剔除 · 历史回收站</option></select></label><label>研究阶段<select id="stage-filter"><option value="">全部</option></select></label><label class="frozen-filter"><input type="checkbox" id="only-frozen" checked>只看已纳入跟踪</label></div>
+        <details class="section-gap"><summary>按标签筛选（可多选，须同时匹配）</summary><div id="catalog-tags" class="filter-choices section-gap" role="group" aria-label="策略标签"></div><details class="section-gap"><summary>查看标签定义</summary><dl id="catalog-glossary"></dl></details></details>
+        <details class="grade-rules"><summary>观察、晋级与剔除规则</summary><dl class="records" id="grade-rules"></dl></details>
+        <p id="catalog-match" class="muted" aria-live="polite"></p>
+        <div class="table-wrap section-gap"><table class="catalog-table"><thead><tr><th>策略版本</th><th>前向分级</th><th>2026 回放收益</th><th>回放年化</th><th>2026 最大回撤</th><th>覆盖至</th></tr></thead><tbody id="strategy-rows"></tbody></table></div>
+        <p id="catalog-empty" class="muted section-gap" hidden>没有匹配的策略。</p>
+      </article>
+    </section>
+
+    <section id="review" aria-labelledby="review-title" hidden>
+      <header class="section-intro head"><div><h1 id="review-title">策略研究</h1><p id="review-context"></p></div><button type="button" class="secondary" data-view="forward" id="review-forward">查看前向追踪 ↗</button></header>
+      <article class="card section-gap" id="rules-card">
+        <div class="head"><h2>策略思路与交易规则</h2><a data-source="freeze">查看冻结清单 ↗</a></div>
+        <p id="rule-warning" class="notice" hidden></p>
+        <p id="reader-summary" class="section-gap"></p>
+        <dl id="rules-summary" class="reader-layers"></dl><div id="reader-components"></div>
+      </article>
+      <article class="card operations" id="review-operations" hidden></article>
+      <article class="card section-gap" id="review-evidence">
+        <div class="head"><h2>评审依据</h2><a data-source="report">查看历史评审 ↗</a></div>
+        <dl class="reader-layers" id="reader-evidence"></dl>
+        <div id="decisions-card"><h3>规则取舍</h3><div id="rule-decisions"></div></div>
+      </article>
+      <details class="card section-gap" id="historical-performance">
+        <summary>历史表现与压力测试</summary>
+        <div class="metrics">
+          <div class="metric"><div class="key" id="overview-cagr-label">扣费 CAGR（自然年）</div><strong data-value="cagr"></strong><small id="target-cagr"></small></div>
+          <div class="metric"><div class="key">收盘最大回撤</div><strong data-value="mdd"></strong><small id="target-mdd"></small></div>
+          <div class="metric"><div class="key">历史信号日</div><strong data-value="signals"></strong><small id="historical-rounds"></small></div>
+        </div>
+        <div class="grid" id="history-cards">
+          <article class="card" id="historical-chart-card">
+            <div class="head"><h2>历史净值</h2><div class="switch" role="group" aria-label="图表指标"><button type="button" data-chart="nav" aria-pressed="true">净值</button><button type="button" data-chart="drawdown" aria-pressed="false">回撤</button></div></div>
+            <div class="legend"><span><i class="line"></i><span id="historical-series-name"></span></span><span><i class="line compare"></i><span id="historical-compare-name"></span></span></div>
+            <div class="chart"><canvas id="performance" tabindex="0" aria-label="历史净值曲线，可用方向键查看交易日"></canvas><div id="tooltip" class="tooltip" hidden></div></div>
+            <div class="chart-tail"><span class="muted" id="chart-note">初始净值 1.00 · 按日收盘估值</span><div class="range" id="history-ranges" role="group" aria-label="回测显示区间"><button type="button" data-range="all" aria-pressed="true">全期</button></div></div>
+          </article>
+          <article class="card" id="pressure-card">
+            <h2>压力测试</h2><small class="muted">扣费年化（252 日）</small>
+            <div id="pressure" class="pressure"></div>
+            <div class="pressure-note">剔除贡献最高两轮后，仍保留 <b data-value="retention"></b> 的基准年化。</div>
+          </article>
+        </div>
+        <div class="lower">
+          <article class="card" id="phases-card"><h2>分期表现</h2><small class="muted">各期扣费年化（252 日）</small><div id="phases"></div></article>
+          <article class="card" id="historical-notes"><h2>评审备注</h2><div id="overview-notes"></div></article>
+        </div>
+      </details>
+      <div id="research-comparisons" hidden></div>
+      <details class="card section-gap" id="parameters-card"><summary>核对冻结参数与原始清单</summary>
+        <div id="parameter-groups" class="parameter-grid"></div><a data-source="freeze">完整冻结清单 ↗</a>
+      </details>
+      <details class="card section-gap" id="model-card"><summary>排序模型</summary><div class="links"><a data-source="factor">因子证据 ↗</a></div><p id="model-note" class="muted section-gap"></p><div class="table-wrap section-gap"><table><thead><tr><th scope="col">特征</th><th scope="col">冻结系数</th></tr></thead><tbody id="factor-rows"></tbody></table></div></details>
+      <details class="card section-gap" id="sop-audit"><summary>查看八步研发审计与底稿</summary><div id="sop-steps" class="sop-grid"></div><a data-source="sop">开发 SOP 原文 ↗</a></details>
+    <details class="card section-gap research-detail" id="experiments">
+      <summary>历史实验</summary>
+      <div id="experiment-history">
+      <article class="card">
+        <div class="head"><h2>选择对照条件</h2><button type="button" id="save-experiment" hidden class="secondary">登记待测配置</button></div>
+        <div class="form-grid experiment-controls">
+          <label>实验规格<select id="experiment-rule"></select></label>
+          <label>开盘买入限价<select id="experiment-limit"></select></label>
+          <label>压力场景<select id="experiment-variant"></select></label>
+          <label>历史区间<select id="experiment-period"></select></label>
+        </div>
+        <div id="experiment-results" class="metrics" aria-live="polite"></div>
+        <p id="experiment-status" class="muted" role="status"></p>
+      </article>
+      <article class="card section-gap"><div class="head"><div><h2>同条件实验台账</h2><p id="run-context" class="muted"></p></div></div>
+        <div class="table-wrap section-gap"><table><thead><tr><th>实验规格</th><th>扣费年化（252 日）</th><th>年化差</th><th>最大收盘回撤</th><th>平均仓位</th><th>底稿</th></tr></thead><tbody id="run-rows"></tbody></table></div>
+      </article>
+      <div class="two section-gap" id="sensitivity-cards"></div>
+      <article class="card section-gap"><div class="head"><h2>分期对照（252 日折年）</h2><a data-source="sensitivity">敏感性底稿 ↗</a></div><div class="table-wrap section-gap"><table><thead><tr><th scope="col">历史区间</th><th scope="col">候选年化</th><th scope="col">基准年化</th><th scope="col">年化差</th><th scope="col">候选回撤</th><th scope="col">基准回撤</th></tr></thead><tbody id="experiment-rows"></tbody></table></div></article>
+      </div>
+    </details>
+
+    <details class="card section-gap research-detail" id="journal">
+      <summary>研究日志</summary>
+      <article class="card section-gap" id="demo-journal" hidden><h2>演示研究记录</h2><dl id="demo-journal-rows" class="records"></dl></article>
+      <article class="card">
+        <div class="head"><label class="inline-field">状态 <select id="journal-filter"><option value="">全部</option></select></label><button type="button" class="primary" id="new-study" hidden>新建研究</button></div>
+        <p id="journal-status" class="muted section-gap" role="status"></p>
+        <div class="table-wrap section-gap" id="journal-table" hidden><table><thead><tr><th scope="col">研究</th><th scope="col">SOP 环节</th><th scope="col">状态</th><th scope="col">更新时间</th></tr></thead><tbody id="journal-rows"></tbody></table></div>
+      </article>
+      <dialog id="study-dialog">
+        <form id="study-form">
+          <div class="head"><h2 id="study-title">新建研究</h2><button type="button" id="close-study" class="secondary">关闭</button></div>
+          <div class="form-grid study-grid">
+            <label>研究名称<input name="title" required maxlength="160"></label>
+            <label>收益机制<input name="mechanism" required maxlength="120"></label>
+            <label>对照版本<input name="baseline" maxlength="120"></label>
+            <label>SOP 环节<select name="step"></select></label>
+            <label>研究状态<select name="status"></select></label>
+          </div>
+          <div class="study-notes">
+            <label>研究假设<textarea name="hypothesis" required rows="2" maxlength="4000"></textarea></label>
+            <label>验证口径与通过条件<textarea name="criteria" required rows="3" maxlength="4000"></textarea></label>
+            <label>参数、数据与报告路径<textarea name="parameters" rows="3" maxlength="8000"></textarea></label>
+            <label>结论及去留理由<textarea name="conclusion" rows="3" maxlength="4000"></textarea></label>
+          </div>
+          <div class="head"><p class="muted" id="study-status" role="status"></p><button type="submit" class="primary" id="submit-study">保存记录</button></div>
+        </form>
+      </dialog>
+    </details>
+    </section>
+
+    <section id="forward" aria-labelledby="forward-title" hidden>
+      <header class="section-intro head"><div><h1 id="forward-title">2026 年前向回放</h1><p id="forward-context"></p></div><button class="secondary" type="button" data-view="review">查看策略规则 ↗</button></header>
+      <p id="forward-empty" class="card muted" hidden>该策略尚未接入前向账本。冻结并发布账本后，这里会显示追踪结果。</p>
+      <div id="forward-workspace">
+      <p id="tracking-warning" class="notice" hidden></p>
+      <p id="registration-ledger" class="muted" hidden></p>
+      <div class="tracking-coverage"><p id="forward-period"></p><span id="forward-status" class="state"></span></div>
+      <div class="metrics">
+        <div class="metric"><div class="key">期末净值</div><strong id="account-nav" data-value="nav"></strong><small>期初净值 1.0000</small></div>
+        <div class="metric"><div class="key">累计收益</div><strong id="forward-return"></strong><small>模拟扣费</small></div>
+        <div class="metric"><div class="key">收盘最大回撤</div><strong id="forward-mdd"></strong><small>按已入账交易日</small></div>
+        <div class="metric"><div class="key">中证 800 同期收益</div><strong id="forward-benchmark"></strong><small>收盘价格基准</small></div>
+      </div>
+      <div class="notice" id="forward-message" role="status" hidden></div>
+      <article id="recent-window" class="card operations" hidden></article>
+      <article class="card operations" id="forward-operations" hidden></article>
+      <details class="card tracking-grade" id="forward-review-card" hidden><summary id="forward-review-title">前向分级依据</summary><p class="muted" id="forward-review-state"></p><dl class="reader-layers" id="forward-review"></dl></details>
+      <div class="tracking-workspace">
+      <article class="card">
+        <div class="head"><h2>净值与回撤</h2><div class="switch" role="group" aria-label="查看区间"><button type="button" data-forward-range="20">近 20 日</button><button type="button" data-forward-range="60">近 60 日</button><button type="button" data-forward-range="all" aria-pressed="true">全期</button></div></div>
+        <div class="legend tracking-legend"><span><i class="line"></i>策略净值</span><span><i class="line tracking-benchmark"></i>中证 800</span><span><i class="line tracking-drawdown"></i>策略回撤</span></div>
+        <canvas id="forward-chart" aria-label="前向净值和回撤，单击或按左右方向键选择日期" tabindex="0"></canvas>
+        <p class="tracking-readout mono" id="tracking-readout" aria-live="polite"></p>
+        <p class="table-note" id="forward-freeze-note"></p>
+      </article>
+      <article class="card tracking-day">
+        <div class="head"><h2>交易日追踪</h2><label class="inline-field">日期<input id="tracking-date" type="date"></label></div>
+        <div id="tracking-day-data" aria-live="polite"></div>
+      </article>
+      </div>
+      <article class="card section-gap" id="tracking-stock" hidden>
+        <div class="head"><div><h2>个股复盘</h2><p class="muted">按该版本当时记录的候选、模拟交易与日末持仓核对。</p></div><label class="inline-field">股票<input id="tracking-stock-query" type="search" placeholder="输入代码或名称"></label></div>
+        <div id="tracking-stock-shortcuts" class="tracking-shortcuts"></div><div id="tracking-stock-result"></div>
+      </article>
+      <p id="account-missing" class="card section-gap muted" hidden>该账本的成交明细尚未发布。</p>
+      <article class="card section-gap" id="return-breakdown" hidden>
+        <div class="head"><h2>收益构成</h2><span id="return-window" class="muted"></span></div>
+        <div id="return-components" class="metrics"></div>
+        <p class="table-note" id="return-interpretation"></p>
+        <div class="two section-gap">
+          <div><h3>月度收益</h3><div id="monthly-returns" class="monthly-returns"></div></div>
+          <div><h3>已实现收益按退出原因</h3><div class="table-wrap"><table><thead><tr><th>退出原因</th><th>平仓笔数</th><th>胜率</th><th>收益贡献</th></tr></thead><tbody id="exit-breakdown"></tbody></table></div></div>
+        </div>
+      </article>
+      <article class="card section-gap" id="stock-attribution" hidden>
+        <div class="head"><div><h2>按股票拆分盈亏</h2><p class="muted" id="stock-boards"></p></div></div>
+        <div class="trade-filters">
+          <label>股票<input type="search" id="stock-query" placeholder="代码或名称"></label>
+          <label>板块<select id="stock-board"><option value="">全部</option></select></label>
+          <label>排序<select id="stock-sort">
+            <option value="total">合计贡献从高到低</option>
+            <option value="loss">合计贡献从低到高</option>
+            <option value="realized">已实现贡献从高到低</option>
+            <option value="unrealized">浮动贡献从高到低</option>
+          </select></label>
+        </div>
+        <p class="table-note" id="stock-attribution-note"></p>
+        <div class="table-wrap"><table><thead><tr>
+          <th scope="col">股票</th><th scope="col">板块</th><th scope="col">已实现</th>
+          <th scope="col">期末浮动</th><th scope="col">合计贡献</th>
+          <th scope="col">买入 / 卖出</th><th scope="col">平仓</th><th scope="col">费用</th>
+        </tr></thead><tbody id="stock-rows"></tbody></table></div>
+        <div class="head section-gap"><span class="muted" aria-live="polite" id="stock-count"></span><div class="switch"><button type="button" id="stock-prev">上一页</button><button type="button" id="stock-next">下一页</button></div></div>
+      </article>
+      <article class="card section-gap" id="trade-detail" hidden>
+        <div class="head"><h2>交易明细</h2><div class="switch" aria-label="交易类型"><button type="button" id="mode-fills" aria-pressed="true">买卖成交</button><button type="button" id="mode-closed" aria-pressed="false">平仓损益</button></div></div>
+        <div class="trade-filters">
+          <label>股票<input type="search" id="trade-symbol" placeholder="代码或名称"></label>
+          <label id="trade-side-field">买卖方向<select id="trade-side"><option value="">全部</option><option value="buy">买入</option><option value="sell">卖出</option></select></label>
+          <label>月份<select id="trade-month"><option value="">全部</option></select></label>
+          <label>退出原因<select id="trade-reason"><option value="">全部</option></select></label>
+        </div>
+        <p id="trade-price-basis" class="table-note"></p>
+        <div class="table-wrap"><table><thead><tr id="trade-columns"></tr></thead><tbody id="trade-rows"></tbody></table></div>
+        <div class="head section-gap"><span class="muted" aria-live="polite" id="trade-count"></span><div class="switch"><button type="button" id="trade-prev">上一页</button><button type="button" id="trade-next">下一页</button></div></div>
+      </article>
+      <details class="card section-gap" id="combo-legs" hidden><summary>子账户收盘明细</summary><div class="table-wrap"><table><thead><tr><th>子账户</th><th>现金（元）</th><th>持仓市值（元）</th><th>持仓数</th><th>当日费用（元）</th></tr></thead><tbody id="combo-leg-rows"></tbody></table></div></details>
+      <div>
+      <article class="card section-gap" id="diagnostic-card" hidden>
+        <div class="head"><div><h2>选股增量</h2><p class="muted">同一信号日比较入选股、深跌池和中证 800</p></div></div>
+        <div id="diagnostic-kpis" class="metrics" aria-live="polite"></div>
+        <details id="diagnostic-details"><summary>逐日查看收益和候选池规模</summary>
+          <div class="table-wrap"><table><thead><tr><th>信号日</th><th>观察截至</th><th>深跌池股数</th><th>入选股</th><th>深跌池</th><th>中证 800</th><th>入选减深跌池</th></tr></thead><tbody id="diagnostic-rows"></tbody></table></div></details>
+        <p id="diagnostic-note" class="table-note"></p>
+      </article>
+      <details class="card section-gap"><summary>最近信号</summary><p id="no-signals" class="section-gap muted">暂无随前向账本发布的信号明细</p>
+        <div id="signal-table" class="table-wrap" hidden><table><thead><tr><th>日期</th><th>入场条件</th><th>候选池股数</th><th>入选股名单</th></tr></thead><tbody id="signal-rows"></tbody></table></div>
+      </details>
+      <details class="card section-gap"><summary>数据来源与计算口径</summary><div class="links"><a data-source="forward">前向账本摘要 ↗</a><a data-source="freeze">冻结清单 ↗</a><a data-source="sourceAudit">行情校验 ↗</a></div><div class="two section-gap">
+        <article class="card"><h2>数据健康</h2><dl id="source-health" class="records"></dl></article>
+        <article class="card"><h2>账本核对</h2><dl id="ledger-health" class="records"></dl></article>
+      </div></details>
+      </div>
+      </div>
+    </section>
+
+      <dialog id="strategy-dialog"><form id="strategy-form">
+        <div class="head"><h2 id="strategy-dialog-title">新建策略</h2><button type="button" class="secondary" id="close-strategy">关闭</button></div>
+        <div class="study-notes section-gap">
+          <label>策略名称<input name="name" required maxlength="80"></label>
+          <label>版本编号<input name="version" required pattern="[a-z][a-z0-9_]{1,63}" placeholder="例如 reversal_v2" maxlength="64"></label>
+          <label>收益机制<input name="mechanism" required maxlength="120"></label>
+          <label>研究假设<textarea name="hypothesis" required maxlength="3000" rows="3"></textarea></label>
+          <div class="form-grid progress-fields" id="strategy-progress-fields" hidden>
+            <label>研究阶段<select name="stage"></select></label>
+            <label>SOP 步骤<select name="sop_step"></select></label>
+          </div>
+        </div>
+        <div class="head"><p class="muted" id="strategy-save-status" role="status"></p><button type="submit" id="submit-strategy" class="primary">登记策略</button></div>
+      </form></dialog>
+
+    <footer class="foot">
+      <div class="links"><a data-source="report">历史评审</a><a data-source="account">账户统计 CSV</a><a data-source="freeze">冻结清单 JSON</a></div>
+    </footer>
+  </main>
+</div>
+<dialog id="version-picker" aria-labelledby="picker-title">
+  <div class="head"><h2 id="picker-title">选择策略</h2><button type="button" class="secondary" id="picker-close">关闭</button></div>
+  <div class="picker-levels">
+    <label>策略标签<select id="picker-mechanism"></select></label>
+    <label>入场与退出<select id="picker-policy"></select></label>
+    <label>选股方法<select id="picker-method"></select></label>
+  </div>
+  <div class="picker-trail"><span id="picker-path"></span><button type="button" id="picker-reset" class="text-control">重置筛选</button></div>
+  <label for="picker-query">搜索名称、版本、机制或批次</label><input type="search" id="picker-query" autocomplete="off" placeholder="例如：缩量　六日">
+  <div class="picker-meta"><span id="picker-count" role="status"></span><span>↑ ↓ 移动 · Enter 选择</span></div>
+  <div id="picker-results"></div>
+</dialog>
+<script type="module" src="snapshot.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+﻿rule,limit,period,variant,cagr,cagr_calendar,mdd
+qqq_loss_frequency,5,full,base,0.2280670605579338,0.21897904612795727,-0.22417336783139608
+qqq_loss_frequency,4,full,base,0.23026104196604114,0.22107798693114766,-0.22593103882685472

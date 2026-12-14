@@ -1,0 +1,89 @@
+{
+  "strategy_version": "stock_formula_gtja191_056_v1",
+  "registered_on": "2026-12-05",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 16193503.182983557,
+      "nav": 16193503.182983557,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 16708278.301480742,
+      "nav": 16708278.301480742,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "version": "stock_formula_gtja191_056_v1",
+    "model": "gtja191_056",
+    "fields": [
+      "gtja191_056"
+    ],
+    "directions": [
+      -1
+    ],
+    "weight": 0.26,
+    "pool": "small",
+    "gate": "season",
+    "step": 7,
+    "seats": 12,
+    "cap": 0.96,
+    "market_cap_cny": [
+      400000000.0,
+      10000000000.0
+    ],
+    "minimum_adv": 15000000.0,
+    "nearby": 3,
+    "coverage": {
+      "gtja191_056": {
+        "cells": 8331388,
+        "minimum": 1807,
+        "history_sha256": "58580ae1ebf01d39c9e7befd86e5a665f071d819cb17e6d83f51387a184f254f"
+      }
+    },
+    "year_end_plan": [],
+    "previous_corr": 0.6836308790217471,
+    "previous_version": "stock_multifactor_balance_sheet_repair_v1",
+    "execution": "市值 4–100 亿元，近 20 日均成交额至少 1500 万元。开仓条件为 2、3、5、7、8、10、11 月。每 7 个交易日复查，最多 12 席，目标仓位 96%。信号次日开盘撮合，采用驾驶舱双档限价、费用和成交约束。",
+    "formulas": {
+      "gtja191_056": "(RANK((OPEN-TSMIN(OPEN,12)))<RANK((RANK(CORR(SUM(((HIGH+LOW)/2),19),SUM(MEAN(VOLUME,40),19),13))^5)))"
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股双Alpha因子_20261205/研究方案.md": "4db666d059931de49dace9e15f2912fa13a99476a728233ebb07ca5f4fe3fc6e",
+    "开发中策略/A股双Alpha因子_20261205/formula_research.py": "f7c503e4dd654afd03cfd3577dda8f3c7478fab9beaf1f2f4393f98a5d036c43",
+    "开发中策略/A股双Alpha因子_20261205/formula_alpha_rules.py": "48c163c8b9e55d3539ab74de3667edbe8605e86601de747609e37b07bd227152",
+    "开发中策略/A股双Alpha因子_20261205/verify.py": "7a00b76f663a784e42f557c244896e2dab20c25b0b41e5f1f4343bdcd4573813",
+    "开发中策略/A股双Alpha因子_20261205/历史输入审计.json": "3589cef453564222072946e5c36eb2e05aeb23c626efe4312631caa876267df8",
+    "开发中策略/A股双Alpha因子_20261205/冻结名单.json": "d72eb22e32942ac8282a268e719d6a007ac2e5a2b9deb89e133e3228d0b00484",
+    "开发中策略/A股双Alpha因子_20261205/同批历史相关.csv": "4d4a44b52a4ca174071a51fd34538a9fd393929c21dcef034c02060b7fbf2994",
+    "策略研究流水线_本地版/stock_formula_alpha_forward.py": "cc183e8e3eb9ed99593e22343809eca51bd9c4100f0731b3e5b78fc3ef2fb36f",
+    "策略研究流水线_本地版/collect_formula_alphas.py": "f0e02619f769f3b0c2def2bf7c334a61d67ff65de934a4e8a0e29315bd9a026a",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "开发中策略/A股双Alpha因子_20261205/gtja191_056_qualified.csv": "aa6c2ae177a4c47d65b76313ace8cc6138b6b090f5a09f11a2ee457d21b9b4fa",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_056_v1/历史账户.csv": "92cf302f5dd160f53d8924a06b60034f4e7592e8338fe2f95e0f1b4a3cce2d80",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_056_v1/历史净值.csv": "4b23a38df672d7400c659d9c1805bc12d48bcfd4d4bebd917de6b5e4e6dc32b0",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_056_v1/历史逐笔.csv": "b0429798fe7ae176f74b19540094fea96b1f68800df3fdac86aaaa4c3b31e519",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_056_v1/historical_state.json": "5a4ff477403ceb45b2360464a6e1cc028cf4a2980c9067d313d19b82d9614457",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_056_v1/profile.json": "7a20ebe0080cbf3cbdf4b0af997a2536ad5c5d2ead6f496f15ab2dfc3c4b8d59",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_056_v1/历史评审.md": "ae15992e3dd0f577c7bb68194c8b5c698260b729d5adff6f7f95bac1ea727cde"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-05T10:58:21+08:00"
+}

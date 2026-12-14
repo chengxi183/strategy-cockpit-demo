@@ -1,0 +1,217 @@
+{
+  "strategy_version": "stock_formula_alpha101_002_v1",
+  "registered_on": "2026-12-05",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 2069932.6502143792,
+      "nav": 6297077.624637332,
+      "positions": {
+        "BJ920508": {
+          "units": 278469.85038813885,
+          "pending": false,
+          "cost": 565243.8282627868,
+          "entry": "2025-12-22",
+          "last_close": 1.8616913557052612
+        },
+        "BJ920976": {
+          "units": 143788.79166979753,
+          "pending": false,
+          "cost": 555684.2032241821,
+          "entry": "2025-12-22",
+          "last_close": 3.937436103820801
+        },
+        "BJ920454": {
+          "units": 106394.21611493599,
+          "pending": false,
+          "cost": 486302.7246487427,
+          "entry": "2025-12-22",
+          "last_close": 4.464964389801025
+        },
+        "BJ920957": {
+          "units": 151314.11620474767,
+          "pending": false,
+          "cost": 342741.978248291,
+          "entry": "2025-12-22",
+          "last_close": 2.0867562294006348
+        },
+        "BJ920374": {
+          "units": 169133.96613831466,
+          "pending": false,
+          "cost": 440223.90955718997,
+          "entry": "2025-12-22",
+          "last_close": 2.497849941253662
+        },
+        "BJ920149": {
+          "units": 206264.9791988382,
+          "pending": false,
+          "cost": 237504.85348892212,
+          "entry": "2025-12-22",
+          "last_close": 1.0938133001327515
+        },
+        "SZ001336": {
+          "units": 487530.152805356,
+          "pending": false,
+          "cost": 586909.1437536621,
+          "entry": "2025-12-22",
+          "last_close": 1.0836999416351318
+        },
+        "SZ301198": {
+          "units": 599763.1302241732,
+          "pending": false,
+          "cost": 572847.8936366272,
+          "entry": "2025-12-22",
+          "last_close": 1.007290244102478
+        },
+        "BJ920207": {
+          "units": 172076.48888448425,
+          "pending": false,
+          "cost": 555579.119682312,
+          "entry": "2025-12-22",
+          "last_close": 3.31945538520813
+        }
+      }
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 2081335.5196217392,
+      "nav": 6368720.4819848435,
+      "positions": {
+        "BJ920508": {
+          "units": 284445.5982505452,
+          "pending": false,
+          "cost": 577373.5241482544,
+          "entry": "2025-12-22",
+          "last_close": 1.861691355705261
+        },
+        "BJ920976": {
+          "units": 145158.20873331942,
+          "pending": false,
+          "cost": 560976.4337310791,
+          "entry": "2025-12-22",
+          "last_close": 3.937436103820801
+        },
+        "BJ920454": {
+          "units": 107510.23936089686,
+          "pending": false,
+          "cost": 491403.80218002317,
+          "entry": "2025-12-22",
+          "last_close": 4.464964389801025
+        },
+        "BJ920957": {
+          "units": 152515.02188891234,
+          "pending": false,
+          "cost": 345462.152678833,
+          "entry": "2025-12-22",
+          "last_close": 2.0867562294006348
+        },
+        "BJ920374": {
+          "units": 171078.03471461713,
+          "pending": false,
+          "cost": 445283.9544946289,
+          "entry": "2025-12-22",
+          "last_close": 2.497849941253662
+        },
+        "BJ920149": {
+          "units": 208380.51744703142,
+          "pending": false,
+          "cost": 239940.80070419313,
+          "entry": "2025-12-22",
+          "last_close": 1.0938133001327515
+        },
+        "SZ001336": {
+          "units": 496558.48896841815,
+          "pending": false,
+          "cost": 597777.8316009522,
+          "entry": "2025-12-22",
+          "last_close": 1.0836999416351318
+        },
+        "SZ301198": {
+          "units": 612232.2181706217,
+          "pending": false,
+          "cost": 584757.4132548523,
+          "entry": "2025-12-22",
+          "last_close": 1.007290244102478
+        },
+        "BJ920207": {
+          "units": 174100.9181654782,
+          "pending": false,
+          "cost": 562115.344619751,
+          "entry": "2025-12-22",
+          "last_close": 3.31945538520813
+        }
+      }
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "version": "stock_formula_alpha101_002_v1",
+    "model": "alpha101_002",
+    "fields": [
+      "alpha101_002"
+    ],
+    "directions": [
+      -1
+    ],
+    "weight": 0.5,
+    "pool": "tiny",
+    "gate": "smalltrend",
+    "step": 9,
+    "seats": 9,
+    "cap": 0.84,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "nearby": 4,
+    "coverage": {
+      "alpha101_002": {
+        "cells": 8805956,
+        "minimum": 2200,
+        "history_sha256": "e0a750140807d58b28e192b78241d93b3d597e8e5e98bd9067dfe91979348262"
+      }
+    },
+    "year_end_plan": [],
+    "previous_corr": 0.7480891027482087,
+    "previous_version": "stock_multifactor_asset_efficiency_v1",
+    "execution": "市值 4–50 亿元，近 20 日均成交额至少 1000 万元。开仓条件为 小盘趋势。每 9 个交易日复查，最多 9 席，目标仓位 84%。信号次日开盘撮合，采用驾驶舱双档限价、费用和成交约束。",
+    "formulas": {
+      "alpha101_002": "(-1 * correlation(rank(delta(log(volume), 2)), rank(((close - open) / open)), 6))"
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股双Alpha因子_20261205/研究方案.md": "4db666d059931de49dace9e15f2912fa13a99476a728233ebb07ca5f4fe3fc6e",
+    "开发中策略/A股双Alpha因子_20261205/formula_research.py": "f7c503e4dd654afd03cfd3577dda8f3c7478fab9beaf1f2f4393f98a5d036c43",
+    "开发中策略/A股双Alpha因子_20261205/formula_alpha_rules.py": "48c163c8b9e55d3539ab74de3667edbe8605e86601de747609e37b07bd227152",
+    "开发中策略/A股双Alpha因子_20261205/verify.py": "7a00b76f663a784e42f557c244896e2dab20c25b0b41e5f1f4343bdcd4573813",
+    "开发中策略/A股双Alpha因子_20261205/历史输入审计.json": "3589cef453564222072946e5c36eb2e05aeb23c626efe4312631caa876267df8",
+    "开发中策略/A股双Alpha因子_20261205/冻结名单.json": "d72eb22e32942ac8282a268e719d6a007ac2e5a2b9deb89e133e3228d0b00484",
+    "开发中策略/A股双Alpha因子_20261205/同批历史相关.csv": "4d4a44b52a4ca174071a51fd34538a9fd393929c21dcef034c02060b7fbf2994",
+    "策略研究流水线_本地版/stock_formula_alpha_forward.py": "cc183e8e3eb9ed99593e22343809eca51bd9c4100f0731b3e5b78fc3ef2fb36f",
+    "策略研究流水线_本地版/collect_formula_alphas.py": "f0e02619f769f3b0c2def2bf7c334a61d67ff65de934a4e8a0e29315bd9a026a",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "开发中策略/A股双Alpha因子_20261205/alpha101_002_qualified.csv": "c407951cbe3e46a60094ee5e8e18dcbce1a3e4d937edd123875c58358a0fb199",
+    "策略研究流水线_本地版/strategies/stock_formula_alpha101_002_v1/历史账户.csv": "afc847ee96656c2c220a58805908de2030be6776617f6374c8b2402efc31dca0",
+    "策略研究流水线_本地版/strategies/stock_formula_alpha101_002_v1/历史净值.csv": "00b8b3650bb71555a62d87e56a9c723def89d9a50050e46fc8859014238c000a",
+    "策略研究流水线_本地版/strategies/stock_formula_alpha101_002_v1/历史逐笔.csv": "5c89ba4ed0d111495c4f4eef53996fee4803aca92d0ea95706f0df9c9b41ae84",
+    "策略研究流水线_本地版/strategies/stock_formula_alpha101_002_v1/historical_state.json": "6afe17810e3442b225db982679332add148abd572f642cbc16d8f9996c4126d7",
+    "策略研究流水线_本地版/strategies/stock_formula_alpha101_002_v1/profile.json": "2adfac267e7f6fefc5880b7b67830acf89120de83184018068ff5f0888505f38",
+    "策略研究流水线_本地版/strategies/stock_formula_alpha101_002_v1/历史评审.md": "1f936c8da1d10d341f0f9b60b31c0f0c034b442258e7847c7f80c43778548908"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-05T10:58:21+08:00"
+}

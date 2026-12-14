@@ -1,0 +1,288 @@
+{
+  "strategy_version": "stock_wide_price_pressure_v1",
+  "selected_on": "2026-12-12",
+  "historical_cutoff": "2025-12-31",
+  "historical_evidence": "D:/BaiduSyncdisk/codex/股票投资/开发中策略/A股因子组合宽搜_20261212/研究结论.md",
+  "input_audit_sha256": "53b719f6b7c3acce674aaaffc82205b6c1fa00c79caa10b9fbdb660b4233f2c3",
+  "historical_end_states": {
+    "5": {
+      "nav": 4927289.18017664,
+      "cash": 513522.4542945656,
+      "positions": {
+        "SH600287": {
+          "units": 751447.4016483186,
+          "pending": false,
+          "cost": 552994.0396892166,
+          "entry": "2025-12-30",
+          "last_close": 0.7273240685462952
+        },
+        "SZ301265": {
+          "units": 586952.9363480633,
+          "pending": false,
+          "cost": 565103.7422616577,
+          "entry": "2025-12-30",
+          "last_close": 1.0688101053237915
+        },
+        "SZ002114": {
+          "units": 1163211.7251839233,
+          "pending": false,
+          "cost": 546504.8272290803,
+          "entry": "2025-12-30",
+          "last_close": 0.4683360457420349
+        },
+        "SZ001259": {
+          "units": 348869.99776420696,
+          "pending": false,
+          "cost": 551223.6319281006,
+          "entry": "2025-12-30",
+          "last_close": 1.5569720268249512
+        },
+        "SH603180": {
+          "units": 322753.70960415713,
+          "pending": false,
+          "cost": 554753.4665542602,
+          "entry": "2025-12-30",
+          "last_close": 1.7057280540466309
+        },
+        "SZ301040": {
+          "units": 246168.58144117665,
+          "pending": false,
+          "cost": 543029.0690135193,
+          "entry": "2025-12-30",
+          "last_close": 2.11049222946167
+        },
+        "SH603017": {
+          "units": 278909.029110989,
+          "pending": false,
+          "cost": 571656.96,
+          "entry": "2025-12-30",
+          "last_close": 1.8909679651260376
+        },
+        "SZ002799": {
+          "units": 200657.90147127892,
+          "pending": false,
+          "cost": 550990.457370758,
+          "entry": "2025-12-30",
+          "last_close": 2.763160228729248
+        }
+      }
+    },
+    "4": {
+      "nav": 4995610.728492079,
+      "cash": 476329.01047241804,
+      "positions": {
+        "SH600287": {
+          "units": 768713.4258620163,
+          "pending": false,
+          "cost": 565700.1964453125,
+          "entry": "2025-12-30",
+          "last_close": 0.7273240685462952
+        },
+        "SZ301265": {
+          "units": 599967.4138724107,
+          "pending": false,
+          "cost": 577633.7587197876,
+          "entry": "2025-12-30",
+          "last_close": 1.0688101053237915
+        },
+        "SZ002114": {
+          "units": 1190179.5395235815,
+          "pending": false,
+          "cost": 559174.9545991516,
+          "entry": "2025-12-30",
+          "last_close": 0.4683360457420349
+        },
+        "SZ001259": {
+          "units": 358507.2905201243,
+          "pending": false,
+          "cost": 566450.8040808105,
+          "entry": "2025-12-30",
+          "last_close": 1.5569720268249512
+        },
+        "SH603180": {
+          "units": 329926.0142620273,
+          "pending": false,
+          "cost": 567081.3213665772,
+          "entry": "2025-12-30",
+          "last_close": 1.7057280540466309
+        },
+        "SZ301040": {
+          "units": 252894.49896689187,
+          "pending": false,
+          "cost": 557865.9288226318,
+          "entry": "2025-12-30",
+          "last_close": 2.11049222946167
+        },
+        "SH603017": {
+          "units": 285354.4058341421,
+          "pending": false,
+          "cost": 584867.52,
+          "entry": "2025-12-30",
+          "last_close": 1.8909679651260376
+        },
+        "SZ002799": {
+          "units": 205288.46842830844,
+          "pending": false,
+          "cost": 563705.6217716218,
+          "entry": "2025-12-30",
+          "last_close": 2.763160228729248
+        }
+      }
+    }
+  },
+  "rules": {
+    "candidate": 48,
+    "fields": [
+      "gtja191_110",
+      "gtja191_145"
+    ],
+    "directions": [
+      1,
+      -1
+    ],
+    "pool": "small",
+    "pool_bounds": [
+      400000000.0,
+      10000000000.0,
+      15000000.0
+    ],
+    "gate": "market_up",
+    "step": 8,
+    "with_size": true,
+    "seats": 8,
+    "cap": 0.94,
+    "year_end_plan": [],
+    "boundary_schedule": false,
+    "boundary_gate": true,
+    "coverage": {
+      "gtja191_110": {
+        "minimum": 500
+      },
+      "gtja191_145": {
+        "minimum": 500
+      }
+    }
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "required_tables": [
+      {
+        "pattern": "market/daily/*.parquet",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "close",
+          "pre_close",
+          "amount"
+        ],
+        "minimum_non_null_ratio": {
+          "ts_code": 1.0,
+          "trade_date": 1.0
+        },
+        "freshness_rule": "覆盖快照收盘截止日"
+      },
+      {
+        "pattern": "market/daily_basic/*.parquet",
+        "columns": [
+          "ts_code",
+          "total_mv"
+        ],
+        "minimum_non_null_ratio": {
+          "ts_code": 1.0,
+          "total_mv": 1.0
+        },
+        "freshness_rule": "覆盖快照收盘截止日"
+      },
+      {
+        "pattern": "market/adj_factor/*.parquet",
+        "columns": [
+          "ts_code",
+          "adj_factor"
+        ],
+        "minimum_non_null_ratio": {
+          "ts_code": 1.0,
+          "adj_factor": 1.0
+        },
+        "freshness_rule": "覆盖快照收盘截止日"
+      },
+      {
+        "pattern": "market/stk_limit/*.parquet",
+        "columns": [
+          "ts_code",
+          "up_limit",
+          "down_limit"
+        ],
+        "minimum_non_null_ratio": {
+          "ts_code": 1.0,
+          "up_limit": 1.0
+        },
+        "freshness_rule": "覆盖快照收盘截止日"
+      },
+      {
+        "pattern": "market/formula_alphas/factors.parquet",
+        "columns": [
+          "date",
+          "symbol",
+          "gtja191_110",
+          "gtja191_145"
+        ],
+        "minimum_non_null_ratio": {
+          "date": 1.0,
+          "symbol": 1.0
+        },
+        "freshness_rule": "覆盖快照收盘截止日"
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "gtja191_110",
+        "formula": "100*SUM(MAX(HIGH-PREV_CLOSE,0),20)/SUM(MAX(PREV_CLOSE-LOW,0),20)",
+        "version": "wide_20261212_v1",
+        "inputs": [
+          "adjusted_high",
+          "adjusted_low",
+          "adjusted_close"
+        ],
+        "update_frequency": "daily"
+      },
+      {
+        "name": "gtja191_145",
+        "formula": "100*(MEAN(VOLUME,9)-MEAN(VOLUME,26))/MEAN(VOLUME,12)",
+        "version": "wide_20261212_v1",
+        "inputs": [
+          "volume"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "point_in_time_rule": "使用交易日收盘可得量价及市值，次日开盘撮合。排除科创板及北交所。",
+    "coverage_rule": "每个交易日各冻结因子至少 500 只有效；因子分别在各自有效池排名。",
+    "missing_data_rule": "关键字段低于冻结覆盖阈值时保留末次已核验账本。",
+    "update_script": "stock_wide_forward.py",
+    "snapshot_mode": "explicit_immutable_snapshot"
+  },
+  "registered_on": "2026-12-12",
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  },
+  "data_update_evidence": {
+    "qlib_snapshot": "2026-12-11-d225cb913dd8b1cb",
+    "qlib_end": "2026-12-11",
+    "qlib_manifest_sha256": "d225cb913dd8b1cb1e468fe24d586fe938b3db02c183e39dec3e892028cae813",
+    "ledger_artifact_sha256": {
+      "2026连续回放/daily.csv": "54afdfdba465d971162c3cf05d9e4cfa4d441f15f6c936813090aeb1e2cd05ba",
+      "2026连续回放/fills.csv": "aabaa967a09699ebfd6bd8db25ebde5a2ff4157d73d48aa619d09949d50e6a1b",
+      "2026连续回放/summary.json": "18d61e9c25322d3c5e74a9a396a14586d3a3326a07794ce7678ad5d19fc7fc09",
+      "2026连续回放/ledger.sqlite3": "482038624a0ac18c48edc8dd2f2f8094f04fb45ad9275b9fcf9b60416f976692",
+      "2026连续回放_4pct/daily.csv": "d0704abcf5d7bbde6a575a72c09d23795bc0172c8856ab22b94424a478f6c647",
+      "2026连续回放_4pct/fills.csv": "b0074222106da9367277f36b22c527a70fafcf3f023e6a4ff92708aa4614e097",
+      "2026连续回放_4pct/summary.json": "c4c5c164705d94570d16210db9b6fc5bbfdaef86eff655b7a033b787fe2f4f64",
+      "2026连续回放_4pct/ledger.sqlite3": "93331ccb0c442a6b0d3fff3a346ae8f826c64b343c36d520461cbd9e2a9fb902"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_money_hurdle_21d_v1,5,full,base,0.23289026471802332,0.2235931367120445,-0.20121055138071675
+
+global_etf_money_hurdle_21d_v1,4,full,base,0.23501441827261704,0.2256249888783426,-0.2026826701935811
+

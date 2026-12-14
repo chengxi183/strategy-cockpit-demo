@@ -1,0 +1,90 @@
+{
+  "strategy_version": "stock_multifactor_sell_pressure_absorption_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 4754142.361507466,
+      "nav": 4754142.361507466,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 4843591.693904606,
+      "nav": 4843591.693904606,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "model": "sell_pressure_absorption",
+    "pool": "micro",
+    "names": [
+      "sell_pressure",
+      "weak_turn",
+      "fast_strength"
+    ],
+    "weights": [
+      1,
+      1,
+      1
+    ],
+    "kind": "joint",
+    "gate": "season",
+    "step": 10,
+    "seats": 6,
+    "cap": 0.96,
+    "phase": 0,
+    "execution": "交易池市值 4–50 亿元，20 日均成交额至少 1000 万元。2、3、5、7、8、10、11 月开新仓。每 10 个交易日收盘更新，最多 6 只，目标仓位 96%。旧仓按期退出，卖出受阻续挂。次日开盘模拟成交，前收上浮 5% 或 4% 作为买入保护。整百股、单股 2% ADV20 上限、佣金万 3 且最低 5 元、单边滑点万 5、卖出按历史印花税。财报采用信号日已可得数据，当期财报距披露至多 185 日。",
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ]
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股多因子第二批_20261204/预登记.md": "876215b92867fd7e6eeeec4d1b8df84e852cd9e290cf32233c866151d432346b",
+    "开发中策略/A股多因子第二批_20261204/second_rules.py": "b896b9a8d7c6c9a5107031981caa347fd18b439303e2646edc2b9167ff11b40e",
+    "开发中策略/A股多因子第二批_20261204/scan.py": "2b953237f9cbb10d8891a3e748ae7dc1da3044996ad5a54210dd49d1b877aa9e",
+    "开发中策略/A股多因子第二批_20261204/verify.py": "5cc020c1dd2ae9252d70e7983bdde04511da22a527129383e0e6a459591e837a",
+    "开发中策略/A股多因子第二批_20261204/冻结复核.csv": "6d602a6b6286f4aa127f6783f013d9cfee6aac9310d6bca0a1bfdc7ccdb7d3cf",
+    "开发中策略/A股多因子第二批_20261204/冻结相关.csv": "2e908da98e7231000c1fec087eaa3cc5766dece15081a1be3340b22ddcb9770b",
+    "开发中策略/A股多因子第二批_20261204/共同选股.csv": "d0210a5314b7547944cde9d22f0740b93f8fc3fb64fbadb790292ff87e695875",
+    "开发中策略/A股多因子第二批_20261204/冻结数据审计.json": "edbaaf3188fc9008e1eefd5e737afbe747b5e78d3c7036d7fa4c1c53876b510c",
+    "开发中策略/A股多因子第二批_20261204/sell_pressure_absorption_qualified.csv": "fb03f838d6f88b34b20fdf0bfea2131fe1dc51948385d0e88dcff0adc4e9e908",
+    "开发中策略/A股多因子组合续研_20261204/factor_rules.py": "ba07c0974c9fd83fd60fba70a5df2077e993c6cc0c5dbd4e1c5c424372b95d68",
+    "开发中策略/A股多因子组合续研_20261204/scan_factors.py": "3f63a2c9affdca11a49c1f63ba165496b9b457928e43545a6bc3bffde5396db8",
+    "开发中策略/A股多因子组合续研_20261204/freeze_check.py": "98b7e7daac72aae61486168ceb6a827b06ad24a981e4efc28be5faf1d7e9a595",
+    "策略研究流水线_本地版/stock_second_multifactor_forward.py": "5f35ac744619f90a1ca3e3d1a930c1cbd9219d80b50457002257315cfef2e1bf",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/strategies/stock_multifactor_sell_pressure_absorption_v1/历史账户.csv": "354a646fed3c7dab1484d6331ddae66a882c15ca4a36e420f094a320c113431d",
+    "策略研究流水线_本地版/strategies/stock_multifactor_sell_pressure_absorption_v1/历史净值.csv": "0df9f8b009b9646747e213e9fbc3df2a114d120d8900c750935ab38143287794",
+    "策略研究流水线_本地版/strategies/stock_multifactor_sell_pressure_absorption_v1/历史逐笔.csv": "3535112d28b14adf9ebe268128e307ca8192a074e340d1656bf43b81fb47e044",
+    "策略研究流水线_本地版/strategies/stock_multifactor_sell_pressure_absorption_v1/historical_state.json": "8f17a81d8c2d207099bcc01e2b50d224c9b11c6a7c0305ab90008b0883a52453",
+    "策略研究流水线_本地版/strategies/stock_multifactor_sell_pressure_absorption_v1/profile.json": "983692296c6ecdec6518e08bcaddc01b2a92eb30d78109ed49e86ba60442a87c",
+    "策略研究流水线_本地版/strategies/stock_multifactor_sell_pressure_absorption_v1/历史评审.md": "b4011df7e68dc52d080d864d2ca6419e3ff8d987c66e1c09150780d329d9911a"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

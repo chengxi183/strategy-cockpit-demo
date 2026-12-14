@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_nasdaq_channel_floor_16d_v1,5,full,base,0.22685115474316242,0.21781575349938276,-0.1393227383416864
+
+global_etf_nasdaq_channel_floor_16d_v1,4,full,base,0.22901559788352932,0.21988651059325792,-0.1401722206628382
+

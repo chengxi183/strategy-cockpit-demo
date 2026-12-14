@@ -1,0 +1,102 @@
+{
+  "strategy_version": "us_growth_credit_industry_rotation_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 166782.5224720426,
+      "units": 634200.0,
+      "holding": 9,
+      "nav": 6065476.495059628
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 115342.39328498486,
+      "units": 650200.0,
+      "holding": 9,
+      "nav": 6162852.360135266
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "us_growth_credit_industry_rotation_v1",
+    "assets": [
+      "512000.SH",
+      "512010.SH",
+      "512660.SH",
+      "512690.SH",
+      "512480.SH",
+      "515030.SH",
+      "515220.SH",
+      "512800.SH",
+      "159928.SZ",
+      "518880.SH"
+    ],
+    "us_symbols": [
+      "igv",
+      "qqq",
+      "hyg",
+      "ief"
+    ],
+    "index_symbols": [],
+    "method": "quality",
+    "signal_kind": "global_structures",
+    "initial_cash_cny": 1000000.0,
+    "description": "美国软件ETF IGV 的25日收益强于QQQ，且信用债 HYG 的8日收益高于国债 IEF，按25日正动量选择境内行业ETF。",
+    "execution": "每 7 个A股交易日复查，以2016-12-30为周期锚，缺合格权益时持黄金ETF。收盘确定目标，下一交易日开盘模拟成交。成交额门槛为20日平均2,000万元，100份整手，双向佣金万0.5且每单最低5元，单边万5滑点，单日2% ADV20容量，买入采用前收上浮5%或4%限价。现金收益为零，初始账户100万元。",
+    "signal_parameters": {
+      "risk": [
+        "512000.SH",
+        "512010.SH",
+        "512660.SH",
+        "512690.SH",
+        "512480.SH",
+        "515030.SH",
+        "515220.SH",
+        "512800.SH",
+        "159928.SZ"
+      ],
+      "defense": [
+        "518880.SH"
+      ],
+      "model": "growth_credit",
+      "window": 25,
+      "clock": 7,
+      "offset": 0,
+      "active_defense": false
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股主动迭代_20261207/ETF路径冻结选择.md": "8243cc7dc1507ffb0a175b33866b7ec94d251a875060cdafa82c32c9cede29e4",
+    "开发中策略/A股主动迭代_20261207/ETF路径与风格预登记.md": "5eadbf6bd16e5c473505f05df98c868f7549402cab6e75fc656533db2175952f",
+    "开发中策略/A股主动迭代_20261207/etf_path_search.py": "b5df9a4b87b17f1db0d60271b9970a0272853c169773f8038c1416b09b515448",
+    "开发中策略/A股主动迭代_20261207/etf_validation.py": "2f1cd973b66ded0f81511a7b5fba301a5499062eaf58ef0534a141d282a19a5a",
+    "策略研究流水线_本地版/etf_paths.py": "7da92e1f7ad1d8237cc1919480c28438d43797f2629a0532b8c93760b241df06",
+    "策略研究流水线_本地版/etf_diversification.py": "f76d9189eb64e267d32094f9d8134f1c9ec7c19579a42827d824d545aa908119",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/A股主动迭代_20261207/ETF跨市场及截面冻结选择.md": "0523a2ae3c0c59b4bf3b9ac0c9a59809ab3e20267dbd322c39bec4700af1f1f8",
+    "策略研究流水线_本地版/etf_global_structures.py": "3d8a870692de11cbb8d334d938969c65a08542130595d01fa82f3307827bc169",
+    "开发中策略/A股主动迭代_20261207/ETF跨市场结构预登记.md": "bf7596fb6737f2e669ed8128787952b2a9dc543da5c5f7903529914572363b1e",
+    "开发中策略/A股主动迭代_20261207/etf_global_search.py": "4b339538deb3b63894d4da6d775e1b45d04ea1b8c0b271ae02bce5a6a272b7a0",
+    "策略研究流水线_本地版/strategies/us_growth_credit_industry_rotation_v1/历史近邻.csv": "e2d256067c1442c4597c7725d337c644415d60416d7e1e02fef353325bd09ec8",
+    "策略研究流水线_本地版/strategies/us_growth_credit_industry_rotation_v1/历史账户.csv": "1df6a4a189274a8d6b287c157f0757b9b143d30eda9b64990bc3019fcfb272bc",
+    "策略研究流水线_本地版/strategies/us_growth_credit_industry_rotation_v1/历史净值.csv": "200c9bc551a42b1a91c6562dd66e10ba27a1dd86579b3fe4b2c7dafc7f3dc8c7",
+    "策略研究流水线_本地版/strategies/us_growth_credit_industry_rotation_v1/历史逐笔.csv": "c0e5c2bdfb58f89d7ce3d5256a507ee80c92b9e7458c7bd9323dab4d157e2de9",
+    "策略研究流水线_本地版/strategies/us_growth_credit_industry_rotation_v1/historical_state.json": "e241069ef68adcf6782eae7f71ce6a0ef64cb1121ad1eb35c6036cccda6efd26",
+    "策略研究流水线_本地版/strategies/us_growth_credit_industry_rotation_v1/profile.json": "df4eabdcf377fe364a8e949dbd4d36d9aaadc156c992980f9c03a094ba3bc6de",
+    "策略研究流水线_本地版/strategies/us_growth_credit_industry_rotation_v1/历史评审.md": "3e7e71a22ddff8e9b49a03934d74444c33d3bc40da66cf5dbeb2219e67fb30ad"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

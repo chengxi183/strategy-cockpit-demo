@@ -1,0 +1,61 @@
+{
+  "strategy_version": "stock_research_retention_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 4486909.425570796,
+      "nav": 4486909.425570796,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 4533473.889973291,
+      "nav": 4533473.889973291,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "forward_evaluation": "frozen_replay",
+  "rules": {
+    "factor": "research_retention",
+    "window": 125,
+    "step": 6,
+    "seats": 9,
+    "cap": 0.9,
+    "phase": 0,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "历史账户采用次日开盘、前收上浮5%/4%、100股整手、2% ADV20容量及现行股票费用。"
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/strategies/stock_research_retention_v1/历史账户.csv": "d2800a8eaf83e57e1ed73d22207d63384a6afc58077cc035326537ccba9aea80",
+    "策略研究流水线_本地版/strategies/stock_research_retention_v1/历史净值.csv": "48e3c2bb203e0c6d0cd042c3d0696d8f57a5fcf356ba085e497221cf96979614",
+    "开发中策略/A股个股收益来源扩展_20261202/more_finance_accounts.csv": "b0f640866e405d779474f83fb79135e9484932bcaec6ff9f5c774a15393078c2",
+    "开发中策略/A股个股收益来源扩展_20261202/more_finance_qualified.csv": "5b3899287077ea85b3dea8f457560c946dc2d1f1fa4b65d806e953625ec39eb9",
+    "策略研究流水线_本地版/strategies/stock_research_retention_v1/历史评审.md": "400c865eac73274641b3786ed2504df7c9ae46191d19b3f2ff6a2ef7ee4bf555",
+    "策略研究流水线_本地版/strategies/stock_research_retention_v1/profile.json": "252600e7599155a55dc6e9af12c164100f9e71919e1a0bd415395f79c178b78f",
+    "策略研究流水线_本地版/strategies/stock_research_retention_v1/期末账户复核.json": "737589fd4187478b270a8c6b25b5557a33378e9cd94e284d6643a5c8e36737dd"
+  },
+  "historical_end_states_verified": true,
+  "year_end_plan": [],
+  "admission_withdrawal": "统一股票池后，5% 和 4% 档年化分别为 16.06% 和 16.08%，低于 18% 门槛。"
+}

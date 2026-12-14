@@ -1,0 +1,123 @@
+{
+  "strategy_version": "global_etf_downside_trend_252d_v1",
+  "registered_on": "2026-12-13",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "strategy_variant": "global_etf_downside_trend_252d_v1",
+    "trade_universe": [
+      "510300.SH",
+      "518880.SH",
+      "513100.SH",
+      "159915.SZ",
+      "511880.SH"
+    ],
+    "minimum_hold_sessions": 12,
+    "signal": "全部五只ETF使用252日日均对数收益除以252日下行波动率。下行波动率为负收益部分平方均值开方，分母下限0.20%。要求63日日收益标准差不超过252日标准差的1.15倍，长窗日标准差下限0.20%。正分且流动性合格者统一排名。现持仓仍合格时，新目标分数领先超过当日合格得分总体标准差的0.5倍方可换仓。最短持有12个境内交易日，无合格标的以现金为目标。",
+    "execution": "Signal at domestic close, execute at next tradable open. One account, one ETF at a time, CNY 1,000,000 observation capital.",
+    "historical_suspension_rule": "标的当日停牌按无法交易处理，其他标的的可交易判断独立。",
+    "forward_missing_input_rule": "实际轮换标的缺少可核验报价、成交额或信号窗口数据时暂停推进。",
+    "initial_cny": 1000000.0,
+    "buy_gap_limit": 0.05,
+    "liquidity": "20日平均成交额至少2000万元",
+    "sizing": "单账户，持有一个ETF或现金"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "observation_start": "2026-12-13",
+    "status_at_freeze": "AWAITING_DATA",
+    "prior_2026_replay_viewed": true
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "required_tables": [
+      {
+        "pattern": "market/observation/cn_etf.parquet",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "close",
+          "pre_close",
+          "adj_factor",
+          "amount"
+        ],
+        "minimum_non_null_ratio": {
+          "open": 0.99,
+          "close": 0.99,
+          "pre_close": 0.99,
+          "adj_factor": 0.99,
+          "amount": 0.99
+        },
+        "freshness_rule": "Required ETF fields cover the registered lookback and the latest published domestic session."
+      },
+      {
+        "pattern": "market/observation/global_etf_downside_trend.parquet",
+        "columns": [
+          "date",
+          "version",
+          "observed",
+          "target",
+          "score_510300",
+          "score_518880",
+          "score_513100",
+          "score_159915",
+          "score_511880",
+          "switch_buffer"
+        ],
+        "minimum_non_null_ratio": 1.0,
+        "freshness_rule": "逐版本逐日校验信号和所需行情窗口，缺失时停止推进。"
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "frozen_global_etf_signal",
+        "formula": "全部五只ETF使用252日日均对数收益除以252日下行波动率。下行波动率为负收益部分平方均值开方，分母下限0.20%。要求63日日收益标准差不超过252日标准差的1.15倍，长窗日标准差下限0.20%。正分且流动性合格者统一排名。现持仓仍合格时，新目标分数领先超过当日合格得分总体标准差的0.5倍方可换仓。最短持有12个境内交易日，无合格标的以现金为目标。",
+        "version": "global_etf_downside_trend_252d_v1",
+        "inputs": [
+          "510300.SH",
+          "518880.SH",
+          "513100.SH",
+          "159915.SZ",
+          "511880.SH"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "point_in_time_rule": "信号只使用境内信号日收盘及之前可得的复权行情，次日开盘执行。仅消费显式指定的共享 Qlib 不可变快照。",
+    "coverage_rule": "信号标的复权价须覆盖最近 253 个交易日。实际轮换标的须有当日报价及最近20日成交额。缺项时保留最后可核验的账本日。",
+    "missing_data_rule": "Fail closed on missing required inputs and preserve the last verified ledger with DATA_BLOCKED provenance.",
+    "update_script": "global_etf_downside_trend_forward.py",
+    "snapshot_mode": "explicit_immutable_snapshot"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/global_etf_downside_trend_forward.py": "b6f4f61d1a57b066a199c3f22f8b326bc196f536af1c26cc91fcd7a95e2f97ec",
+    "策略研究流水线_本地版/global_etf_candidates_forward.py": "28996140ebb3fdc9817fd3576a3e2d181e2c35fd2b5266e584d1df0e5c3fb986",
+    "开发中策略/全球轮动/五机制扩展研究_20261209/run_research.py": "f010255d01d00944cf1055960d003fd4edbb24288d1e9e5ef7b2fedd009fd77e",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/global_etf_downside_trend_252d_v1/历史净值.csv": "b81470dd0f3cc7f68e1cc285628c1551496d6fd1b61ba4cd19e60b2a470c6184",
+    "策略研究流水线_本地版/strategies/global_etf_downside_trend_252d_v1/历史账户.csv": "9524357f4d5b3588aa5066707d044e772b429e12c95cd07f49b80d0dd70cfbf5",
+    "策略研究流水线_本地版/strategies/global_etf_downside_trend_252d_v1/历史回测/daily.csv": "12fa03cd10bafae5f9d0e1cf8544521750e4aa4cb3c7f5937ed6d1877d503dcc",
+    "策略研究流水线_本地版/strategies/global_etf_downside_trend_252d_v1/历史回测/fills.csv": "77c3b341b6bfb93f623ed14aa25cbca9566ee1553bf4cb8818a438ffe8706cfb",
+    "策略研究流水线_本地版/strategies/global_etf_downside_trend_252d_v1/历史回测/signals.csv": "eb36730943ad40c7585b69ea427a5c76f33b1f072711ec3d38cf056c10dfd997",
+    "开发中策略/全球轮动/五标的轮动十策略研究_20261213/历史锁定.json": "61092b5beab360f79b7c0d489293fa1261c127845e74860940ad4d36e829d7b5",
+    "开发中策略/全球轮动/五标的轮动十策略研究_20261213/screen_ten.py": "03e6e71e31ef69a275817998bbb9079a07a854f152a38cfc9e33bde9991f4b11"
+  },
+  "historical_source": {
+    "snapshot": "2026-12-11-99955a30ee52f413",
+    "history_cutoff": "2025-12-31",
+    "manifest_sha256": "99955a30ee52f4136a2f9437a7acdf00340069bb701df82eae2b3c91b9f90472"
+  }
+}

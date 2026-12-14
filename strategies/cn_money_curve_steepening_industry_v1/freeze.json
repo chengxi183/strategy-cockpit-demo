@@ -1,0 +1,99 @@
+{
+  "strategy_version": "cn_money_curve_steepening_industry_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 346331.8691623388,
+      "units": 4452700.0,
+      "holding": 2,
+      "nav": 6459889.083815831
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 295321.5430715503,
+      "units": 4559600.0,
+      "holding": 2,
+      "nav": 6555652.4604776325
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "cn_money_curve_steepening_industry_v1",
+    "assets": [
+      "512000.SH",
+      "512010.SH",
+      "512660.SH",
+      "512690.SH",
+      "512480.SH",
+      "515030.SH",
+      "515220.SH",
+      "512800.SH",
+      "159928.SZ",
+      "518880.SH"
+    ],
+    "us_symbols": [],
+    "index_symbols": [],
+    "method": "quality",
+    "signal_kind": "domestic_funding",
+    "initial_cash_cny": 1000000.0,
+    "description": "三月Shibor减隔夜Shibor的25日平均利差高于前一个25日，且隔夜均值下降，按25日正动量选择境内行业ETF。",
+    "execution": "每 10 个A股交易日复查，以2016-12-30为周期锚，缺合格权益时持黄金ETF。收盘确定目标，下一交易日开盘模拟成交。成交额门槛为20日平均2,000万元，100份整手，双向佣金万0.5且每单最低5元，单边万5滑点，单日2% ADV20容量，买入采用前收上浮5%或4%限价。现金收益为零，初始账户100万元。",
+    "signal_parameters": {
+      "risk": [
+        "512000.SH",
+        "512010.SH",
+        "512660.SH",
+        "512690.SH",
+        "512480.SH",
+        "515030.SH",
+        "515220.SH",
+        "512800.SH",
+        "159928.SZ"
+      ],
+      "defense": [
+        "518880.SH"
+      ],
+      "model": "curve_steepen",
+      "window": 25,
+      "clock": 10,
+      "offset": 0,
+      "active_defense": false
+    },
+    "funding_history": "strategies/cn_money_curve_steepening_industry_v1/历史资金利率.csv"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股主动迭代_20261207/ETF路径冻结选择.md": "8243cc7dc1507ffb0a175b33866b7ec94d251a875060cdafa82c32c9cede29e4",
+    "开发中策略/A股主动迭代_20261207/ETF路径与风格预登记.md": "5eadbf6bd16e5c473505f05df98c868f7549402cab6e75fc656533db2175952f",
+    "开发中策略/A股主动迭代_20261207/etf_path_search.py": "b5df9a4b87b17f1db0d60271b9970a0272853c169773f8038c1416b09b515448",
+    "开发中策略/A股主动迭代_20261207/etf_validation.py": "2f1cd973b66ded0f81511a7b5fba301a5499062eaf58ef0534a141d282a19a5a",
+    "策略研究流水线_本地版/etf_paths.py": "7da92e1f7ad1d8237cc1919480c28438d43797f2629a0532b8c93760b241df06",
+    "策略研究流水线_本地版/etf_diversification.py": "f76d9189eb64e267d32094f9d8134f1c9ec7c19579a42827d824d545aa908119",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/cn_money_curve_steepening_industry_v1/历史资金利率.csv": "036b209a5320be0bf8c29730fa648d0ff2973a6db44ddc8694c1b1025f68f989",
+    "策略研究流水线_本地版/etf_funding.py": "b2c486aa8d124019348c4568ce5ced72c06362a95a029ca37ad360095c6e488a",
+    "开发中策略/A股主动迭代_20261207/ETF资金期限预登记.md": "28eda21f56b11b2cb029f1d2b42d080086b93e59b2d95dc97b03ece1500a331e",
+    "开发中策略/A股主动迭代_20261207/ETF资金期限冻结选择.md": "cb068810b09efa75a7e61b15d8dad19e40e160871b27a5bf04fd133f75ae1f80",
+    "开发中策略/A股主动迭代_20261207/etf_funding_search.py": "4596669d1cbabcbbc0a5feacb8eb5984c79c2a01cc6cd3ddd3abdadf94e4b52b",
+    "策略研究流水线_本地版/strategies/cn_money_curve_steepening_industry_v1/历史近邻.csv": "7f758e4ffea52840b3ee469c20906160ab66c1f7d3426d039df30b816d0de988",
+    "策略研究流水线_本地版/strategies/cn_money_curve_steepening_industry_v1/历史账户.csv": "36a7d92b0a6a044db51df18c4cd9d4878c42231be9a3c034fbac0524cf69e62b",
+    "策略研究流水线_本地版/strategies/cn_money_curve_steepening_industry_v1/历史净值.csv": "6f99e546f3838f9d93c02f81d1c663f56f96cd7945b11bde75aae3773f3bc723",
+    "策略研究流水线_本地版/strategies/cn_money_curve_steepening_industry_v1/历史逐笔.csv": "039af0ffd7de9553fef3d6d710d183eedd027896d4550f18ce3aa7f608484792",
+    "策略研究流水线_本地版/strategies/cn_money_curve_steepening_industry_v1/historical_state.json": "071a64273424cd6c4122dfd195caa367193961c890d6b8912fc87c7988c1d64f",
+    "策略研究流水线_本地版/strategies/cn_money_curve_steepening_industry_v1/profile.json": "27d644dc0f6a3f9b42738eb2c8df6c0678ad29f606640f0646c43e24424cee64",
+    "策略研究流水线_本地版/strategies/cn_money_curve_steepening_industry_v1/历史评审.md": "306acef9e79a5f159b6fe6b548157d1e480ed144738164f76058f2b65cecc412"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

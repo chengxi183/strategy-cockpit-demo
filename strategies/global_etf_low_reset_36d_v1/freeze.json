@@ -1,0 +1,128 @@
+{
+  "strategy_version": "global_etf_low_reset_36d_v1",
+  "registered_on": "2026-12-13",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "strategy_variant": "global_etf_low_reset_36d_v1",
+    "trade_universe": [
+      "510300.SH",
+      "518880.SH",
+      "513100.SH",
+      "159915.SZ",
+      "511880.SH"
+    ],
+    "minimum_hold_sessions": 12,
+    "signal": "36日复权收盘上涨时，以最近9日复权最低价对数的最小值减去36日复权最低价对数中位数，再除以36日日对数收益样本标准差（下限0.2%）的6倍。五只ETF按正分与流动性取第一，无合格者选现金。连续三日同目标才确认，最短持有12个交易日。",
+    "execution": "Signal at domestic close, execute at next tradable open. One account, one ETF at a time, CNY 1,000,000 observation capital.",
+    "lot_size": 100,
+    "adv20_cap": 0.02,
+    "commission_rate": 5e-05,
+    "commission_min_cny": 5,
+    "half_spread_slippage": 0.0005,
+    "comparison_buy_gap_limit": 0.04,
+    "historical_suspension_rule": "标的当日停牌按无法交易处理，其他标的的可交易判断独立。",
+    "forward_missing_input_rule": "实际轮换标的缺少可核验报价、成交额或信号窗口数据时暂停推进。",
+    "initial_cny": 1000000.0,
+    "buy_gap_limit": 0.05,
+    "liquidity": "20日平均成交额至少2000万元",
+    "sizing": "单账户，持有一个ETF或现金"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "observation_start": "2026-12-13",
+    "status_at_freeze": "AWAITING_DATA",
+    "prior_2026_replay_viewed": true
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "required_tables": [
+      {
+        "pattern": "market/observation/cn_etf.parquet",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "close",
+          "pre_close",
+          "adj_factor",
+          "amount",
+          "low"
+        ],
+        "minimum_non_null_ratio": {
+          "open": 0.99,
+          "close": 0.99,
+          "pre_close": 0.99,
+          "adj_factor": 0.99,
+          "amount": 0.99,
+          "low": 0.99
+        },
+        "freshness_rule": "Required ETF fields cover the registered lookback and the latest published domestic session."
+      },
+      {
+        "pattern": "market/observation/global_etf_low_reset.parquet",
+        "columns": [
+          "date",
+          "version",
+          "target",
+          "observed",
+          "values"
+        ],
+        "minimum_non_null_ratio": 1.0,
+        "freshness_rule": "逐版本逐日校验信号和所需行情窗口，缺失时停止推进。"
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "frozen_global_etf_signal",
+        "formula": "36日复权收盘上涨时，以最近9日复权最低价对数的最小值减去36日复权最低价对数中位数，再除以36日日对数收益样本标准差（下限0.2%）的6倍。五只ETF按正分与流动性取第一，无合格者选现金。连续三日同目标才确认，最短持有12个交易日。",
+        "version": "global_etf_low_reset_36d_v1",
+        "inputs": [
+          "510300.SH",
+          "518880.SH",
+          "513100.SH",
+          "159915.SZ",
+          "511880.SH"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "point_in_time_rule": "信号只使用境内信号日收盘及之前可得的复权行情，次日开盘执行。仅消费显式指定的共享 Qlib 不可变快照。",
+    "coverage_rule": "信号标的复权价须覆盖最近 39 个交易日。实际轮换标的须有当日报价及最近20日成交额。缺项时保留最后可核验的账本日。",
+    "missing_data_rule": "Fail closed on missing required inputs and preserve the last verified ledger with DATA_BLOCKED provenance.",
+    "update_script": "global_etf_low_reset_forward.py",
+    "snapshot_mode": "explicit_immutable_snapshot"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/global_etf_low_reset_forward.py": "996429109a484290ae9cb1cd7b852151836f89fe0bd9c11f67b6398b25c15925",
+    "策略研究流水线_本地版/global_etf_candidates_forward.py": "28996140ebb3fdc9817fd3576a3e2d181e2c35fd2b5266e584d1df0e5c3fb986",
+    "开发中策略/全球轮动/五机制扩展研究_20261209/run_research.py": "f010255d01d00944cf1055960d003fd4edbb24288d1e9e5ef7b2fedd009fd77e",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/global_etf_low_reset_36d_v1/历史净值.csv": "a61e675a2e1c94e4f021402b67f0222d20da13b365a3c497c1f169d3e8c4726b",
+    "策略研究流水线_本地版/strategies/global_etf_low_reset_36d_v1/历史账户.csv": "f1af409f965de65fdf15d3d5662bdc62f76ead9b44a04beb9f8b5eb0356e8307",
+    "策略研究流水线_本地版/strategies/global_etf_low_reset_36d_v1/历史回测/daily.csv": "697a432e65c6be3de48fa8ae922692750bfe04041b4b0e3b77a51dc3aa91f25e",
+    "策略研究流水线_本地版/strategies/global_etf_low_reset_36d_v1/历史回测/fills.csv": "7a895ec31abdb466103ae74065e54428199d7d23f6e34878dbc9b0239855cac9",
+    "策略研究流水线_本地版/strategies/global_etf_low_reset_36d_v1/历史回测/signals.csv": "0baba50eb8ab676a8a54270e2d809c2be997c307fd12f4b0e16ef870fa207b5c",
+    "开发中策略/研究知识库/课题/ETF日内区间与相对强弱_20261213/历史附件/历史锁定.json": "cb1dfb03233c87b0dd9cf507acf0c08315a6bdb1d415e555d0edea74f8ef3184",
+    "开发中策略/研究知识库/课题/ETF日内区间与相对强弱_20261213/研究.py": "3d84698476c96d986f33a54f0ffae87fb2b893bb6057909ad7c9f6b7bb6413c6",
+    "开发中策略/研究知识库/课题/ETF日内区间与相对强弱_20261213/历史附件/锁定.py": "3f92ea0f481f406aaf3a8cc01a0acef17b37f51d23e375490b50f5e025d91d02",
+    "开发中策略/研究知识库/课题/ETF日内区间与相对强弱_20261213/历史结果.csv": "8ae1a3b57b54c942e94f0da29d2779f7540464b7419579c3ea0425491dccfa4d"
+  },
+  "historical_source": {
+    "snapshot": "2026-12-11-1734c8faede33295",
+    "history_cutoff": "2025-12-31",
+    "manifest_sha256": "1734c8faede3329588a4bebb164468a9320e8e2378ef4ce1eca4206d7ecc942b"
+  }
+}

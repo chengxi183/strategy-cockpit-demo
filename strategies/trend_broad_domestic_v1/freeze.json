@@ -1,0 +1,94 @@
+{
+  "strategy_version": "trend_broad_domestic_v1",
+  "registered_on": "2026-11-27",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "lookback_trading_days": [
+      120,
+      140
+    ],
+    "month_end_offsets": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "broad_underlying_index_codes": [
+      "000010.SH",
+      "000015.SH",
+      "000016.SH",
+      "000300.SH",
+      "000688.SH",
+      "000852.SH",
+      "000905.SH",
+      "399006.SZ",
+      "399324.SZ",
+      "399330.SZ",
+      "399673.SZ",
+      "932000.CSI"
+    ],
+    "defensive_etf_codes": [
+      "159934.SZ",
+      "159972.SZ",
+      "511010.SH",
+      "511220.SH",
+      "511260.SH",
+      "511360.SH",
+      "518880.SH"
+    ],
+    "broad_adv_min": 80000000,
+    "defensive_adv_min": 20000000,
+    "adv_days": 20,
+    "commission_rate_per_side": 5e-05,
+    "minimum_commission": 5,
+    "slippage_rate_per_side": 0.0005,
+    "round_lot": 100,
+    "initial_cash_cny": 1000000,
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "adv_order_max": 0.02,
+    "sleeves": 10
+  },
+  "historical_data_sha256": "1b1bcff7cf0a1e0b09b7844ded98540da75f60b66d5c543bc21803b975356a1e",
+  "engine_module": "forward_etf",
+  "engine_path": "开发中策略/趋势策略研究_2017至2025/ETF趋势续研",
+  "files_sha256": {
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/candidate.py": "8dfedde6671684d5691d176a8204da471583d6d499ae5a2cf0c46722f822fac2",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/state_rotation.py": "e84eb7a523dbe4fc97953ea51dfac0a2130e2ffd6d26788b7c5be407a2604dcd",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/历史冻结复核.csv": "ca7897a951be7689a33258da5009ff5d890f25400ebb818a4f8ace3dd1fbc0dc",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/历史冻结净值.csv": "bfa6f8f2bad1247ed15eef6e121f93d55bc5984fb0a342362c043c7d7fa388b8",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/历史宽基成分.csv": "d690f92cf88d1224b28b32ac12126f8786815f44442a1da11a5a925424099058",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/audit_ledger.py": "d5f07a65916982752ff08e7db0ac1556be0baf31e907754b34a8fe86a3e7db4c",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/历史逐笔成交.csv": "408416c58bdc3009263203249900a73c4c11e50bc4105abaa83ab69298fd79d0",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/历史期末持仓.json": "910fa8b8b4677ffa55c19a134000ecdbcfdeb95b3c1693564eda909b2852844c",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/历史行情衔接.parquet": "d903acf9703218426b7591e7fec2948904a8a74baae1a46b856a67174a5028b6",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/历史衔接校验.json": "25ce656f8bd24b8b67bc2247497662da72d1e92e50777b6e6ac20f4177be7f5c",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/forward_etf.py": "b5bc3e26ab67c06402b510b988d6b66b8cd8d73b6694e536c0353742cac5c2d1",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/audit_handoff.py": "fe693f3f4167cdcafbbf29ff6b695f7a8d6654fee3df59208d3b793481448069",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/候选冻结清单.json": "4547bae4325efe6a4385f95e5478a10f153e67a417d844d55e5a9c2456b7da85",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/collect_etf.py": "337099bc2e571b726817c166413771b51e58558a8fcb441342e39ade2cd1a5a7",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4",
+    "策略研究流水线_本地版/trend_forward.py": "bebb352e429753080f49d56b26e725a5de55b8fd09e54c0d277a85d43e77191e",
+    "策略研究流水线_本地版/strategies/trend_broad_domestic_v1/历史账户.csv": "dcf25ff3e77e2ef905f590599967a000346618a16219706f4f986bd6005635fc",
+    "策略研究流水线_本地版/strategies/trend_broad_domestic_v1/profile.json": "bf06772c429a64b14fdc5d1881091da0241ba1c0c3896ad1d838f0ae817734d7",
+    "策略研究流水线_本地版/strategies/trend_broad_domestic_v1/历史期末状态.json": "3712da738784bd8a3ff0158bd740dd04a81afec5dd59abc7f5d966968adefa58",
+    "策略研究流水线_本地版/资料/趋势续研_20261127/宽基双窗口趋势与境内防御.md": "0ac3e949c8688aab2e55f4a827b9176d4fee42c351ac469f4171d90ccffb2711",
+    "策略研究流水线_本地版/parent_plans.py": "045f8bcdba8d27da52bd3a3a85f366a45dd187d16099eba486bac51dde80dde8"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "first_forward_year": 2026,
+    "status_at_freeze": "AWAITING_DATA",
+    "shadow_initial_cash_cny": 1000000
+  }
+}

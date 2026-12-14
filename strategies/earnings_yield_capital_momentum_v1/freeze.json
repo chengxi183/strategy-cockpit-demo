@@ -1,0 +1,51 @@
+{
+  "strategy_version": "earnings_yield_capital_momentum_v1",
+  "registered_on": "2026-11-25",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "initial_capital": 2000000,
+    "allocations": [
+      [
+        "季节性小盘盈利收益率",
+        1000000
+      ],
+      [
+        "资本回报动量相位0",
+        500000
+      ],
+      [
+        "资本回报动量相位20",
+        500000
+      ]
+    ],
+    "legs": [
+      "smallprofit",
+      "capital"
+    ],
+    "primary_limit": 0.05,
+    "neighbor_limit": 0.04,
+    "stock_buy_adv20_cap": 0.02,
+    "rebalance_between_sleeves": false,
+    "same_signal_collision": "seasonal_first_other_buys_veto",
+    "rules_description": "小盘按5日时钟、65%仓位上限，从合格小市值池按规模70%与盈利收益率30%选10只。另一腿先按同行业ROIC与自由现金流／资产筛前10%，再按同行业60／120日风险调整动量选20只，跳过最近20日。两个50万元账户相隔20日，各40日复查。小盘盈利单腿历史收益更高，组合减轻其回撤，对买入限价也更敏感。"
+  },
+  "parent_manifests": {
+    "nrv_size_smallprofit_season_5_10_65_standard_fixed_1_v1": "439ea2251688155a5156b13457e84b0163433879fdd597500420365b6db98a59",
+    "capital_momentum_rebound_v1": "a512cc56a2aaefa5916e01bb4a79191f2931b715b6a578c3adddeb8240915e80"
+  },
+  "evidence_archive": "资料/组合资金互补_20261125/复跑证据.zip",
+  "evidence_sha256": "166a1b88db7d429d10faa5c58f98f4b9d9b4db963c51b1b746e3c5d1e1d09f87",
+  "history_sha256": "ff450f3596b1dd2cf76698d111aa7b433ac258cef896b9f235e7cf3da31db353",
+  "profile_sha256": "761aa1aec1c8627fa77aa02dfc94abbd50845af19bbc119f4e78d608eb3cd4a2",
+  "source_project": "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\组合资金互补研究_20261125",
+  "forward_evaluation": {
+    "minimum_mature_rounds": 10,
+    "observed_replay_end": "2026-09-15"
+  }
+}

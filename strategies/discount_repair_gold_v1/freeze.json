@@ -1,0 +1,47 @@
+{
+  "strategy_version": "discount_repair_gold_v1",
+  "registered_on": "2026-11-25",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "initial_cash": 2000000,
+    "sleeves": [
+      {
+        "name": "急跌修复",
+        "cash": 1500000,
+        "positions": []
+      },
+      {
+        "name": "境内黄金ETF 518880.SH",
+        "cash": 500000,
+        "positions": []
+      }
+    ],
+    "parent_event": "cagr20_dual_combine_sizeanchor_v1",
+    "satellite": "gold",
+    "harvest": false,
+    "stock_collision_priority": "disjoint securities",
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "stock_adv_cap": 0.02,
+    "description": "初始75%投入小市值长期折价，因子与原模型的横截面分位等权排序，取20席。第8日收盘及第10日到期分批退出。其余25%投入境内黄金ETF 518880.SH，两户独立资金，无跨账户再平衡。"
+  },
+  "forward_evaluation": {
+    "minimum_mature_rounds": 10,
+    "replay_cutoff": "2026-09-15"
+  },
+  "evidence_archive": "资料/组合资金互补第二批_20261125/冻结证据.zip",
+  "archive_sha256": "931841c835cc1f87b45399b66f1a642b98e25d72306c409404ca03658835f81e",
+  "account_sha256": "1fc99e04134c83c1b6f1e83a31cd337b9a50abe2e9b3452a4d2c613a2305426f",
+  "profile_sha256": "a006983363ac7e01c758fd205a7a56de3080b7eff6d761bb01f4c956dbb5bdd2",
+  "parents": {
+    "cagr20_dual_combine_sizeanchor_v1": "891efc82a94318031973c8969c6688b1cf0f08de72bf3b6f1621268094cea03e"
+  }
+}

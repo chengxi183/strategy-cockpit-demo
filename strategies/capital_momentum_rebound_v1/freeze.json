@@ -1,0 +1,95 @@
+{
+  "strategy_version": "capital_momentum_rebound_v1",
+  "registered_on": "2026-11-25",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "initial_cash_cny": 4000000,
+  "rules": {
+    "momentum": {
+      "initial_capital": [
+        500000,
+        500000
+      ],
+      "phase": [
+        0,
+        20
+      ],
+      "calendar_anchor": "2017-01-03",
+      "interval": 40,
+      "slots": 20,
+      "retain": 40,
+      "concentration_cap": 0.0625,
+      "order_volatility_weight": "own",
+      "min_star_shares": 200,
+      "factor": "capital10_momentum",
+      "algorithm": "资本回报扩展.py / 资本回报订单撮合.py"
+    },
+    "reversal": {
+      "initial_capital": 3000000,
+      "source_version": "cagr20_dual_combine_sizeanchor_v1",
+      "freeze_sha256": "891efc82a94318031973c8969c6688b1cf0f08de72bf3b6f1621268094cea03e",
+      "buy_max_adv20": 0.02,
+      "algorithm": "急跌容量撮合.py"
+    },
+    "rebalance_between_sleeves": false,
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "primary_buy_limit": 0.05
+  },
+  "forward_evaluation": {
+    "review_rounds": 10,
+    "observed_replay_end": "2026-09-15",
+    "starting_cash_after_close": "2026-11-25",
+    "review_method": "各腿记录已发生轮次及组合费后收益、相对对照和执行偏差；同期急跌机会聚合为一轮。"
+  },
+  "source_project": "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\高股息与Alpha186研究_20261124",
+  "input_fingerprints": {
+    "market_fingerprint": "e640d5141fed91401fe447be1dae16a627241a5b3dc146033757bdc503f95bab",
+    "alpha_manifest": "c4419655ca4ec638bb84a048fa7279d1327218123da1fbd303e0f55aec278ff5",
+    "master_sha256": "9a67d972b0c027c2eb438699bb7045ca33fdf757f64a0387c245cfb38f116e6c",
+    "name_history_sha256": "c0f6ffe96c147bb5c1ac72c775922428d5421ed123b47cc05a6061ce87fd492f",
+    "stocks": 5485,
+    "eligible_codes": 5420,
+    "missing_master": 0,
+    "star_codes": 620,
+    "financial_catalog_sha256": "50c9452be7aa5f51fd4a18b776e91f14bf5f078500bd0e79ed904abf8bb5a2dd",
+    "feature_sha256": "0830279fecca9912a8f7cf194dd8f36026ccaa2c842dc3196dbc6cd72ce0ca14",
+    "roic_sha256": "8d569431b8754bbc121b03d07d48abe46d107355de456ef52b6738b0cb507d6d",
+    "fcf_sha256": "7606bf9ff392b9e849979fdbd17d7968f7a32c6b13fc23848da148db60d6f3ec"
+  },
+  "source_hashes": {
+    "质量动量与急跌修复冻结报告.md": "b24e88ef10df958e503fd0ee59d4357fe6107157e06d8a861a3f90d43298be73",
+    "资本回报扩展预登记.md": "40384cae019e35a7e4f5c0ab01e26d7cfbd949609e8801f328b464f79053b3c5",
+    "质量动量与急跌组合预登记.md": "ccc529b49732a7e83dfc69a96d4dec51a39c786906bd8f5adacbf69b085375f5",
+    "质量动量资金分拆预登记.md": "214bac4110826a242efc0724bdd1e7d668e61dc926d574b2bc05dad9a235bfcb",
+    "资本回报扩展输入.py": "bf39be9a09c75dc100d805c9394f59420c80a3d5e9a2544408722de5a2e05ce1",
+    "资本回报扩展.py": "f3284a6aa4fe49c5363e1e7b630f6cb63cf74b9173418cc8dacbc56c74ebf2a6",
+    "资本回报订单撮合.py": "6e7d180c8ddbab6b5da1d7953341a93f6c7703381435d52964004e127223e17f",
+    "质量动量与急跌组合.py": "0eec0b73a56bdf535472cb6cc5b52ab195ea7fbb0c4f39b1abfdcf072caa180f",
+    "急跌容量撮合.py": "af6e8e517e9b29a009da9d1bb93668ef8f7db96e3d3a2216dd250172927b38a1",
+    "质量动量资金分拆.py": "e787bf5b9aa3894cfb00b166a37b90a2e6c27ee462224cbf5f0ab7bf1300547d",
+    "质量动量冻结核验.py": "8160506f717eeedb9435038a84ca1168f8c322124bd8015976613d302fe06795",
+    "质量动量冻结复跑.py": "2c4bfdb4f2514ab71962828b47e27119515e13a696edd68535adf33b2ff0bc04",
+    "资本回报扩展审计.json": "2dec6c3586a077b97fc9ab09ff72effb984bf62b3c6976fb3d52649d9d9b983d",
+    "资本回报扩展_因子.csv": "54a61a2833c7a2dbc6dc8a6f2b71d3f920940fb41088466c94d393e526447727",
+    "资本回报扩展_归因.csv": "8b5b8ef74395bce9f1d4061b653a09b908d7d2801b559ab6ab63169681e2e31d",
+    "资本回报扩展_行业.csv": "15c53c76f80c7f575e84521a3a6bf65dabccab50f419e72514fbbf94520aec0e",
+    "质量动量资金分拆_同资金对照.csv": "c14570b9c509af68d86e32c7942323f84232e194b67365b4fbb1347bb7d02ab5",
+    "质量动量资金分拆_重合.csv": "e5acd019e748647ba94ffafb7002964292a6c2332fa4f948f4b7dd6c21868696",
+    "质量动量资金分拆_容量执行.csv": "1c29324b915cfa20252b562735142e3b874a0b0fddac4e0b5f8c72ce3b06f4f5",
+    "质量动量资金分拆_容量历史.csv": "801285f2244b0f9f49e812238b311f062d6c48bb7443bb682d2a8aec3d7bae33",
+    "质量动量资金分拆_容量回放.csv": "fdcd11aef57b649ab8a46b4b99059c047cd99d84fd96e445f02cd34e3eb0cf28",
+    "质量动量资金分拆_容量历史净值.csv.gz": "d63d185d25d1ac754234b338bf70c60c29133d3ea6e5732269881d3124aeeae7",
+    "质量动量资金分拆_容量回放净值.csv.gz": "234a26c0b71666827ac19d5735803e9d07e88d8ad5e6fb1fc80882df888c6c36"
+  },
+  "archive_sha256": "d6db7fcafcefae09b55eb787e23c02a00fc8515b1f11cc852997d823a3b969a1",
+  "historical_accounts_sha256": "b3925be4928f6a1270f2592c04ceafcea77a9b785e00adcf66ab3f44a32f73fd",
+  "profile_sha256": "92e20d179f835b6fe9d8cc28419c8d31752565e5f21f6ada8a78d757cc3d9cd9"
+}

@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_vix_qqq_premium_18d_v1,5,full,base,0.20551707618271942,0.19739799615601528,-0.15763475818133377
+
+global_etf_vix_qqq_premium_18d_v1,4,full,base,0.20749172952431016,0.19928838122926584,-0.1590947233880211
+

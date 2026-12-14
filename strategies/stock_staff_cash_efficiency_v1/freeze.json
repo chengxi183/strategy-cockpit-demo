@@ -1,0 +1,39 @@
+{
+    "strategy_version":  "stock_staff_cash_efficiency_v1",
+    "registered_on":  "2026-12-07",
+    "historical_sample":  [
+                              "2017-01-01",
+                              "2025-12-31"
+                          ],
+    "historical_clean_oos":  false,
+    "research_only":  true,
+    "production_authorized":  false,
+    "forward_evaluation":  "frozen_replay",
+    "rules":  {
+                  "signal_sessions":  49,
+                  "step":  9,
+                  "seats":  6,
+                  "cap":  0.84,
+                  "factor_weight":  0.7,
+                  "market_cap_cny":  [
+                                         400000000.0,
+                                         5000000000.0
+                                     ],
+                  "minimum_adv":  10000000.0,
+                  "gate":  "smalltrend",
+                  "limits":  [
+                                 0.05,
+                                 0.04
+                             ]
+              },
+    "files_sha256":  {
+                         "开发中策略/驾驶舱独立机制续研_20261207/statement_events.py":  "851c75149b445747b3d04557b7a3da0ec250ad112ae5f2306a08e9326075d7cc",
+                         "开发中策略/驾驶舱独立机制续研_20261207/event_study.py":  "b9c4a125a7c230b51ace5f0a313d33ec4dba1eb8e53153f31e983bbed25eabcb",
+                         "开发中策略/驾驶舱独立机制续研_20261207/verify_staff.py":  "8c0906e16a4286df08f78bbe21d128e6ff839eaee2b43a73f4446482beca0b5d",
+                         "策略研究流水线_本地版/stock_staff_cash_efficiency_forward.py":  "573a056985b85790efbb561e9ef8c085a4fd221032b3eb432760d4838aff09c0",
+                         "策略研究流水线_本地版/buyback_account.py":  "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+                         "策略研究流水线_本地版/strategies/stock_staff_cash_efficiency_v1/历史净值.csv":  "523f5a0642a50928ee94103fb701be7830832b72d85884d38e227c7510c08c97",
+                         "策略研究流水线_本地版/strategies/stock_staff_cash_efficiency_v1/历史账户.csv":  "a7fccb099819aae31c80c93e6ff9cdf1de1a123bb9473820ae6172fda4d88e87",
+                         "策略研究流水线_本地版/strategies/stock_staff_cash_efficiency_v1/人效历史复核输入.json":  "1bd215ce0a8df392bf7341429089ffdc81e075fb80c89dc2bd2d19ebc52ea474"
+                     }
+}

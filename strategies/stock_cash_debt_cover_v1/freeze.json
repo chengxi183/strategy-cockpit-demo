@@ -1,0 +1,61 @@
+{
+  "strategy_version": "stock_cash_debt_cover_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 5736854.404267151,
+      "nav": 5736854.404267151,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 5870784.124615538,
+      "nav": 5870784.124615538,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "forward_evaluation": "frozen_replay",
+  "rules": {
+    "factor": "cash_debt_cover",
+    "window": 125,
+    "step": 8,
+    "seats": 9,
+    "cap": 0.9,
+    "phase": 0,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "历史账户采用次日开盘、前收上浮5%/4%、100股整手、2% ADV20容量及现行股票费用。"
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/strategies/stock_cash_debt_cover_v1/历史账户.csv": "4ea282fe9dd04cc8fdac36e77dfaa85140d76d82c4f674d10edfa4f189f55118",
+    "策略研究流水线_本地版/strategies/stock_cash_debt_cover_v1/历史净值.csv": "59b6b5aed2155157981dc968c1ce526c42e45e9769aeb17a1bd2b5c5017fca3e",
+    "开发中策略/A股个股收益来源扩展_20261202/more_finance_accounts.csv": "b0f640866e405d779474f83fb79135e9484932bcaec6ff9f5c774a15393078c2",
+    "开发中策略/A股个股收益来源扩展_20261202/more_finance_qualified.csv": "5b3899287077ea85b3dea8f457560c946dc2d1f1fa4b65d806e953625ec39eb9",
+    "策略研究流水线_本地版/strategies/stock_cash_debt_cover_v1/历史评审.md": "f524a690a551ce6ef755ce9bf442fc723ad2d081962ab101ceb0d9f39da1617d",
+    "策略研究流水线_本地版/strategies/stock_cash_debt_cover_v1/profile.json": "f29f088634f87d8ec49324926e5dd92b6c8b630769b9d97a6cd0999353ad2d2f",
+    "策略研究流水线_本地版/strategies/stock_cash_debt_cover_v1/期末账户复核.json": "fabb5312c6268f107d34092c42f1afa16f715f385c3ba1a2941d14378d381a34"
+  },
+  "historical_end_states_verified": true,
+  "year_end_plan": [],
+  "admission_withdrawal": "统一股票池后，4% 档延迟一天年化保留比 69.87%，低于本批 70% 压力门槛。"
+}

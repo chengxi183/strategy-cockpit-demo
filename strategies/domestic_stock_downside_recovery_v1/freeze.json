@@ -1,0 +1,97 @@
+{
+  "strategy_version": "domestic_stock_downside_recovery_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 415766.7341317581,
+      "units": 3033455.8141008406,
+      "holding": 2,
+      "nav": 8048536.157657977
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 349327.7146335915,
+      "units": 3118799.08832199,
+      "holding": 2,
+      "nav": 8196837.5444485
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "domestic_stock_downside_recovery_v1",
+    "assets": [
+      "510050.SH",
+      "510300.SH",
+      "510500.SH",
+      "159915.SZ",
+      "510880.SH",
+      "159901.SZ",
+      "159949.SZ",
+      "518880.SH",
+      "512100.SH"
+    ],
+    "us_symbols": [],
+    "index_symbols": [],
+    "method": "quality",
+    "signal_kind": "domestic_market_state",
+    "initial_cash_cny": 1000000.0,
+    "description": "A股逐日合格股票的日收益下四分位，近18日均值高于前18日，且同期每日跌停占比均值下降，按18日正动量选择境内宽基ETF。",
+    "execution": "每 7 个A股交易日复查，以2016-12-30为周期锚，缺合格权益时持黄金ETF。收盘确定目标，下一交易日开盘模拟成交。成交额门槛为20日平均2,000万元，100份整手，双向佣金万0.5且每单最低5元，单边万5滑点，单日2% ADV20容量，买入采用前收上浮5%或4%限价。现金收益为零，初始账户100万元。",
+    "signal_parameters": {
+      "risk": [
+        "510050.SH",
+        "510300.SH",
+        "510500.SH",
+        "159915.SZ",
+        "510880.SH",
+        "159901.SZ",
+        "159949.SZ",
+        "512100.SH"
+      ],
+      "defense": [
+        "518880.SH"
+      ],
+      "model": "quarter_recovery",
+      "window": 18,
+      "clock": 7,
+      "offset": 0,
+      "active_defense": false
+    },
+    "market_state_history": "strategies/domestic_stock_downside_recovery_v1/历史截面状态.csv"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股主动迭代_20261207/ETF路径冻结选择.md": "8243cc7dc1507ffb0a175b33866b7ec94d251a875060cdafa82c32c9cede29e4",
+    "开发中策略/A股主动迭代_20261207/ETF路径与风格预登记.md": "5eadbf6bd16e5c473505f05df98c868f7549402cab6e75fc656533db2175952f",
+    "开发中策略/A股主动迭代_20261207/etf_path_search.py": "b5df9a4b87b17f1db0d60271b9970a0272853c169773f8038c1416b09b515448",
+    "开发中策略/A股主动迭代_20261207/etf_validation.py": "2f1cd973b66ded0f81511a7b5fba301a5499062eaf58ef0534a141d282a19a5a",
+    "策略研究流水线_本地版/etf_paths.py": "7da92e1f7ad1d8237cc1919480c28438d43797f2629a0532b8c93760b241df06",
+    "策略研究流水线_本地版/etf_diversification.py": "f76d9189eb64e267d32094f9d8134f1c9ec7c19579a42827d824d545aa908119",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/A股主动迭代_20261207/ETF跨市场及截面冻结选择.md": "0523a2ae3c0c59b4bf3b9ac0c9a59809ab3e20267dbd322c39bec4700af1f1f8",
+    "策略研究流水线_本地版/strategies/domestic_stock_downside_recovery_v1/历史截面状态.csv": "5d00335fd000a2656dd434ede0a99f3fffbe819c8363e7f481d733c3fa836bec",
+    "策略研究流水线_本地版/etf_market_state_rule.py": "efa15e901d6d384636c4b94c2c439ab2113b32eec18129b9cbf40f5a3db93202",
+    "开发中策略/A股主动迭代_20261207/ETF全市场状态预登记.md": "82c083b948d09d9887ced14f14dff5c59bbe64362e4a62ddead8f05710eddf83",
+    "开发中策略/A股主动迭代_20261207/etf_market_state.py": "79ea9e32f35c062764bd5cdf26d0bbad1ba710c01d6e89ae5270d85f855e5b41",
+    "策略研究流水线_本地版/strategies/domestic_stock_downside_recovery_v1/历史近邻.csv": "bf2646810d06d4efb25461b2b3b10426f1bcd484a754f90d743fa99f981f8a60",
+    "策略研究流水线_本地版/strategies/domestic_stock_downside_recovery_v1/历史账户.csv": "bc4659bc86d7e56d361b51a0c8908dd8da9f6f2f9a3bc82ac36c25a5508e0423",
+    "策略研究流水线_本地版/strategies/domestic_stock_downside_recovery_v1/历史净值.csv": "7a5ee74f7678c6c62cf438cf86792eaaa6117902192ad163112bab2e0c245841",
+    "策略研究流水线_本地版/strategies/domestic_stock_downside_recovery_v1/历史逐笔.csv": "5a2e4a65f87d0b562106413271e25ff4c1ae0ddd867c07efb92f6fc49da60d34",
+    "策略研究流水线_本地版/strategies/domestic_stock_downside_recovery_v1/historical_state.json": "3d0567b7300f5141a4fa39b129f0261445c0cca0071051c4ef56eae2549db8d0",
+    "策略研究流水线_本地版/strategies/domestic_stock_downside_recovery_v1/profile.json": "f8095470a7986ccabbe00d713f9460fb8ec32374d494d94b8ef7f03daa1884d8",
+    "策略研究流水线_本地版/strategies/domestic_stock_downside_recovery_v1/历史评审.md": "c4297fe3ff27bd386eb32f8a10d2673e74c5db31ab96afe05a25af57058d2769"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "strategy_version": "nrv_size_smallmom_season_12_10_65_standard_fixed_1_v1",
+  "registered_on": "2026-11-23",
+  "research_only": true,
+  "production_authorized": false,
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "rules": {
+    "family": "periodic",
+    "variant": "smallmom",
+    "clock_sessions": 12,
+    "selection_count": 10,
+    "excluded_months": [
+      1,
+      4,
+      6,
+      9,
+      12
+    ],
+    "buy_limit_buffer": 0.05,
+    "initial_cash_cny": 1000000.0,
+    "position_cap_other": 0.65,
+    "adv_order_max": 0.02,
+    "exit": "定期轮换",
+    "early_calendar_exit": true
+  },
+  "spec": {
+    "family": "size",
+    "rank": "smallmom",
+    "gate": "season",
+    "step": 12,
+    "slots": 10,
+    "cap": 0.65,
+    "pool": "standard",
+    "sizing": "fixed",
+    "cut": true
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "forward_evaluation": {
+    "minimum_rounds_first_review": 10
+  },
+  "runtime_hashes": {
+    "资料/A股非反转_20261123/fundamentals.py": "dfda9cbb6c887384bec02b71b59b1d99727ed16205b6576c46426e5bda14f401",
+    "资料/A股非反转_20261123/execution.py": "4140621d6a64085facaa86518bb8c3da1a3d37d93e5a4bb481943f0098286887",
+    "资料/A股非反转_20261123/study.py": "05a6310c6844859e7d3d40e6b87d0cd626776b6f1fe0926e39f7702023aac9b3",
+    "资料/A股非反转_20261123/shadow.py": "2151ad16a84b218fc6526662ee4c44458d2d51747c898267a66a8abac8a5efca",
+    "strategies/simple_dual_trigger_v1/market.py": "59853239d9f92d6e8c05d88a298bc34add535704f327a486431fb55bc43216e9",
+    "strategies/simple_dual_trigger_v1/tushare_market.py": "9297ae3c6ec2e29371054f07864bb708bbab23d468357be0fd039569ec884dc1",
+    "strategies/simple_dual_trigger_v1/refresh_market.py": "849a69c117a526a21113c949fa658df6a18bb1876e9a78135f275d02894d838b",
+    "strategies/simple_dual_trigger_v1/inputs/rules.py": "f55b6198cc034405d9c47bb78e2ae7a2a38bb4d4d16dd8ea95b6b0f7b6d3f0ed",
+    "strategies/simple_dual_trigger_v1/inputs/checksums.json": "fab06d3677413d679ba25e1e1dd7f317229a5e8c139a82f458b48d477441cf95"
+  },
+  "evidence_sha256": {
+    "PROTOCOL.md": "c1e68b795beffdb62bd7c392fa571a3304d14c64994d7bbe9b423a94cc85dc39",
+    "第四轮预登记.md": "c655134703a833bbb27b296c3b604c442ec882b1aa6b8babe00c5f0e871195b5",
+    "第五轮预登记.md": "0a4ea36ccb823bec975572744b53c65953745b09f6708b0754010592216f83d9",
+    "历史名单.json": "8e5df28221171184540182128dea892dacdfbbde871621f2bb28cf8f3ae27e7d",
+    "历史评审.csv": "33e460c77e8cebb2cf3193e5c7e1c83e4b323b8b383f392ceba470d4794e5777",
+    "相邻参数复核.csv": "b89ddc480a6ad1e3a0a0de41506fe5a11818d81f95b437b450a7e3304ab8d125",
+    "Qlib字段校验.csv": "b5b33e0ebfd6e8da93dfd8bba4a0f212abc957ec61de19ca39db497b77d32234",
+    "历史账户.csv": "0ab118991da18f81a4fae5418d19674653ca9e35ffd67b28832410b56576f2e8",
+    "历史日净值与候选": "3e77b51afa878984168c91e4b755191fc8f34797bf4b8ed73305b73b989496fe",
+    "历史选股名单": "35199fd13e434d04ce4d1bc87d4be5af91b5404368ca0fa0754ea6f5a259855f"
+  }
+}

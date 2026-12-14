@@ -1,0 +1,188 @@
+{
+  "strategy_version": "gtja_all_weather_reconstruction_v1",
+  "primary": "brake110_vol430_d2",
+  "state": "research_frozen",
+  "historical_cutoff": "2025-12-31",
+  "forward_end": "2026-12-03",
+  "locked_at": "2026-12-05T12:50:48.908721+08:00",
+  "cost_per_side": 0.00075,
+  "hashes": {
+    "final_study.py": "b1302483fbc19998ca301280532cf84b6c308cee58d73f85ca43842be90108cf",
+    "article_study.py": "736f5ffa5d31c5cbac85b880190f5205d90efdc00f3378460d799e517e226243",
+    "cycle_study.py": "405fe3f2ce83d7d512afed4480877f9449cc8fa1cd3322d60b67964f80158547",
+    "timing_scan.py": "e27c901182bc7642d297e26bf425e61f167d477429e4dd02ebf7d75147a13937",
+    "replicate.py": "82766c894cb239065369dcfd4f9f9c54462f99a9c39750bcfc28fef7e4f45635",
+    "rebuild.py": "d85692635b475eee28b64d06f382762d1ed6ada22eec1d77cff2d7a35b0286fa",
+    "proxy_check.py": "86930609b692c5896d309a62acb19c3444ad53c8b636f5a147e174adc10e72b4",
+    "cdb_funds_historical.csv": "4595bf814df09c7a331095a11a58de74c96b1dbf9d23bbc85dcb8d48b793aa34",
+    "historical.csv": "b2de320f716348193eb5db8761f5f27885cf02567f4d4bcf112f1c5305c41184",
+    "stress.csv": "ddc44a4be86791cabffa668b1e8aa6e1b407c44c2cd0e5aac2f8477c96c75393"
+  },
+  "historical_input_hashes": {
+    "T": "4a26b038f5b87f1c011d0b3683738ba35268d3c8d7c0332ce8b98d234f018d7a",
+    "TL": "cb65a4e76147da18471adc58f1500e946eb77ed735efb59c307409cc17c40c67",
+    "SP500": "0322f7b2a81fb47dd047c3d7e42e7a1121ae2384e412d9c1ed42101cd23bcd2f",
+    "IF": "d632d130eb044fc56a914943b359529627888d23c1b6692fb1ea52c878132854",
+    "AU": "fed9f4b42e3589f5bd22c7bd2921c01b7d929881b1498f946bda9ec0e977a155",
+    "CU": "4358daf35eaf6dffafd2d154c22226bc93feeb773436810e2e6cc3d76d5a2ae1",
+    "SC": "01f0a911f7409e40f721eef782225d39057475f13c5929cf423bc2007aa927ea",
+    "CDB": "f242842c32090ec37a418023efc3d21b962d76d696dc6ef53935b13d91ab3534",
+    "calendar": "fa6f983b4f24612ac1adbe33ba67b6359ffa0eaac7e0f6999674a421322c4b54",
+    "market_returns": "28e053ece96ed50661f9e5cb475a5c00577885e3cf7f46901a329e5fb1391406",
+    "cash_return": "caf54c72a9619057110c008682052dad3dcc2725b916e3cd7f00a89cd8438597",
+    "index_close": "ac7e13232f9b723d202397362b8e2e3d4b1d86d3f9002e9d2033b2b3d7f70112",
+    "index_calendar": "02b6cf53f29546f24fa615fd472887b799c9a9c161a04d6f4c402925e1e52787"
+  },
+  "cases": {
+    "original": {
+      "rule": {
+        "half": false,
+        "stress": false,
+        "us_floor": 0.3,
+        "copper_share": 0.5,
+        "us_share": 0.6666666666666666,
+        "vol_target": 0.0415,
+        "active_only": false,
+        "reallocate_pressure": false,
+        "redeploy_limit": 1.3,
+        "schedule": "monthly",
+        "band": 0.0,
+        "confirmation": 3
+      },
+      "execution": {
+        "fund_lag": 1,
+        "settle_days": 2,
+        "risk_brake": 0.0,
+        "margin": 0.15,
+        "extra_signal_lag": 0,
+        "fund_cost": null,
+        "cash_yield_scale": 1.0
+      }
+    },
+    "half": {
+      "rule": {
+        "half": true,
+        "stress": true,
+        "us_floor": 0.3,
+        "copper_share": 0.5,
+        "us_share": 0.6666666666666666,
+        "vol_target": 0.0415,
+        "active_only": false,
+        "reallocate_pressure": false,
+        "redeploy_limit": 1.3,
+        "schedule": "monthly",
+        "band": 0.0,
+        "confirmation": 3
+      },
+      "execution": {
+        "fund_lag": 1,
+        "settle_days": 2,
+        "risk_brake": 0.0,
+        "margin": 0.15,
+        "extra_signal_lag": 0,
+        "fund_cost": null,
+        "cash_yield_scale": 1.0
+      }
+    },
+    "brake110_vol430_d2": {
+      "rule": {
+        "half": true,
+        "stress": true,
+        "us_floor": 0.3,
+        "copper_share": 0.5,
+        "us_share": 0.6666666666666666,
+        "vol_target": 0.043,
+        "active_only": false,
+        "reallocate_pressure": false,
+        "redeploy_limit": 1.3,
+        "schedule": "monthly",
+        "band": 0.0,
+        "confirmation": 2
+      },
+      "execution": {
+        "fund_lag": 1,
+        "settle_days": 2,
+        "risk_brake": 1.1,
+        "margin": 0.15,
+        "extra_signal_lag": 0,
+        "fund_cost": null,
+        "cash_yield_scale": 1.0
+      }
+    },
+    "vol430_d2": {
+      "rule": {
+        "half": true,
+        "stress": true,
+        "us_floor": 0.3,
+        "copper_share": 0.5,
+        "us_share": 0.6666666666666666,
+        "vol_target": 0.043,
+        "active_only": false,
+        "reallocate_pressure": false,
+        "redeploy_limit": 1.3,
+        "schedule": "monthly",
+        "band": 0.0,
+        "confirmation": 2
+      },
+      "execution": {
+        "fund_lag": 1,
+        "settle_days": 2,
+        "risk_brake": 0.0,
+        "margin": 0.15,
+        "extra_signal_lag": 0,
+        "fund_cost": null,
+        "cash_yield_scale": 1.0
+      }
+    },
+    "brake110_vol415_d2": {
+      "rule": {
+        "half": true,
+        "stress": true,
+        "us_floor": 0.3,
+        "copper_share": 0.5,
+        "us_share": 0.6666666666666666,
+        "vol_target": 0.0415,
+        "active_only": false,
+        "reallocate_pressure": false,
+        "redeploy_limit": 1.3,
+        "schedule": "monthly",
+        "band": 0.0,
+        "confirmation": 2
+      },
+      "execution": {
+        "fund_lag": 1,
+        "settle_days": 2,
+        "risk_brake": 1.1,
+        "margin": 0.15,
+        "extra_signal_lag": 0,
+        "fund_cost": null,
+        "cash_yield_scale": 1.0
+      }
+    },
+    "brake110_vol450_d2": {
+      "rule": {
+        "half": true,
+        "stress": true,
+        "us_floor": 0.3,
+        "copper_share": 0.5,
+        "us_share": 0.6666666666666666,
+        "vol_target": 0.045,
+        "active_only": false,
+        "reallocate_pressure": false,
+        "redeploy_limit": 1.3,
+        "schedule": "monthly",
+        "band": 0.0,
+        "confirmation": 2
+      },
+      "execution": {
+        "fund_lag": 1,
+        "settle_days": 2,
+        "risk_brake": 1.1,
+        "margin": 0.15,
+        "extra_signal_lag": 0,
+        "fund_cost": null,
+        "cash_yield_scale": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_qqq_relative_breakout_12d_v1,5,full,base,0.2312858947618801,0.22205839796358173,-0.16836223758801105
+
+global_etf_qqq_relative_breakout_12d_v1,4,full,base,0.2334283136579498,0.22410781763457588,-0.16988458108280513
+

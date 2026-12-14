@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_local_volatility_cooling_168d_v1,5,full,base,0.24212050702948873,0.23242137787264494,-0.17737312167448083
+
+global_etf_local_volatility_cooling_168d_v1,4,full,base,0.24439153319288742,0.2345931306749931,-0.1789895907282384
+

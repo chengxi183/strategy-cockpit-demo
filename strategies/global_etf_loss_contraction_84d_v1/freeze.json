@@ -1,0 +1,119 @@
+{
+  "strategy_version": "global_etf_loss_contraction_84d_v1",
+  "registered_on": "2026-12-13",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "strategy_variant": "global_etf_loss_contraction_84d_v1",
+    "trade_universe": [
+      "510300.SH",
+      "518880.SH",
+      "513100.SH",
+      "159915.SZ",
+      "511880.SH"
+    ],
+    "minimum_hold_sessions": 16,
+    "signal": "逐只ETF计算84日平均日损失相较21个交易日前的降幅，除以84日下行半波动，分母下限0.20%。日损失为日对数收益的负部绝对值，下行半波动为日损失平方均值开方。要求最近21日涨幅为正，正分且流动性合格者统一排名。连续2日目标相同才确认换入或持现金，最短持有16个境内交易日。",
+    "execution": "Signal at domestic close, execute at next tradable open. One account, one ETF at a time, CNY 1,000,000 observation capital.",
+    "historical_suspension_rule": "标的当日停牌按无法交易处理，其他标的的可交易判断独立。",
+    "forward_missing_input_rule": "实际轮换标的缺少可核验报价、成交额或信号窗口数据时暂停推进。",
+    "initial_cny": 1000000.0,
+    "buy_gap_limit": 0.05,
+    "liquidity": "20日平均成交额至少2000万元",
+    "sizing": "单账户，持有一个ETF或现金"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "observation_start": "2026-12-13",
+    "status_at_freeze": "AWAITING_DATA",
+    "prior_2026_replay_viewed": true
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "required_tables": [
+      {
+        "pattern": "market/observation/cn_etf.parquet",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "close",
+          "pre_close",
+          "adj_factor",
+          "amount"
+        ],
+        "minimum_non_null_ratio": {
+          "open": 0.99,
+          "close": 0.99,
+          "pre_close": 0.99,
+          "adj_factor": 0.99,
+          "amount": 0.99
+        },
+        "freshness_rule": "Required ETF fields cover the registered lookback and the latest published domestic session."
+      },
+      {
+        "pattern": "market/observation/global_etf_loss_contraction.parquet",
+        "columns": [
+          "date",
+          "version",
+          "target",
+          "observed",
+          "values"
+        ],
+        "minimum_non_null_ratio": 1.0,
+        "freshness_rule": "逐版本逐日校验信号和所需行情窗口，缺失时停止推进。"
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "frozen_global_etf_signal",
+        "formula": "逐只ETF计算84日平均日损失相较21个交易日前的降幅，除以84日下行半波动，分母下限0.20%。日损失为日对数收益的负部绝对值，下行半波动为日损失平方均值开方。要求最近21日涨幅为正，正分且流动性合格者统一排名。连续2日目标相同才确认换入或持现金，最短持有16个境内交易日。",
+        "version": "global_etf_loss_contraction_84d_v1",
+        "inputs": [
+          "510300.SH",
+          "518880.SH",
+          "513100.SH",
+          "159915.SZ",
+          "511880.SH"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "point_in_time_rule": "信号只使用境内信号日收盘及之前可得的复权行情，次日开盘执行。仅消费显式指定的共享 Qlib 不可变快照。",
+    "coverage_rule": "信号标的复权价须覆盖最近 107 个交易日。实际轮换标的须有当日报价及最近20日成交额。缺项时保留最后可核验的账本日。",
+    "missing_data_rule": "Fail closed on missing required inputs and preserve the last verified ledger with DATA_BLOCKED provenance.",
+    "update_script": "global_etf_loss_contraction_forward.py",
+    "snapshot_mode": "explicit_immutable_snapshot"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/global_etf_loss_contraction_forward.py": "51079bbe1ec73b15fffb9f800c13a0d4892ff772cd748a88ec6d3ddd74ea4836",
+    "策略研究流水线_本地版/global_etf_candidates_forward.py": "28996140ebb3fdc9817fd3576a3e2d181e2c35fd2b5266e584d1df0e5c3fb986",
+    "开发中策略/全球轮动/五机制扩展研究_20261209/run_research.py": "f010255d01d00944cf1055960d003fd4edbb24288d1e9e5ef7b2fedd009fd77e",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/global_etf_loss_contraction_84d_v1/历史净值.csv": "0d8ec14e3e01a8785a0525a19388a96bf8ff50000b69ad113f24312a1679a7ad",
+    "策略研究流水线_本地版/strategies/global_etf_loss_contraction_84d_v1/历史账户.csv": "4956c6a4b6c0bc3726fe5ba9bca63cf27479d9c78125226ce9d85858cfa08471",
+    "策略研究流水线_本地版/strategies/global_etf_loss_contraction_84d_v1/历史回测/daily.csv": "58b27cc0ea115b410f7bab8df3e528671c3849c482cb042b5500bbdc3325dca4",
+    "策略研究流水线_本地版/strategies/global_etf_loss_contraction_84d_v1/历史回测/fills.csv": "09f06b0f2458caf3dbfeda9610be3dc6bb50cc72b882cd52379b0abe3bb6af31",
+    "策略研究流水线_本地版/strategies/global_etf_loss_contraction_84d_v1/历史回测/signals.csv": "8279448a0430bd34fb9a568563a7941a6f3f6723dac2adc83c8382e47a27fe75",
+    "开发中策略/全球轮动/五标的轮动二十策略_20261213/历史锁定.json": "67fea1f8ac4976513c01cac1e020adc50af2a38510e8338fe3e73dcad5022d4d",
+    "开发中策略/全球轮动/五标的轮动二十策略_20261213/score_twenty.py": "104cc63983732f196adc7308c919191153e5fa107c97fa077bf99f197fb634f5",
+    "开发中策略/全球轮动/五标的轮动二十策略_20261213/screen_twenty.py": "604e224da1f06d5fd907d61fefe3c5b56a2f7e976b1b7136fcfc7ab2daa52e8c"
+  },
+  "historical_source": {
+    "snapshot": "2026-12-11-b821a9b95559bed0",
+    "history_cutoff": "2025-12-31",
+    "manifest_sha256": "b821a9b95559bed0f0bc92c704dc5dae06f49a12172c5d6bccf8a5ad2e27751c"
+  }
+}

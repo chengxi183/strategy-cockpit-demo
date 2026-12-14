@@ -1,0 +1,90 @@
+{
+  "strategy_version": "stock_liquidity_liquidity_resilience_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 6746272.335425351,
+      "nav": 6746272.335425351,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 6811848.754075009,
+      "nav": 6811848.754075009,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "version": "stock_liquidity_liquidity_resilience_v1",
+    "rule": "liquidity_resilience:small:211:joint:season:9:9:0.72:0",
+    "label": "换手波动与冲击成本双降",
+    "description": "同一股票池分别计算换手率近 8 日对近 50 日波动率之比取反、近 7 日与近 50 日单位成交额绝对涨跌幅之比取反、小市值的截面分位，权重比为 2：1：1。加权分位占 65%，三项最低分位占 35%。",
+    "market_cap_cny": [
+      1500000000.0,
+      10000000000.0
+    ],
+    "minimum_adv": 15000000.0,
+    "nearby": 7,
+    "weight_near": 3,
+    "model": "liquidity_resilience",
+    "pool": "small",
+    "names": [
+      "contraction",
+      "impact_repair",
+      "size"
+    ],
+    "weights": [
+      2,
+      1,
+      1
+    ],
+    "kind": "joint",
+    "gate": "season",
+    "step": 9,
+    "seats": 9,
+    "cap": 0.72,
+    "phase": 0,
+    "cohort": "liquidity",
+    "coverage": {},
+    "execution": "总市值 15–100 亿元，20 日均成交额至少 1500 万元。在 2、3、5、7、8、10、11 月允许新开仓。以 2016 年末为锚每 9 个交易日复查。最多 9 席，目标仓位 72%。收盘确定计划，次日开盘成交。旧仓到期退出，卖出受阻续挂。前收上浮 5% 或 4% 买入保护、100 股整手、单票 2% ADV20。双向佣金万 3 且每笔最低 5 元、单边滑点万 5、历史印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股事件与传导_20261204/冻结名单.json": "b94eebbcbbc558000bae274bb8fc1df2bc8bda043110bbd681487a2d9bdc5702",
+    "开发中策略/A股个股事件与传导_20261204/register_batch.py": "8ac41f784b01f13ab53c7c2d335d4ed117c8e090889be3b3ab2ac53ce2cb081f",
+    "策略研究流水线_本地版/stock_event_transmission_forward.py": "403f1ed337c043eef5cec33ea70140308a555199481e9fdf4161f9fdab1fc1d5",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股个股事件与传导_20261204/流动性预登记.md": "0573bfe847d156ac572fc8f3fadbb77e69745b8b8ad828d11b37bae6f9e105b0",
+    "开发中策略/A股个股事件与传导_20261204/liquidity_rules.py": "f60d482a7f96cd3b3b5e5095db41dfa0df99f74ee07974bc82e385e44287c1e1",
+    "开发中策略/A股个股事件与传导_20261204/scan_liquidity.py": "a4afd50cfc8d4b995d6f204cbe64c632c00b0501d08605c62ac5a1a6c20b3758",
+    "开发中策略/A股个股事件与传导_20261204/verify_liquidity.py": "4b787f1f378fc2140bc601f9b3bc0582f74249fb3619180ad35085e4ec44f89c",
+    "开发中策略/A股个股事件与传导_20261204/liquidity_selected_audit.json": "87bef45ff5365cffc573e42d404622d172e1f9a679029822c3b887bba6a8e140",
+    "开发中策略/A股个股事件与传导_20261204/liq_liquidity_resilience_qualified.csv": "3fb05f97672c9cfe99d263e90a02a9d1a1979ed6718684810aaa09b07b964e43",
+    "开发中策略/A股机制扩展20_20261204/expansion_rules.py": "6c626262cb05bd32d05736cc8a7ced7d944c3e96636ba51e749495669583946e",
+    "开发中策略/A股多因子第二批_20261204/second_rules.py": "b896b9a8d7c6c9a5107031981caa347fd18b439303e2646edc2b9167ff11b40e",
+    "开发中策略/A股多因子组合续研_20261204/factor_rules.py": "ba07c0974c9fd83fd60fba70a5df2077e993c6cc0c5dbd4e1c5c424372b95d68",
+    "策略研究流水线_本地版/collect_event_transmission.py": "ac10d15acca53795be72da4a5327e5b0fe7353ebaebf20fb99b99f5e4ceff06e",
+    "策略研究流水线_本地版/strategies/stock_liquidity_liquidity_resilience_v1/历史账户.csv": "30f92877ac9d48c1ba48674dcdfba894ba7eedf5ef86bd994d4b344b8627baea",
+    "策略研究流水线_本地版/strategies/stock_liquidity_liquidity_resilience_v1/历史净值.csv": "426d5c3d444c4426eb912f175911ff823a2646893b26d69266d8e1c5cdbc5612",
+    "策略研究流水线_本地版/strategies/stock_liquidity_liquidity_resilience_v1/历史逐笔.csv": "ec77b824d4ce61f5ee052827d1c01f04eaa5f4ae7dbcc91e06574a4ddea8229d",
+    "策略研究流水线_本地版/strategies/stock_liquidity_liquidity_resilience_v1/historical_state.json": "f7b8a146747a2a1d032e9a53b86dae91eae8aa31941190cbf01c620d9e4b3014",
+    "策略研究流水线_本地版/strategies/stock_liquidity_liquidity_resilience_v1/profile.json": "591abc3601ebefe917fb5970266ef133ce8109be1eb59c55d30b5916e1dc00fd",
+    "策略研究流水线_本地版/strategies/stock_liquidity_liquidity_resilience_v1/历史评审.md": "51e4645870a63751dbf65d586beb066dba1802aec0420c2f3d5864b0cb68f9e0"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T22:01:37+08:00"
+}

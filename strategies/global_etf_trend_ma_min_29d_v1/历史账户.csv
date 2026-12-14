@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_trend_ma_min_29d_v1,5,full,base,0.19551086882215496,0.18781707833252503,-0.15345450807292338
+
+global_etf_trend_ma_min_29d_v1,4,full,base,0.19726645243797925,0.18949825417017818,-0.1549743089024186
+

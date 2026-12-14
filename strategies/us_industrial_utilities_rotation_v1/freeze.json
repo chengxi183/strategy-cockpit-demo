@@ -1,0 +1,66 @@
+{
+  "strategy_version": "us_industrial_utilities_rotation_v1",
+  "registered_on": "2026-11-30",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "assets": [
+      "159915.SZ",
+      "518880.SH"
+    ],
+    "us_symbols": [
+      "xli",
+      "xlu"
+    ],
+    "method": "cross",
+    "signal_kind": "industrial",
+    "signal_parameters": {
+      "window": 31,
+      "offset": 1
+    },
+    "initial_cash_cny": 1000000,
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "round_lot": 100,
+    "adv_order_max": 0.02,
+    "commission_rate_per_side": 5e-05,
+    "minimum_commission": 5,
+    "slippage_rate_per_side": 0.0005,
+    "cash_yield": 0,
+    "description": "XLI 相对 XLU 的 31 个美股交易日收益差为正，且创业板本身趋势为正时选择创业板 ETF。其他情况按黄金正趋势选择黄金或现金。",
+    "clock": "每月倒数第二个 A 股交易日收盘复查。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "files_sha256": {
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/industrial_rotation.py": "cbf9e00cfc6a3ae23b17bee2789a5919361065eb241d2254a341e0342ce50a93",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/工业公用事业相对强弱.md": "8597cf826f71337c2bfc4a73a4a8814979ee62e765674eb9cd9f611a18b9d86c",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/daily.csv": "42aed0f137bda4c90dacb4c47aa91683fc1b7782046b854d076db6f3d909366e",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/full.csv": "b982e86bd82e5731ac660ee8224e0dbed4a6af9081cd05cf6d9de8d9f8f04b4d",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/audit.json": "56099a2d97f023bcfb9e37cde9d513c158574ef76675d8374399190d2b243fcf",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/fills.csv": "5aec26aaa7cae4831adc1ac56ed5f9e1691e0028b55b1b7e0752fc1abe99a2d8",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/industrial_review.py": "872749e2a149222dc224f0a93ae8d14bda5549bdd3280d87d0c15225344b6999",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/cross_cycle.py": "945bcb9e74eb490008cf55f206b8c23984045c4cfe5cb2765d51af42b4dd6cb8",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/预登记.md": "8c2ff0452b2597a4b556f082e959d1d228581b7d1fa1ee7ae388f0f02f32e9d1",
+    "策略研究流水线_本地版/资料/大类资产ETF单账户轮动_20261130/us_industrial_utilities_rotation_v1.md": "5c7202db555466c906037d74fd241c515e5c1683935c997764d745b67e064a28",
+    "策略研究流水线_本地版/strategies/us_industrial_utilities_rotation_v1/profile.json": "df407820ef7f0981ad395ab8cc318902353962f4de99cc5301e188aa57ce3eb3",
+    "策略研究流水线_本地版/strategies/us_industrial_utilities_rotation_v1/历史账户.csv": "e30a94c3fa00751ba75a46ffc20185ec662f693251a06f8358df701a85467e9c",
+    "策略研究流水线_本地版/strategies/us_industrial_utilities_rotation_v1/historical_state.json": "d39c0625a352b0f65d1781a76ec1b583e935807834476deeb70bdaf6f806675e",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/bridge.py": "4d908f2e3b60ecfce9e7b1413d44f1988fa15d26c9774bd511549128d0508a3a",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/收益机制续研_20261129/ETF/research.py": "d00b716d0f5700d32ef9fb7ac508235fb53f0f2bbb677e8ce172b82b6267dce9"
+  }
+}

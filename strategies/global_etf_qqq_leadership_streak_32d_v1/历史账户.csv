@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_qqq_leadership_streak_32d_v1,5,full,base,0.20065914072117952,0.19274689602543482,-0.16775040328538826
+
+global_etf_qqq_leadership_streak_32d_v1,4,full,base,0.2026330117017876,0.19463680781074877,-0.16874719585564202
+

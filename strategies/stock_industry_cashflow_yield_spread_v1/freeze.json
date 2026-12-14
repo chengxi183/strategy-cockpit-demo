@@ -1,0 +1,61 @@
+{
+  "strategy_version": "stock_industry_cashflow_yield_spread_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 7447605.233272786,
+      "nav": 7447605.233272786,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 6842340.532621729,
+      "nav": 6842340.532621729,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "forward_evaluation": "frozen_replay",
+  "rules": {
+    "factor": "industry_cashflow_yield_spread",
+    "window": 0,
+    "step": 8,
+    "seats": 9,
+    "cap": 0.9,
+    "phase": 0,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "历史账户采用次日开盘、前收上浮5%/4%、100股整手、2% ADV20容量及现行股票费用。"
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/strategies/stock_industry_cashflow_yield_spread_v1/历史账户.csv": "807d21c2702c29cab8083156fe1ebc53d2fc93001c4163cf4cacb4cbcabe946f",
+    "策略研究流水线_本地版/strategies/stock_industry_cashflow_yield_spread_v1/历史净值.csv": "f2e4cd6554151ef9db8b84ea5e63fa70c1937b16dfa39064ffe0425081555e04",
+    "开发中策略/A股个股收益来源扩展_20261202/valuation_accounts.csv": "a3603a84ff349fa1e71fb4f85f008379475e99f1d76ac2affdf008d668d0e143",
+    "开发中策略/A股个股收益来源扩展_20261202/valuation_qualified.csv": "6c2d1ce6394caa72b8e8d67fa5e17057de39addeff60f7903902e1153319ccdc",
+    "策略研究流水线_本地版/strategies/stock_industry_cashflow_yield_spread_v1/历史评审.md": "d762383e87c610be16b559d57e9d5a74d73e83b1878fa27dbeae57649a30204c",
+    "策略研究流水线_本地版/strategies/stock_industry_cashflow_yield_spread_v1/profile.json": "a66042ec02bfd84d8a4e22dab480479454e20ce812345b1f9a622c408671104e",
+    "策略研究流水线_本地版/strategies/stock_industry_cashflow_yield_spread_v1/期末账户复核.json": "12cc7909959bf5a9fb66ef07a8db572244f59e757ff340cbda1f770422100da3"
+  },
+  "historical_end_states_verified": true,
+  "year_end_plan": [],
+  "admission_withdrawal": "统一股票池后的修正规则见 stock_industry_cashflow_yield_spread_v2，原登记归档。"
+}

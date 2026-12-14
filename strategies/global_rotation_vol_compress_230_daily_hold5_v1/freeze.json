@@ -1,0 +1,127 @@
+{
+  "strategy_version": "global_rotation_vol_compress_230_daily_hold5_v1",
+  "registered_on": "2026-12-09",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_source_digest": "961d5e795f88ddbdf9bd77baad13367ac1b850782c6b01348ac6dbdcfc1cb5e5",
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "global_rotation_vol_compress_230_daily_hold5_v1",
+    "assets": [
+      "510300.SH",
+      "518880.SH",
+      "513100.SH",
+      "159915.SZ",
+      "511880.SH"
+    ],
+    "us_symbols": [],
+    "index_symbols": [],
+    "method": "batch3_price",
+    "signal_kind": "global_rotation_batch3",
+    "initial_cash_cny": 1000000.0,
+    "signal_parameters": {
+      "case": "volatility_compression_momentum/230/daily_hold5",
+      "family": "volatility_compression_momentum",
+      "window": 230,
+      "cadence": "daily",
+      "minimum_hold_sessions": 5,
+      "confirmation_sessions": 1,
+      "switch_threshold": 0
+    },
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "round_lot": 100,
+    "adv_order_max": 0.02,
+    "minimum_signal_adv": 20000000,
+    "commission_rate_per_side": 5e-05,
+    "minimum_commission": 5,
+    "slippage_rate_per_side": 0.0005,
+    "cash_yield": 0,
+    "description": "波动收敛趋势·230日·每日检查／最低持有5日",
+    "clock": "daily"
+  },
+  "forward_model": {
+    "type": "fixed",
+    "engine": "global_rotation_daily_hold_forward.py"
+  },
+  "forward_basis": "post_freeze_shadow",
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA",
+    "year_2026_interpretation": "事后历史模拟，冻结后影子以登记日起首个交易日为现金期初。"
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/global_rotation_daily_hold_forward.py": "f043d03a7b1e661c8c6fed6e7eff5883158cbc56231419a6035edf79e2db2cae",
+    "策略研究流水线_本地版/publish_cockpit_with_single_etf_rotation.py": "b461609b32a02624e854d027c5975fa6c8debb0b792011bd4b0db24a5aa59eba",
+    "策略研究流水线_本地版/global_rotation_batch3_forward.py": "f4e749dc512fc742071f0b47ebc10b2fc12f73f778773546b5aeed306cd22424",
+    "策略研究流水线_本地版/single_etf_rotation_forward.py": "2bc220e322f304b5f3fb50ed234b0ecf20e41d6215e6e7c8460c77c6bdfdd51a",
+    "策略研究流水线_本地版/strategies/global_rotation_batch3_rules.py": "33cc5d6affc0ef081f8f9b2bfbafb8556b456ed917a91a0eb7c3be9a93b4b728",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/state_rotation.py": "e84eb7a523dbe4fc97953ea51dfac0a2130e2ffd6d26788b7c5be407a2604dcd",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4",
+    "策略研究流水线_本地版/strategies/global_rotation_vol_compress_230_daily_hold5_v1/历史净值.csv": "46f4a2c6a2a17ee8b38b81f46e7f8c65c09d394474ce6391951ac7f11df312f3",
+    "策略研究流水线_本地版/strategies/global_rotation_vol_compress_230_daily_hold5_v1/历史账户.csv": "7c78d9cf9ca625e10fc84b90176a700b5d2c9bfa75d16323d7ada36f57e9906f",
+    "策略研究流水线_本地版/strategies/global_rotation_vol_compress_230_daily_hold5_v1/历史评审.md": "3e6bd4e0e5e1930b026e3ee24e01aca7557bad140fcf91f74e8c4985787b8e96"
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "snapshot_mode": "explicit_immutable_snapshot",
+    "update_script": "global_rotation_daily_hold_forward.py",
+    "point_in_time_rule": "用该交易日收盘已知的境内 ETF 复权价格与成交额计算信号，次一交易日开盘撮合。无财报输入。最早的滚动预热使用截至 2025-12-31 的冻结行情。",
+    "coverage_rule": "五只 ETF 每交易日必需行情字段有效值覆盖 100%，四只风险 ETF 日频因子覆盖 100%。",
+    "missing_data_rule": "任一必需行情、交易日或因子缺失、重复或不可核对时停止入账并保留原账本。",
+    "required_tables": [
+      {
+        "pattern": "market/single_etf_rotation/etf.parquet",
+        "columns": [
+          "trade_date",
+          "ts_code",
+          "open",
+          "close",
+          "pre_close",
+          "amount",
+          "adj_factor"
+        ],
+        "minimum_non_null_ratio": 1.0,
+        "freshness_rule": "五只 ETF 的逐日覆盖齐备并与共享快照截止日一致。"
+      },
+      {
+        "pattern": "market/single_etf_rotation/volatility_compression_230_v1.parquet",
+        "columns": [
+          "date",
+          "ts_code",
+          "excess_230",
+          "eligible",
+          "adv20_cny"
+        ],
+        "minimum_non_null_ratio": 1.0,
+        "freshness_rule": "四只风险 ETF 的因子行逐日覆盖至共享快照截止日。"
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "波动收敛趋势230日",
+        "formula": "风险ETF对数价格减银华日利对数价格做230日差分，与20日对230日对数日收益样本标准差之比联合门控，并以20日平均成交额至少2000万元过滤。",
+        "version": "volatility_compression_230_v1",
+        "inputs": [
+          "market/single_etf_rotation/etf.parquet"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "data_collection_script": "publish_cockpit_with_single_etf_rotation.py"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  }
+}

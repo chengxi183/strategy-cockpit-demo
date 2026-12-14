@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_retail_demand_impulse_105d_v1,5,full,base,0.28542015336427085,0.2738038488939456,-0.12141705559035165
+
+global_etf_retail_demand_impulse_105d_v1,4,full,base,0.28821401444311134,0.2764722573939893,-0.12247820040020896
+

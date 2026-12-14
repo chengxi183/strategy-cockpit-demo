@@ -1,0 +1,48 @@
+{
+  "strategy_version": "cashflow_liquid_repair_v1",
+  "registered_on": "2026-11-25",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "initial_cash": 2000000,
+    "sleeves": [
+      {
+        "name": "急跌修复",
+        "cash": 1000000,
+        "positions": []
+      },
+      {
+        "name": "季节性微盘经营现金流收益率",
+        "cash": 1000000,
+        "positions": []
+      }
+    ],
+    "parent_event": "cagr20_dual_micro_liquid_v1",
+    "satellite": "cash",
+    "harvest": false,
+    "stock_collision_priority": "seasonal",
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "stock_adv_cap": 0.02,
+    "description": "初始50%投入高流动性，最小市值三分组内剔除因子末三分之一后按模型选股，取20席。第8日收盘及第10日到期分批退出。其余50%投入季节性微盘经营现金流收益率，两户独立资金，无跨账户再平衡。"
+  },
+  "forward_evaluation": {
+    "minimum_mature_rounds": 10,
+    "replay_cutoff": "2026-09-15"
+  },
+  "evidence_archive": "资料/组合资金互补第二批_20261125/冻结证据.zip",
+  "archive_sha256": "931841c835cc1f87b45399b66f1a642b98e25d72306c409404ca03658835f81e",
+  "account_sha256": "4861be7d8722506635b02c898e243df478b7152cb45705e8460703e26e334bd9",
+  "profile_sha256": "72c9dd2c3b5fbec671aa0748c558d307ce5c6407bec61bc84dfcbe518b5255b1",
+  "parents": {
+    "cagr20_dual_micro_liquid_v1": "edcaae0f3e96d59f694d726a24a932304b6cffe37f00ff474f0ae7a7ea13af21",
+    "nrv_quality_cash_season_15_10_75_tiny_fixed_0_v1": "44fcb54781fb9bb9b7a6ead191676e70086b4e6a95ce26b9058ef56b4f601983"
+  }
+}

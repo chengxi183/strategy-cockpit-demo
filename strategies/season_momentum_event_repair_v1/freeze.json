@@ -1,0 +1,47 @@
+{
+  "strategy_version": "season_momentum_event_repair_v1",
+  "registered_on": "2026-11-25",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "initial_capital": 2000000,
+    "allocations": [
+      [
+        "季节性小盘中期强势",
+        1000000
+      ],
+      [
+        "急跌长期折价修复",
+        1000000
+      ]
+    ],
+    "legs": [
+      "smallmom",
+      "rebound"
+    ],
+    "primary_limit": 0.05,
+    "neighbor_limit": 0.04,
+    "stock_buy_adv20_cap": 0.02,
+    "rebalance_between_sleeves": false,
+    "same_signal_collision": "seasonal_first_other_buys_veto",
+    "rules_description": "小盘按12日时钟、65%仓位上限，从合格小市值池按规模70%与60日动量30%选10只。另一腿沿用市场急跌双触发与小市值长期折价等权模型，20席，第8／10日分批退出。组合的主要改善是降低回撤。"
+  },
+  "parent_manifests": {
+    "nrv_size_smallmom_season_12_10_65_standard_fixed_1_v1": "6c07b09f879a0eb17167bcc3cbf187f1514965f0946edeb9ab885c3a5bffec13",
+    "cagr20_dual_combine_sizeanchor_v1": "891efc82a94318031973c8969c6688b1cf0f08de72bf3b6f1621268094cea03e"
+  },
+  "evidence_archive": "资料/组合资金互补_20261125/复跑证据.zip",
+  "evidence_sha256": "166a1b88db7d429d10faa5c58f98f4b9d9b4db963c51b1b746e3c5d1e1d09f87",
+  "history_sha256": "89f16f7a85bb2311a85b5d2ab04f81d55ad5ce4451ea740bdbb540178429c41e",
+  "profile_sha256": "017f1dc15105fc0e68eec7b06a899cf5c3bd9e5e96cd3feb70461145529a239a",
+  "source_project": "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\组合资金互补研究_20261125",
+  "forward_evaluation": {
+    "minimum_mature_rounds": 10,
+    "observed_replay_end": "2026-09-15"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "strategy_version": "stock_industry_trend_rising_turnover_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 5866659.749988078,
+      "nav": 5866659.749988078,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 5851990.207729203,
+      "nav": 5851990.207729203,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "model": "rising_turnover",
+    "window": 50,
+    "pool": "micro",
+    "industry_weight": 0.2,
+    "stock_weight": 0.2,
+    "gate": "season",
+    "step": 14,
+    "seats": 6,
+    "cap": 0.91,
+    "phase": 0,
+    "fields": [
+      "sw_l1"
+    ],
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "version": "stock_industry_trend_rising_turnover_v1",
+    "label": "行业上涨成交额扩散",
+    "description": "行业上涨成交额相对下跌成交额的优势较上一段增强，优先买入中期相对强势个股。",
+    "period": "14",
+    "cohort": "industry",
+    "evidence_dir": "industry",
+    "nearby": 3,
+    "correlation": 0.534225656821848,
+    "dependencies": [
+      "开发中策略/A股顺势单策略_20261204/industry/industry_trend.py",
+      "开发中策略/A股顺势单策略_20261204/industry/scan.py",
+      "开发中策略/A股顺势单策略_20261204/industry/verify.py",
+      "开发中策略/A股顺势单策略_20261204/industry/inputs_audit.json",
+      "开发中策略/A股顺势单策略_20261204/industry/rising_turnover_qualified_local.csv",
+      "开发中策略/A股顺势单策略_20261204/industry/stock_industry_trend_rising_turnover_v1/evidence.json"
+    ],
+    "note": "行业、个股及市值排序权重为 20%、20%、60%。历史收益集中在2023至2025年，晚一日成交的较弱档回撤为25.90%。",
+    "execution": "总市值 4–50 亿元，20日均成交额至少 1000 万元。每 14 个交易日复查，最多 6 席，目标仓位 91%。允许在2、3、5、7、8、10、11月开仓。收盘确定计划，次日开盘撮合，旧仓到期退出，卖出受阻续挂。前收上浮5%或4%买入保护，整百股，单票2% ADV20。双向佣金万3且每笔最低5元、单边万5滑点、卖出按当期印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股顺势单策略_20261204/冻结名单.json": "85743dbac552dbe304c1bc7817493eb45400ccd6f02e99a4c914501699d7de9f",
+    "开发中策略/A股顺势单策略_20261204/register_trend.py": "9afe05fa622c3ff69b386836befbef5034a0d681838a1a6e534cee6a6611029d",
+    "策略研究流水线_本地版/stock_single_trend_forward.py": "01215b05cb03eac5746965591889ac30d94b024cd651795b68aa66411882f874",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股顺势单策略_20261204/industry/industry_trend.py": "b0cf0384b21f96f3d06104b239cb20731e4d9cfc1c505ecf56f61d9f9226e81c",
+    "开发中策略/A股顺势单策略_20261204/industry/scan.py": "5aae5e1d64c95d0f1bfedb28fd5d8baef2d0538275ada7bf97cc18f3dacb2b3e",
+    "开发中策略/A股顺势单策略_20261204/industry/verify.py": "ee32208217a198181f1e35678d5f2e1860649e168c82151666b0a6a77000a55b",
+    "开发中策略/A股顺势单策略_20261204/industry/inputs_audit.json": "cd3f28e98748bed79f518d4e043c32722e84f8770a76530750a258bce117c700",
+    "开发中策略/A股顺势单策略_20261204/industry/rising_turnover_qualified_local.csv": "7e4b0ae3596fc69c9914ae8542030badf28be9b7ab15007f1cfe4e5e1d1ad14e",
+    "开发中策略/A股顺势单策略_20261204/industry/stock_industry_trend_rising_turnover_v1/evidence.json": "bc373518f708555b45efbac8e0a977587e428b3e5ab25d836f1407819e2f3ec6",
+    "策略研究流水线_本地版/strategies/stock_industry_trend_rising_turnover_v1/历史账户.csv": "e55bd181657b46ac5f8899936fe1c915992f13945238359b650aefc883fa4b6e",
+    "策略研究流水线_本地版/strategies/stock_industry_trend_rising_turnover_v1/历史净值.csv": "dab8edba9b6cb33c8f905d77ff9e61580eb630b6d5d5ad907465ae08b0c61bf7",
+    "策略研究流水线_本地版/strategies/stock_industry_trend_rising_turnover_v1/历史逐笔.csv": "bc31924365a99e60792eb47b7b4a07083726ff48471ad7f4b8ff7e8503663a2b",
+    "策略研究流水线_本地版/strategies/stock_industry_trend_rising_turnover_v1/historical_state.json": "1eb15767f50bd785e73cbddbe97504f048483e7eb2b9424fbff0e98a81b613d3",
+    "策略研究流水线_本地版/strategies/stock_industry_trend_rising_turnover_v1/profile.json": "d4c502c9ccd3d67098eec1d85cbf891f2c0fbc71df8d0082fec590d253fd444c",
+    "策略研究流水线_本地版/strategies/stock_industry_trend_rising_turnover_v1/历史评审.md": "7f2f73fab468006a053a393a2f246b33d700b9ce71e1ec20ebc1b506f7b03880"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T23:53:02+08:00"
+}

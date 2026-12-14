@@ -1,0 +1,99 @@
+{
+  "strategy_version": "global_etf_qqq_loss_frequency_42d_v1",
+  "registered_on": "2026-12-09",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "strategy_variant": "global_etf_qqq_loss_frequency_42d_v1",
+    "frozen_rule": "QQQ??42??????????252?????????????ETF?????ETF?",
+    "execution": "Close-time signals execute at the next tradable open. Initialize a separate observation account with CNY 1,000,000 on 2026-12-09."
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "observation_start": "2026-12-09",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "required_tables": [
+      {
+        "pattern": "market/observation/cn_etf.parquet",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "pre_close",
+          "adj_factor",
+          "amount"
+        ],
+        "minimum_non_null_ratio": {
+          "open": 0.99,
+          "high": 0.99,
+          "low": 0.99,
+          "close": 0.99,
+          "pre_close": 0.99,
+          "adj_factor": 0.99,
+          "amount": 0.99
+        },
+        "freshness_rule": "Required source data must cover the registered lookback and latest snapshot session with valid fields."
+      },
+      {
+        "pattern": "market/observation/us_daily.parquet",
+        "columns": [
+          "date",
+          "symbol",
+          "close"
+        ],
+        "minimum_non_null_ratio": {
+          "close": 0.99
+        },
+        "freshness_rule": "Required source data must cover the registered lookback and latest snapshot session with valid fields."
+      },
+      {
+        "pattern": "market/observation/index_daily.parquet",
+        "columns": [
+          "date",
+          "ts_code",
+          "close"
+        ],
+        "minimum_non_null_ratio": {
+          "close": 0.99
+        },
+        "freshness_rule": "Required source data must cover the registered lookback and latest snapshot session with valid fields."
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "frozen_observation_signal",
+        "formula": "QQQ??42??????????252?????????????ETF?????ETF?",
+        "version": "global_etf_qqq_loss_frequency_42d_v1",
+        "inputs": [
+          "QQQ",
+          "513100.SH",
+          "518880.SH"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "point_in_time_rule": "Read only the explicitly selected immutable shared Qlib snapshot. Use information available at each signal timestamp. US closing prices must be from a completed session before the domestic signal close.",
+    "coverage_rule": "Required securities, fields, rolling windows and trading sessions must be complete through the snapshot end. Stop without advancing the ledger when a required input is missing.",
+    "missing_data_rule": "Fail closed on missing required inputs. Preserve the last verified ledger and report DATA_BLOCKED with the missing input.",
+    "update_script": "observation_forward.py",
+    "snapshot_mode": "explicit_immutable_snapshot"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  }
+}

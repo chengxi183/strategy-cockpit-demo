@@ -1,0 +1,91 @@
+{
+  "strategy_version": "domestic_broad_participation_v1",
+  "registered_on": "2026-12-02",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 232279.3652193593,
+      "units": 1926405.6736337508,
+      "holding": 2,
+      "nav": 5079493.6396681005
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 188228.18092609756,
+      "units": 1972545.321108072,
+      "holding": 2,
+      "nav": 5151538.852367741
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "domestic_broad_participation_v1",
+    "assets": [
+      "510050.SH",
+      "510300.SH",
+      "510500.SH",
+      "159915.SZ",
+      "510880.SH",
+      "159901.SZ",
+      "159949.SZ",
+      "518880.SH",
+      "512100.SH"
+    ],
+    "us_symbols": [],
+    "index_symbols": [],
+    "method": "quality",
+    "signal_kind": "diversification",
+    "initial_cash_cny": 1000000.0,
+    "description": "六只境内宽基代表中至少三只的 60 日收益为正时，从长期上涨的合格宽基候选里买入 20 日涨幅最大的一只。其余时段转黄金 ETF。",
+    "execution": "每 10 个 A 股交易日，以 2016-12-30 为周期锚，偏移 5 日。 收盘确定目标，下一交易日开盘模拟成交，持有一只 ETF 或现金。标的须具有效报价和 20 日平均成交额至少 2,000 万元。按前收上浮 5% 或 4% 限价、100 份整手、佣金万 0.5（每单最低 5 元）、单边万 5 滑点和 2% ADV20 容量撮合。境外使用早于 A 股信号日期的美股收盘，现金收益为零。",
+    "signal_parameters": {
+      "risk": [
+        "510050.SH",
+        "510300.SH",
+        "510500.SH",
+        "159915.SZ",
+        "510880.SH",
+        "159901.SZ",
+        "159949.SZ",
+        "512100.SH"
+      ],
+      "defense": [
+        "518880.SH"
+      ],
+      "signal": "breadth",
+      "window": 60,
+      "clock": 10,
+      "offset": 5,
+      "active_defense": false,
+      "positive_risk": true
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/收益机制分散研究_20261202/预登记.md": "a998ccc50816adb20aae956a67f3ddb24c7631b71c4b61289b30957327ea61c3",
+    "开发中策略/收益机制分散研究_20261202/冻结前选择.md": "385a3bc3c99a66dc768802aa496051412fc8607e9015c36147b2795b1641d65e",
+    "开发中策略/收益机制分散研究_20261202/etf_scan.py": "4456b7823ce4294b20adebb9b100145a9ce24d7d3665b9a9cfa17007ec4636f4",
+    "开发中策略/收益机制分散研究_20261202/etf_review.py": "778a8361f199e66c36c02d3db34e986ca25fc2a93b5474b64066ff24ee365070",
+    "开发中策略/收益机制分散研究_20261202/final_candidates.py": "b4c2a9d256d38df5e85a0e3fb12a455ddba59c907b8b357be9c33c2ab87ff55c",
+    "策略研究流水线_本地版/etf_diversification.py": "f76d9189eb64e267d32094f9d8134f1c9ec7c19579a42827d824d545aa908119",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/domestic_broad_participation_v1/历史账户.csv": "55bced44366bb8ca6b49b2a99bcb9768c1e25a809bd08672e50072af4d7e6dac",
+    "策略研究流水线_本地版/strategies/domestic_broad_participation_v1/历史净值.csv": "22081dda605afee06ca9d6fd6353732371f2a23a8b0b6b511aa21d01d6b7e279",
+    "策略研究流水线_本地版/strategies/domestic_broad_participation_v1/历史逐笔.csv": "470b9c7112d4b0e23c7e154ceed1e085e4049ce7ea0b3ca35e8b6ae12630ec0d",
+    "策略研究流水线_本地版/strategies/domestic_broad_participation_v1/historical_state.json": "7d572659c2e41d4e9276a27d2c43191d3edf7d176fa1a21ffbb91f1b1ac19138",
+    "策略研究流水线_本地版/strategies/domestic_broad_participation_v1/profile.json": "2f04db313f89dde821f28d79d9d9cd002afdecde36c63cf5732de787412a1c35",
+    "策略研究流水线_本地版/strategies/domestic_broad_participation_v1/历史评审.md": "7bd2996c897ea5191d37d8069c771c87499f35254205785c6d530371b09f6e4c"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

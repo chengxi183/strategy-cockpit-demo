@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_us_style_breadth_21d_v1,5,full,base,0.3300025696252096,0.3163596711809997,-0.12104808353599816
+
+global_etf_us_style_breadth_21d_v1,4,full,base,0.33338144072242315,0.3195828239566143,-0.12209206811436835
+

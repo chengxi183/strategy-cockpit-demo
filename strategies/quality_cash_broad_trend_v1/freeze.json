@@ -1,0 +1,46 @@
+{
+  "strategy_version": "quality_cash_broad_trend_v1",
+  "registered_on": "2026-11-29",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "parents": {
+      "stock": "quality_relative_cash_roa_tiny_v1",
+      "etf": "trend_broad_domestic_v1"
+    },
+    "starting_allocations_cny": {
+      "stock": 1000000,
+      "etf": 1000000
+    },
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "rebalancing_between_accounts": false
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/strategies/quality_relative_cash_roa_tiny_v1/freeze.json": "3ff715594103b9010ecaeb7466a110f7f81fcf64473c779bbc1645b4d8674351",
+    "策略研究流水线_本地版/strategies/trend_broad_domestic_v1/freeze.json": "0b31d3619c6695e05c8ebf9624422d082eac46498927223fb165e7c36a96cf94",
+    "策略研究流水线_本地版/strategies/quality_cash_broad_trend_v1/profile.json": "246f8ec7329c80726d2541c7f72bfa6a673cf3b8786524c078352a368485d5b8",
+    "策略研究流水线_本地版/strategies/quality_cash_broad_trend_v1/历史账户.csv": "46c51d53349aee50eb705e63c5f4290c4ad22903750e90c5024bdb9229be3503",
+    "策略研究流水线_本地版/资料/收益机制扩展_20261129/现金流相对盈利与宽基趋势组合.md": "024370a67ed23d5fab8e3e4bde09cc37829a7acd39652c4fd300a4eba1bfd42b",
+    "策略研究流水线_本地版/quality_trend_forward.py": "390cba8ba9996dd63b043e9ba1ff5d465149d9351b111d6200f139467db0db48",
+    "开发中策略/收益机制扩展_20261129/quality_trend_review.py": "4836a2eee6f66d69208743a56e1e95523a6481415575b6a2f8e860f723008d68"
+  },
+  "forward_model": {
+    "type": "funded_subaccounts"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA",
+    "opening_equity_by_limit": {
+      "5": 13709431.023933472,
+      "4": 13880805.153258897
+    }
+  }
+}

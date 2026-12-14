@@ -1,0 +1,50 @@
+{
+  "strategy_version": "season_lowvol_gold_nasdaq_v1",
+  "registered_on": "2026-11-25",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "initial_capital": 2000000,
+    "allocations": [
+      [
+        "季节性小盘低波与流动性",
+        1000000
+      ],
+      [
+        "513100.SH",
+        500000
+      ],
+      [
+        "518880.SH",
+        500000
+      ]
+    ],
+    "legs": [
+      "smallstable",
+      "etf_static"
+    ],
+    "primary_limit": 0.05,
+    "neighbor_limit": 0.04,
+    "stock_buy_adv20_cap": 0.02,
+    "rebalance_between_sleeves": false,
+    "same_signal_collision": "seasonal_first_other_buys_veto",
+    "rules_description": "小盘每8日复查、70%仓位上限，规模65%、低波20%、成交额15%排序选10只。其余资金分给513100.SH和518880.SH，各自首个合格开盘买入并持有，现金余款按原规则续买，保留实际价格、份额变化、整手及最低佣金。首轮120日ETF轮动的两档较低年化21.00%、较高回撤12.19%，同期静态ETF对照更好，随后删除轮动层。"
+  },
+  "parent_manifests": {
+    "nrv_size_smallstable_season_8_10_70_standard_fixed_1_v1": "ddf8a54bcf2c4cdbf4995fb1d64fc1f0aafcd0835813a0cb9066e281d964d0e4"
+  },
+  "evidence_archive": "资料/组合资金互补_20261125/复跑证据.zip",
+  "evidence_sha256": "166a1b88db7d429d10faa5c58f98f4b9d9b4db963c51b1b746e3c5d1e1d09f87",
+  "history_sha256": "59a0fbc75a103e83f2946b4eaea7475c06b7f9689ede5c48f5be9142cf5a9624",
+  "profile_sha256": "b1efc9469b8953f96569c670bcd1418252ff71fa1500875042999aadd65a56a1",
+  "source_project": "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\组合资金互补研究_20261125",
+  "forward_evaluation": {
+    "minimum_mature_rounds": 10,
+    "observed_replay_end": "2026-09-15"
+  }
+}

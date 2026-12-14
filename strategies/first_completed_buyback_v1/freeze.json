@@ -1,0 +1,70 @@
+{
+  "strategy_version": "first_completed_buyback_v1",
+  "registered_on": "2026-12-02",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "cash": 6854548.3661456425,
+      "nav": 6854548.3661456425,
+      "date": "2025-12-31",
+      "positions": {}
+    },
+    "4": {
+      "cash": 6984275.460815819,
+      "nav": 6984275.460815819,
+      "date": "2025-12-31",
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "window": 25,
+    "step": 8,
+    "seats": 10,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "position_cap": 0.95,
+    "execution": "采用过去 25 个交易日内首次披露且经过回购价格校验的事件。只在 2、3、5、7、8、10、11 月开仓，每 8 个交易日收盘复查，选 10 只 4–50 亿元股票。20 日平均成交额须至少 1,000 万元。目标上限 95%，次日开盘按 5% 或 4% 买入保护、整手和 2% ADV20 撮合。双向佣金万 3、最低 5 元、单边万 5 滑点，卖出按当期印花税。",
+    "announced_after_close": true,
+    "market_cap_range": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/收益机制分散研究_20261202/stock_scan.py": "d2d1401bb5a63b4c9bc9d71f48e0d6c540e6ea7958e631bab0b572082eb29802",
+    "开发中策略/收益机制分散研究_20261202/buyback_history.py": "03eb4d776e41ef49803f7a4dfb581590e7d49da3d5092bcd1916230701ab89f0",
+    "开发中策略/收益机制分散研究_20261202/预登记.md": "a998ccc50816adb20aae956a67f3ddb24c7631b71c4b61289b30957327ea61c3",
+    "开发中策略/收益机制分散研究_20261202/冻结前选择.md": "385a3bc3c99a66dc768802aa496051412fc8607e9015c36147b2795b1641d65e",
+    "策略研究流水线_本地版/strategies/first_completed_buyback_v1/历史回购事件.csv": "6cdcf649eed2e7dc0b54ff1a46dbb234d6a59f88d1990b8a38d084bc17761e31",
+    "开发中策略/收益机制分散研究_20261202/stock_audit.json": "949c92a4a20fd899825e34b8f8b421373ab646ec15769ab6308d87b35d15b08c",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/strategies/first_completed_buyback_v1/历史账户.csv": "6f91377b0fdcf36d94e2042d5c4db1315ef6db96c6b8a7f5c987772f40067373",
+    "策略研究流水线_本地版/strategies/first_completed_buyback_v1/历史净值.csv": "c6116a34750c081e8264740965ef46844645b49054dd23dbbe28c67364f082ba",
+    "策略研究流水线_本地版/strategies/first_completed_buyback_v1/历史逐笔.csv": "a90e3040854cf5aec6dbb0d8a3142a2218b7c669ff0f426e36f29a394ee397b4",
+    "策略研究流水线_本地版/strategies/first_completed_buyback_v1/historical_state.json": "bd8c79290af771b13af2474f69d10049765ea6a5560ff1cea9e9075439d37d6e",
+    "策略研究流水线_本地版/strategies/first_completed_buyback_v1/profile.json": "9ed09ab6945c84000c2240c6a1ce7bb7bb9ba617d7d2b15ebac05c924a67466c",
+    "策略研究流水线_本地版/strategies/first_completed_buyback_v1/历史评审.md": "15c3a26bf13f23c08c739b513f7c4e1e9e11f4bf0fd3baa7c6423782649ee08a"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

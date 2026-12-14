@@ -1,0 +1,103 @@
+{
+  "strategy_version": "quality_relative_cash_roa_tiny_v1",
+  "registered_on": "2026-11-28",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "selection": {
+      "desc": "ROA横截面排名与经营现金流收益率、盈利收益率横截面排名之差等权",
+      "pool": "80只市值最小的合格股票，择优10只"
+    },
+    "index": "all qualified A-shares, point-in-time",
+    "excluded_months": [
+      1,
+      4,
+      6,
+      9,
+      12
+    ],
+    "position_cap": 0.75,
+    "schedule_sessions": 8,
+    "slots": 10,
+    "pool": "tiny",
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "initial_cash_cny": 1000000,
+    "adv_order_max": 0.02
+  },
+  "spec": {
+    "family": "quality",
+    "rank": "accrual",
+    "step": 8,
+    "slots": 10,
+    "cap": 0.75,
+    "pool": "tiny",
+    "cut": false,
+    "gate": "season",
+    "sizing": "fixed"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "first_forward_year": 2026,
+    "historical_closing_cash_cny": 8782034.03523987,
+    "historical_closing_cash_by_limit": {
+      "5": 8782034.03523987,
+      "4": 8892107.812918054
+    },
+    "post_registration_initial_cash_cny": 1000000,
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "files_sha256": {
+    "开发中策略/个股策略扩充_20261128/review.py": "e21ffd0bbc4c68b8614ba412eb7f58894f4e990c9baa01f7c91c1a3e91d9d4f6",
+    "开发中策略/A股非反转机制研究_20261123/data.py": "c8e6675e2ffa6b5e91ba5d9b5f18a347a0216f68cdaefc058862df76f5f63f46",
+    "开发中策略/A股非反转机制研究_20261123/study.py": "05a6310c6844859e7d3d40e6b87d0cd626776b6f1fe0926e39f7702023aac9b3",
+    "开发中策略/A股非反转机制研究_20261123/execution.py": "4140621d6a64085facaa86518bb8c3da1a3d37d93e5a4bb481943f0098286887",
+    "开发中策略/A股非反转机制研究_20261123/fundamentals.py": "dfda9cbb6c887384bec02b71b59b1d99727ed16205b6576c46426e5bda14f401",
+    "开发中策略/A股非反转机制研究_20261123/历史名单.json": "8e5df28221171184540182128dea892dacdfbbde871621f2bb28cf8f3ae27e7d",
+    "开发中策略/A股非反转机制研究_20261123/历史评审.csv": "33e460c77e8cebb2cf3193e5c7e1c83e4b323b8b383f392ceba470d4794e5777",
+    "开发中策略/A股非反转机制研究_20261123/Qlib字段校验.csv": "b5b33e0ebfd6e8da93dfd8bba4a0f212abc957ec61de19ca39db497b77d32234",
+    "开发中策略/A股非反转机制研究_20261123/第4轮/specs.csv": "694d81d7083311d79418c3b83e4d17dbcb4ab6c67f7529dd6a8d97fc7d9a12c1",
+    "开发中策略/A股非反转机制研究_20261123/第4轮/daily.parquet": "452fec6ab253c27d08f7aee43c495dbcf0b1c90a8569a022a6f06eca11248d88",
+    "开发中策略/A股非反转机制研究_20261123/第4轮/orders.parquet": "1969ba5703c764ba7f7c427e6b08735b22063405a9741ce2e062e57cc342a3e9",
+    "开发中策略/A股非反转机制研究_20261123/第5轮/specs.csv": "edbab38878f433556374a8c21a8e3af3aba3d5ec8e2608a6864de1a47840511a",
+    "开发中策略/A股非反转机制研究_20261123/第5轮/daily.parquet": "3e77b51afa878984168c91e4b755191fc8f34797bf4b8ed73305b73b989496fe",
+    "开发中策略/A股非反转机制研究_20261123/第5轮/orders.parquet": "35199fd13e434d04ce4d1bc87d4be5af91b5404368ca0fa0754ea6f5a259855f",
+    "开发中策略/个股策略扩充_20261128/账户复核.csv": "ed194350664537bbb48de172b9139d996a37e1f9715316a81f1901c13c423842",
+    "开发中策略/个股策略扩充_20261128/历史净值.parquet": "6d50a44cb7a6ee0fa2424ac5cd8aa86f6701e4277a33d53ee90ea41716767708",
+    "开发中策略/个股策略扩充_20261128/历史选股.parquet": "85b95d5ecb07fd1c3956fd13277d9863c1234c87b807f805694edb7840a8d739",
+    "策略研究流水线_本地版/individual_quality_forward.py": "7e2bfdbe4774e7e94f62dc7180144b68890d36514c453fa38c647c2b64b3367b",
+    "策略研究流水线_本地版/trend_forward.py": "bebb352e429753080f49d56b26e725a5de55b8fd09e54c0d277a85d43e77191e",
+    "策略研究流水线_本地版/run_qlib_strategy.py": "1bac65c717234e9761cb522fa8af61769895ed587c230e7e3511cbbf2fcc3b86",
+    "策略研究流水线_本地版/publish_forward_qlib.py": "a16bc8b21667b4096ce9cbef0c3eb4e964596f9a4597cfd1afe2a97765228544",
+    "策略研究流水线_本地版/forward_qlib.py": "52e1e6224b6a384c459051ce8a35a79df4199fdb93b0aff374310f4ff3a4e6bb",
+    "策略研究流水线_本地版/combo_market.py": "279012f864238b3559183fdb9e458116887ed16f2e5c221f32cdc917dbdec5e2",
+    "策略研究流水线_本地版/strategies/simple_dual_trigger_v1/tushare_market.py": "9297ae3c6ec2e29371054f07864bb708bbab23d468357be0fd039569ec884dc1",
+    "策略研究流水线_本地版/strategies/simple_dual_trigger_v1/market.py": "59853239d9f92d6e8c05d88a298bc34add535704f327a486431fb55bc43216e9",
+    "策略研究流水线_本地版/strategies/simple_dual_trigger_v1/inputs/checksums.json": "fab06d3677413d679ba25e1e1dd7f317229a5e8c139a82f458b48d477441cf95",
+    "策略研究流水线_本地版/资料/A股非反转_20261123/shadow.py": "2151ad16a84b218fc6526662ee4c44458d2d51747c898267a66a8abac8a5efca",
+    "策略研究流水线_本地版/资料/A股非反转_20261123/fundamentals.py": "dfda9cbb6c887384bec02b71b59b1d99727ed16205b6576c46426e5bda14f401",
+    "策略研究流水线_本地版/parent_plans.py": "045f8bcdba8d27da52bd3a3a85f366a45dd187d16099eba486bac51dde80dde8"
+  },
+  "evidence_sha256": {
+    "历史名单.json": "8e5df28221171184540182128dea892dacdfbbde871621f2bb28cf8f3ae27e7d",
+    "历史评审.csv": "33e460c77e8cebb2cf3193e5c7e1c83e4b323b8b383f392ceba470d4794e5777",
+    "Qlib字段校验.csv": "b5b33e0ebfd6e8da93dfd8bba4a0f212abc957ec61de19ca39db497b77d32234",
+    "specs.csv": "edbab38878f433556374a8c21a8e3af3aba3d5ec8e2608a6864de1a47840511a",
+    "daily.parquet": "3e77b51afa878984168c91e4b755191fc8f34797bf4b8ed73305b73b989496fe",
+    "orders.parquet": "35199fd13e434d04ce4d1bc87d4be5af91b5404368ca0fa0754ea6f5a259855f",
+    "账户复核.csv": "ed194350664537bbb48de172b9139d996a37e1f9715316a81f1901c13c423842",
+    "历史净值.parquet": "6d50a44cb7a6ee0fa2424ac5cd8aa86f6701e4277a33d53ee90ea41716767708",
+    "历史选股.parquet": "85b95d5ecb07fd1c3956fd13277d9863c1234c87b807f805694edb7840a8d739",
+    "checksums.json": "fab06d3677413d679ba25e1e1dd7f317229a5e8c139a82f458b48d477441cf95"
+  }
+}

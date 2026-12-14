@@ -1,0 +1,97 @@
+{
+  "strategy_version": "cn_money_basis_stabilization_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 338446.5553803127,
+      "units": 586800.0,
+      "holding": 7,
+      "nav": 5796273.144964663
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 290742.6244083252,
+      "units": 601400.0,
+      "holding": 7,
+      "nav": 5884363.808757385
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "cn_money_basis_stabilization_v1",
+    "assets": [
+      "510050.SH",
+      "510300.SH",
+      "510500.SH",
+      "159915.SZ",
+      "510880.SH",
+      "159901.SZ",
+      "159949.SZ",
+      "518880.SH",
+      "512100.SH"
+    ],
+    "us_symbols": [],
+    "index_symbols": [],
+    "method": "quality",
+    "signal_kind": "domestic_funding",
+    "initial_cash_cny": 1000000.0,
+    "description": "一周Shibor减隔夜Shibor的18日波动率低于前一个18日，且三月Shibor同期平均水平未升，按18日正动量选择宽基ETF。",
+    "execution": "每 7 个A股交易日复查，以2016-12-30为周期锚，缺合格权益时持黄金ETF。收盘确定目标，下一交易日开盘模拟成交。成交额门槛为20日平均2,000万元，100份整手，双向佣金万0.5且每单最低5元，单边万5滑点，单日2% ADV20容量，买入采用前收上浮5%或4%限价。现金收益为零，初始账户100万元。",
+    "signal_parameters": {
+      "risk": [
+        "510050.SH",
+        "510300.SH",
+        "510500.SH",
+        "159915.SZ",
+        "510880.SH",
+        "159901.SZ",
+        "159949.SZ",
+        "512100.SH"
+      ],
+      "defense": [
+        "518880.SH"
+      ],
+      "model": "curve_stability",
+      "window": 18,
+      "clock": 7,
+      "offset": 0,
+      "active_defense": false
+    },
+    "funding_history": "strategies/cn_money_basis_stabilization_v1/历史资金利率.csv"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股主动迭代_20261207/ETF路径冻结选择.md": "8243cc7dc1507ffb0a175b33866b7ec94d251a875060cdafa82c32c9cede29e4",
+    "开发中策略/A股主动迭代_20261207/ETF路径与风格预登记.md": "5eadbf6bd16e5c473505f05df98c868f7549402cab6e75fc656533db2175952f",
+    "开发中策略/A股主动迭代_20261207/etf_path_search.py": "b5df9a4b87b17f1db0d60271b9970a0272853c169773f8038c1416b09b515448",
+    "开发中策略/A股主动迭代_20261207/etf_validation.py": "2f1cd973b66ded0f81511a7b5fba301a5499062eaf58ef0534a141d282a19a5a",
+    "策略研究流水线_本地版/etf_paths.py": "7da92e1f7ad1d8237cc1919480c28438d43797f2629a0532b8c93760b241df06",
+    "策略研究流水线_本地版/etf_diversification.py": "f76d9189eb64e267d32094f9d8134f1c9ec7c19579a42827d824d545aa908119",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/cn_money_basis_stabilization_v1/历史资金利率.csv": "036b209a5320be0bf8c29730fa648d0ff2973a6db44ddc8694c1b1025f68f989",
+    "策略研究流水线_本地版/etf_funding.py": "b2c486aa8d124019348c4568ce5ced72c06362a95a029ca37ad360095c6e488a",
+    "开发中策略/A股主动迭代_20261207/ETF资金期限预登记.md": "28eda21f56b11b2cb029f1d2b42d080086b93e59b2d95dc97b03ece1500a331e",
+    "开发中策略/A股主动迭代_20261207/ETF资金期限冻结选择.md": "cb068810b09efa75a7e61b15d8dad19e40e160871b27a5bf04fd133f75ae1f80",
+    "开发中策略/A股主动迭代_20261207/etf_funding_search.py": "4596669d1cbabcbbc0a5feacb8eb5984c79c2a01cc6cd3ddd3abdadf94e4b52b",
+    "策略研究流水线_本地版/strategies/cn_money_basis_stabilization_v1/历史近邻.csv": "e42d6184c1508d05a9aa26efa758f42609568db5b2f6dded7881097b8b5bae84",
+    "策略研究流水线_本地版/strategies/cn_money_basis_stabilization_v1/历史账户.csv": "3e7c3682558798560d5677de924d2acc956029531310ae986dee4465d4c89560",
+    "策略研究流水线_本地版/strategies/cn_money_basis_stabilization_v1/历史净值.csv": "b65ca162e6e359ef6985c92d9fc3d09d189239c1abc86cf2da5c7c26f810976c",
+    "策略研究流水线_本地版/strategies/cn_money_basis_stabilization_v1/历史逐笔.csv": "e0e718c3298798d22de5c4723b1dc2e077ceebd1af344be0902b00a716a5dbc3",
+    "策略研究流水线_本地版/strategies/cn_money_basis_stabilization_v1/historical_state.json": "531381f8133c47601f73facefa4e1f10ae6afe8ce37e1266b3971c2effa814ee",
+    "策略研究流水线_本地版/strategies/cn_money_basis_stabilization_v1/profile.json": "b33693a3c2fedb41abb060363c1875a5404fd2bcfd8e1ac4819d5ba470b0bd8d",
+    "策略研究流水线_本地版/strategies/cn_money_basis_stabilization_v1/历史评审.md": "2c1b167ddd61cb5929a40463be3b39e1a9bb9d25393a9ca26ca20d9edea858b1"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

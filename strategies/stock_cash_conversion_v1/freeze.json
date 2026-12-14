@@ -1,0 +1,76 @@
+{
+  "strategy_version": "stock_cash_conversion_v1",
+  "registered_on": "2026-12-02",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 7280094.426553496,
+      "nav": 7280094.426553496,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 7018497.087049649,
+      "nav": 7018497.087049649,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "factor": "cash_conversion",
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "step": 8,
+    "seats": 6,
+    "cap": 0.82,
+    "phase": 0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "signal_lag": 0,
+    "execution": "选 4–50 亿元且近 20 日均额至少 1000 万元的合格 A 股。每 8 个交易日复查，时钟偏移 0 日，最多 6 席，目标仓位 82%。2、3、5、7、8、10、11 月允许新开仓，同一时钟退出旧篮子。下一开盘按前收上浮 5% 和 4% 模拟成交。100 股整手，单笔 2% ADV20 上限，双向佣金万 3、最低 5 元及单边万 5 滑点，卖出按当期印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股机制再开发_20261202/预登记.md": "0364fb81550e570cf7217081a19bd6d3d073245a64a849d58f2b2c2eec8b5936",
+    "开发中策略/A股个股机制再开发_20261202/邻域复核预登记.md": "fbadb124b31226a8ab592281354534b2e3ffb30e22b7e6a417bc4f9e6afdd497",
+    "开发中策略/A股个股机制再开发_20261202/候选复核.md": "0106b718c236664cf710f981d5a8a42e3368ed3b75c93c1b4d5658585153a0ea",
+    "开发中策略/A股个股机制再开发_20261202/research_stocks.py": "3c1fb2f0657d51acd943f56a346976f249d34ccbb9159685f8122d58736d2924",
+    "开发中策略/A股个股机制再开发_20261202/neighbors.py": "03814ef96d752166c9be22c6c8e7c0075fe875507f8b92dbfaaa79af7d24b260",
+    "开发中策略/A股个股机制再开发_20261202/qualify.py": "fdb69871e6b309c9f6589fc955d90d51a9a8b91f308b9c2bb815d361fd3bc3c2",
+    "开发中策略/A股个股机制再开发_20261202/frozen_specs.py": "92aa3c579bc6c329d62e9fcf6f826e2e9050077db83170810f9da51a83a18c80",
+    "开发中策略/A股个股机制再开发_20261202/stock_cash_conversion_v1/audit.json": "4ad8ad4a021273ec9a2d79f6bfb96cf23c2105c10c6a28e2902333bc15ef62a2",
+    "开发中策略/A股个股机制再开发_20261202/stock_cash_conversion_v1/neighbors.csv": "fcd9443cc0b6993f1db24aeec8fb438a7a45b3370f26623e1e36980c61569669",
+    "策略研究流水线_本地版/stock_selection_factors.py": "2b59e2ee2315fed29bd6d539a6808102f5f90142b79f61fa473655330f9688e8",
+    "策略研究流水线_本地版/stock_selection_forward.py": "f7216ea92a054274fcca20589eaf51da15dc57b89d973d9d0db7de0ba0dac351",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/strategies/stock_cash_conversion_v1/历史账户.csv": "6c81dc581763671f3f14e02e74d5a6de0a4edc638a9a67d5765e976e1df5637a",
+    "策略研究流水线_本地版/strategies/stock_cash_conversion_v1/历史净值.csv": "423174de1d1207e0e5af25335903a1f58ea8c56c3d9ac69e06048f5739980c4a",
+    "策略研究流水线_本地版/strategies/stock_cash_conversion_v1/历史逐笔.csv": "1cd7f5f07f831d482d79145924f3b5ba3e9b9d5252d90050b098a08657a6b290",
+    "策略研究流水线_本地版/strategies/stock_cash_conversion_v1/historical_state.json": "73f8887361b73e066f6238c95ff4277202dfdc97fcf0573008413d44c6fc1e19",
+    "策略研究流水线_本地版/strategies/stock_cash_conversion_v1/profile.json": "045fabc0a397422486cc38cecccf4b58994f42d348f94ff17e9fe5627e415382",
+    "策略研究流水线_本地版/strategies/stock_cash_conversion_v1/历史评审.md": "dc4f118699bb973c7216bb9740cf25258b03a7d7d948ab25d4528fc7b25b4720"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "forward_evaluation": {
+    "observation_start": "2026-12-12",
+    "observation_anchor": "2026-12-11",
+    "status_at_freeze": "AWAITING_DATA",
+    "history_cutoff": "2025-12-31"
+  },
+  "research_only": true,
+  "files_sha256": {
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\forward_qlib.py": "151346cf34afae494d3710e8c9622d8fe7b7780ccbf3600025c8be7aca79331c",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_forward.py": "1df666497fdc4192c4cdf6e253aa8ef3c236e9e67562028a1e0092cf676ca0f6",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_cta_adverse_exit.py": "f3abc874702a75441a26d59c86c2eca4bba6b46e693046ba6eb32f439db92725",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\shared_cta_screen.py": "b1996eac7663df98b73961fa1942b7f286671db1666f462ef9141954e804e8fb",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\repaired_curve_study.py": "8e919b62c2f564234152adb008a5cec95ffa79dff5fd5cd8800cf90c0a1c7cd0",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA期限结构风险预算研究_20261012\\features.py": "bd3d9ef8ccb10f2f594030863439a70a1d6aa40862c88822dbb62fbbe928a649",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_curve_flow_exit_20261212.py": "626f3c8bcf02371f097389d92c09a7335892c956793ed4ca0b6f6d93b8795028",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA合约信号换月研究_20261012\\data3.py": "a359caf97492ae73e67e4fd722a0ed61070c6a3659ef5ce311d5cbf9698e1ee0",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA环境品种门禁研究_20261012\\data5.py": "50a9fe73c7fca2d15683ec07a5e9096d3bb3e59a8bb59c431d5df3fefc820273",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\account_risk_engine.py": "ea31845f1c651d0215ff9a546cc714607e45bb86073209914392648ef1064722",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\trend_forward.py": "bebb352e429753080f49d56b26e725a5de55b8fd09e54c0d277a85d43e77191e",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_cta.py": "bb0b42e3fbff7aa5634bbeb8aeb14a15f2c2b7770c8264fc9f02bda98987ef59",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\strategy_cluster.py": "9e8e2305fcfe009fad2a9d66a944198de907207abaa1d3ac11a9dd84b37ce13f",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\skew_cluster_20261015.py": "0bc9a56fd46e05941749911b07ccbf99da4107a7029aa87b6f5ac3bdca86327e",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_product_selection_mechanisms_20261211.py": "b6facf20188d3a5bc1beaeff676bc771698b88233f3425e2915ed8547cbd9f2e",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_exit_research_20261209\\product_exit_engine.py": "66024da561bf4ce12c4414d15394cc1b02903bc794a35426753b81f836f38c46",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\publish_dashboard.py": "998eafd58b5c240c7a249456c71c54ebde77ecc40470344fd446cfa89d5e7ca2",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_exposure_matched_20261212.py": "54b50181e429d2ab964e086d970c5e14a474d1e049f625392647bfe86ddb0fa4",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA曲线组合量价研究_20261012\\data4.py": "4e083b376e4990bc9260f315893f88a29abdba55935c1196ee5d97f6bfe8d90a"
+  },
+  "production_authorized": false,
+  "rules": {
+    "frozen_rule": "One commodity futures net account combines the existing 56% term-structure, 24% 150-day same-contract return-skew and 20% gold long signal targets at a 12% risk budget. After monthly target formation, compare each product 5-session same-contract log return to that net monthly target direction. At the first mid-month signal where the adverse move is at least 1.75 times prior volatility, close the product at the next tradable open. Latch until filled. Rebuild normally at month end.",
+    "strategy_variant": "adverse_shock_exit_1.75sigma",
+    "execution": "Next tradable real-contract open; daily settlement marking; one-way cost 7.5bp; zero cash return; frozen 25% old-position deadband, 0.5% NAV minimum adjustment and risk constraints. Independent CNY 1,000,000 shadow account anchored 2026-12-11."
+  },
+  "historical_sample": [
+    "2017-01-03",
+    "2025-12-31"
+  ],
+  "registered_on": "2026-12-12",
+  "data_update_contract": {
+    "coverage_rule": "Require the rolling base-strategy inputs, 60-session volatility warm-up and five-session same-contract return window through snapshot end. Verify held-contract settlement and execution opens, inventory and NAV reconciliation.",
+    "policy_version": "cockpit_qlib_daily_v1",
+    "snapshot_mode": "explicit_immutable_snapshot",
+    "point_in_time_rule": "Use only the explicitly selected immutable Qlib snapshot and data available at each close. Execute on the next tradable real-contract open. The observation NAV anchor is 2026-12-11.",
+    "required_tables": [
+      {
+        "minimum_non_null_ratio": {
+          "high": 0.45,
+          "low": 0.45,
+          "oi": 0.45,
+          "close": 0.45,
+          "settle": 0.45,
+          "amount": 0.45,
+          "open": 0.45,
+          "ts_code": 1,
+          "trade_date": 1,
+          "pre_close": 0.45,
+          "volume": 0.45
+        },
+        "pattern": "market/observation/futures/*.parquet",
+        "freshness_rule": "Cover signal, rolling warm-up, execution and settlement through the latest futures session.",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "settle",
+          "pre_close",
+          "volume",
+          "amount",
+          "oi"
+        ]
+      },
+      {
+        "minimum_non_null_ratio": {
+          "listing": 1,
+          "group": 1,
+          "ts_code": 1,
+          "expiry": 1,
+          "contract_order": 1,
+          "product": 1,
+          "group_id": 1,
+          "exchange": 1
+        },
+        "pattern": "market/observation/futures_contracts.parquet",
+        "freshness_rule": "Unique point-in-time contract master with product, group, listing, expiry and exchange.",
+        "columns": [
+          "ts_code",
+          "product",
+          "group",
+          "group_id",
+          "contract_order",
+          "listing",
+          "expiry",
+          "exchange"
+        ]
+      },
+      {
+        "minimum_non_null_ratio": {
+          "date": 1
+        },
+        "pattern": "market/observation/futures_calendar.parquet",
+        "freshness_rule": "Sorted unique calendar covers the published snapshot end.",
+        "columns": [
+          "date"
+        ]
+      }
+    ],
+    "derived_factors": [
+      {
+        "update_frequency": "daily",
+        "formula": "Same physical contract daily log returns. Five-session cumulative return divided by prior 60-session sample volatility (at least 48 observations) times sqrt(5).",
+        "name": "cta_adverse_shock_z5_60",
+        "version": "cta_adverse_shock_exit175_v1",
+        "inputs": [
+          "futures: close, settle",
+          "contracts: ts_code, product, listing, expiry",
+          "calendar: date"
+        ]
+      },
+      {
+        "update_frequency": "daily",
+        "formula": "First mid-month event when the net monthly target faces an adverse five-session price move >=1.75 prior volatility units. Liquidate at next tradable contract open and latch the event until filled.",
+        "name": "cta_adverse_shock_exit175",
+        "version": "cta_adverse_shock_exit175_v1",
+        "inputs": [
+          "cta_adverse_shock_z5_60",
+          "frozen monthly CTA target"
+        ]
+      }
+    ],
+    "update_script": "observation_forward.py",
+    "frequency": "daily",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "missing_data_rule": "Fail closed on missing required signals, prices or held-contract marks, preserve the last verified ledger and record the missing input."
+  },
+  "historical_clean_oos": false,
+  "strategy_version": "cta_adverse_shock_exit175_v1",
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  },
+  "source_hash_revisions": [
+    {
+      "date": "2026-12-12",
+      "file": "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_forward.py",
+      "previous_sha256": "ca9780893e6d71fdac6c93c6db176dde654d8845d47308ba4f30fc21138bdbb4",
+      "current_sha256": "1df666497fdc4192c4cdf6e253aa8ef3c236e9e67562028a1e0092cf676ca0f6",
+      "reason": "统一观察更新分发新增已冻结 CTA 观察版本，既有 CTA 分派规则不变。"
+    },
+    {
+      "date": "2026-12-12",
+      "file": "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_cta_adverse_exit.py",
+      "previous_sha256": "b8173b5fd3e43db2a2f847850d0e2794c1bdfd18550e0bd9f3def2f145c1f733",
+      "current_sha256": "f3abc874702a75441a26d59c86c2eca4bba6b46e693046ba6eb32f439db92725",
+      "reason": "修复前向信号输出中未初始化的诊断字段，按同快照持仓量窗口计算该字段，冻结价格退出信号与成交规则不变。"
+    },
+    {
+      "date": "2026-12-12",
+      "file": "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_exposure_matched_20261212.py",
+      "previous_sha256": "490c9ebe262c341ba58d0ac4ddf339f505916d05272a8aed4d372d593591133e",
+      "current_sha256": "54b50181e429d2ab964e086d970c5e14a474d1e049f625392647bfe86ddb0fa4",
+      "reason": "冻结后扩展了研究对照脚本。该文件只产生匹配敞口研究证据，不参与观察账户信号或成交。"
+    }
+  ]
+}

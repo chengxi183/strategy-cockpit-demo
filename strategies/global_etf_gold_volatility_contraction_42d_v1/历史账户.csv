@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_gold_volatility_contraction_42d_v1,5,full,base,0.22080010029233366,0.21202591210313204,-0.16996682723200163
+
+global_etf_gold_volatility_contraction_42d_v1,4,full,base,0.22292997899058298,0.21406396586752185,-0.17116938624070077
+

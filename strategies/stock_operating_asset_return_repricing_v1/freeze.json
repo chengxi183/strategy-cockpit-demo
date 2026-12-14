@@ -1,0 +1,80 @@
+{
+  "strategy_version": "stock_operating_asset_return_repricing_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 9330729.71564911,
+      "nav": 9330729.71564911,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 9584640.557052473,
+      "nav": 9584640.557052473,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "signal": "roa_change_126",
+    "pool": "micro",
+    "mix": 0.65,
+    "gate": "season",
+    "step": 6,
+    "seats": 6,
+    "cap": 0.78,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "股票市值 4–50 亿元，20 日平均成交额至少 1,000 万元。只在 2、3、5、7、8、10、11 月开新仓。每 6 个交易日收盘复核，按机制和最小市值分位的 65%／35% 合成值选前 6 只。目标仓位上限 78%，旧仓到点退出，卖出受阻继续等待。次日开盘按除权前参考价上浮 5% 或 4% 保护、整百股和单票 2% ADV20 撮合。双向佣金万 3 且每笔最低 5 元、单边滑点万 5、卖出按当期印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股多机制_20261204/预登记.md": "9725702b476c242fc568566494fb241defa61ffeaefd893e15d502b43639802e",
+    "开发中策略/A股个股多机制_20261204/事件续研预登记.md": "dafe4f862c7ca26b83b6cb77c357b5dbf5bb6c97fe31b8ec282e1c9b21387357",
+    "开发中策略/A股个股多机制_20261204/screen.py": "40c637e8d2d7c013771d961d68ec4570fbef60a5c888725a2cff69c46e6fb0ec",
+    "开发中策略/A股个股多机制_20261204/review.py": "a52fa882ebd193d868e6645596468c2537fa667951e5312ed7408e9175cd135a",
+    "开发中策略/A股个股多机制_20261204/selection.py": "035fe437a8d549420f92a4feb8e0ccc7d5f2325e897ab6a6c6b18d0d46303b6d",
+    "开发中策略/A股个股多机制_20261204/finalize.py": "7d348fed2c13ab13251642e128682f83e3be77180d8ab9501a8a39a3598e2c83",
+    "开发中策略/A股个股多机制_20261204/冻结复核.csv": "c39440a2d3c3041825eae22a423d15dfe88e09052b800d914b075d78b9107fe5",
+    "开发中策略/A股个股多机制_20261204/冻结数据审计.json": "cdf211c08aa719e2e79e54250565a2a9bd7bc5a8eb70f56e5be155d7f9265047",
+    "开发中策略/A股个股多机制_20261204/同批历史相关.csv": "c4930ca44d0cd17abcdc7709574e43ef4eff394517414315f81e9f8594359ec5",
+    "开发中策略/A股个股多机制_20261204/共同信号选股.csv": "17c4f6e0a33542ca29b9486b4e83c7344fb67434e2fb07a2ddabf4e053fadcf0",
+    "开发中策略/A股个股多机制_20261204/quality_repricing_review.csv": "a098d6d63749a9fbaa653fa6ede45715118cf98f14eaf70b28df6004a2a1d43a",
+    "策略研究流水线_本地版/stock_new_mechanism_signals.py": "969f0ec72c0b1c205d18f1b1999da65d5db349134f93096a56852c885b07ed29",
+    "策略研究流水线_本地版/stock_new_mechanisms_forward.py": "2d23c1a316110618ebdb3283d850ec99f4e84097259cf7d8c0cdc3e8c908f04a",
+    "策略研究流水线_本地版/collect_stock_new_mechanisms.py": "d485f821e3b90bd0cd7e97e99e156db4c9fde1f43f54c31ce17be41c91f9cc59",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/strategies/stock_operating_asset_return_repricing_v1/历史账户.csv": "6af67ab3148c3fc07da31a4a9108ee9357cd34240e46545d6bf0964cb3a6e953",
+    "策略研究流水线_本地版/strategies/stock_operating_asset_return_repricing_v1/历史净值.csv": "a72d030e2ee4e96ca4ded081e05aede47f44b2c721e1f6366015ad56468a5cfd",
+    "策略研究流水线_本地版/strategies/stock_operating_asset_return_repricing_v1/历史逐笔.csv": "125386e5d9c830d9875bd9976d1518a452ad11a21d208d9729a8af0e6afbfc7b",
+    "策略研究流水线_本地版/strategies/stock_operating_asset_return_repricing_v1/historical_state.json": "52bf562095bf35f36fac12bcda9d46874b28ec7d7d3d4badefb8f8c93c779791",
+    "策略研究流水线_本地版/strategies/stock_operating_asset_return_repricing_v1/profile.json": "8ef0d3453e992dedb441a005567490e2394df9ec0088fc376aa274bbc6c0ec38",
+    "策略研究流水线_本地版/strategies/stock_operating_asset_return_repricing_v1/历史评审.md": "fd288cdb07fc13dd9bc9751680c18c380d616c8ada054741c98964a6ea1409dd"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_downside_trend_252d_v1,5,full,base,0.21486869532635544,0.2063495480662989,-0.16224817738415576
+
+global_etf_downside_trend_252d_v1,4,full,base,0.21687287566557933,0.2082676636980958,-0.16311186234293273
+

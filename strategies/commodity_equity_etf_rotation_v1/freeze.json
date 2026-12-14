@@ -1,0 +1,102 @@
+{
+  "strategy_version": "commodity_equity_etf_rotation_v1",
+  "registered_on": "2026-11-30",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_source_digest": "ce736a6a37c2ac7461d0fb113f16ce647f9524d285ba779532d1adbd6020d367",
+  "historical_end_states": {
+    "5": {
+      "cash": 254455.10744426213,
+      "units": 772500.0,
+      "holding": 1,
+      "nav": 7439477.33044002,
+      "date": "2025-12-31"
+    },
+    "4": {
+      "cash": 192412.18396208528,
+      "units": 793200.0,
+      "holding": 1,
+      "nav": 7569965.099535205,
+      "date": "2025-12-31"
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "commodity_20",
+    "assets": [
+      "159915.SZ",
+      "518880.SH"
+    ],
+    "us_symbols": [
+      "dbc",
+      "spy"
+    ],
+    "index_symbols": [],
+    "method": "cross",
+    "signal_kind": "second_round",
+    "initial_cash_cny": 1000000,
+    "signal_parameters": {
+      "risk": [
+        "159915.SZ"
+      ],
+      "defense": [
+        "518880.SH"
+      ],
+      "family": "commodity",
+      "clock": "month",
+      "window": 20,
+      "risk_window": 20,
+      "defense_window": 20,
+      "direction": 1,
+      "smooth": 1,
+      "confirm": false,
+      "us_clock": "us",
+      "residual": false,
+      "offset": 1,
+      "positive_defense": false,
+      "positive_risk": true
+    },
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "round_lot": 100,
+    "adv_order_max": 0.02,
+    "minimum_signal_adv": 20000000,
+    "commission_rate_per_side": 5e-05,
+    "minimum_commission": 5,
+    "slippage_rate_per_side": 0.0005,
+    "cash_yield": 0,
+    "description": "DBC 相对 SPY 的 20 个美股交易日收益差为正，且创业板 ETF 的 20 个 A 股交易日收益为正时，选创业板 ETF。否则选黄金 ETF。",
+    "clock": "每月倒数第二个 A 股交易日收盘复查。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "files_sha256": {
+    "开发中策略/ETF大类资产轮动_第二轮/rotation_model.py": "abeac2d384fd091c1a291f836bccb7c66dabb915b89a7342278f84c8537b34d2",
+    "开发中策略/ETF大类资产轮动_第二轮/review.py": "06b2839a7fa024a95d9b9ed461fa01e384e90e14fb7a21a132ac35e21fa991f2",
+    "开发中策略/ETF大类资产轮动_第二轮/register.py": "f60ac70b68c0f31d7bff4b27cc5bbc3c830a803c587e7e108f08188e8067daa4",
+    "开发中策略/ETF大类资产轮动_第二轮/研究复核.md": "83e2a159defa7b68c2fa81f1802e2c648c317d9bfd99d98c46374a3fa19aca97",
+    "开发中策略/ETF大类资产轮动_第二轮/通胀债名义长债轮动_历史复核.md": "5571e3c369aa11104526ecd02ca96b959caf05f16f431f7633fceacd346dff22",
+    "策略研究流水线_本地版/strategies/commodity_equity_etf_rotation_v1/profile.json": "0c4d29bc8be49cb617193da686268d7426001540ec4a6d1592744aa51015b543",
+    "策略研究流水线_本地版/strategies/commodity_equity_etf_rotation_v1/历史账户.csv": "9588d2738cd5fa62bf98d86770ce783de1c153f540e127327a37b54ad8911776",
+    "策略研究流水线_本地版/strategies/commodity_equity_etf_rotation_v1/历史净值.csv": "5365722a2ec9db142b7b35f66e63c64f3065a7b5b1a85ed4a1284468e0f825fc",
+    "策略研究流水线_本地版/strategies/commodity_equity_etf_rotation_v1/历史逐笔.csv": "d07ee0c74e479810a9c6c078cf013c472c4b0bdf7a6ed9edf8d35dfee876899d",
+    "策略研究流水线_本地版/strategies/commodity_equity_etf_rotation_v1/historical_state.json": "69c6790a0afacc537a6cea5aeea38ac168e1f996d4ac7a26a25e59151fba3322",
+    "策略研究流水线_本地版/资料/ETF大类资产轮动_第二轮/commodity_equity_etf_rotation_v1.md": "9d5b5e8ce1f2c911ae99d2912c021885ee536966398eb4327ba71e2bc7990df7",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/bridge.py": "4d908f2e3b60ecfce9e7b1413d44f1988fa15d26c9774bd511549128d0508a3a",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/cross_cycle.py": "945bcb9e74eb490008cf55f206b8c23984045c4cfe5cb2765d51af42b4dd6cb8",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/收益机制续研_20261129/ETF/research.py": "d00b716d0f5700d32ef9fb7ac508235fb53f0f2bbb677e8ce172b82b6267dce9"
+  }
+}

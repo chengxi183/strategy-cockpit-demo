@@ -1,0 +1,219 @@
+{
+  "strategy_version": "stock_fund_trend_profit_persistence_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 1859752.848067917,
+      "nav": 5371174.817490442,
+      "positions": {
+        "SH603028": {
+          "units": 157796.74433328508,
+          "pending": false,
+          "cost": 426040.5788978577,
+          "entry": "2025-12-30",
+          "last_close": 2.9236345291137695
+        },
+        "SZ301169": {
+          "units": 167403.58306748365,
+          "pending": false,
+          "cost": 434912.6586428833,
+          "entry": "2025-12-30",
+          "last_close": 2.603708505630493
+        },
+        "SZ300707": {
+          "units": 187189.53349757363,
+          "pending": false,
+          "cost": 431294.75026473997,
+          "entry": "2025-12-30",
+          "last_close": 2.240910053253174
+        },
+        "SH600768": {
+          "units": 281021.86091762723,
+          "pending": false,
+          "cost": 431384.84055175784,
+          "entry": "2025-12-30",
+          "last_close": 1.5941815376281738
+        },
+        "SZ300807": {
+          "units": 137231.9732862884,
+          "pending": false,
+          "cost": 429313.16996795655,
+          "entry": "2025-12-30",
+          "last_close": 3.177110433578491
+        },
+        "SZ301257": {
+          "units": 290270.132528886,
+          "pending": false,
+          "cost": 427561.7634777832,
+          "entry": "2025-12-30",
+          "last_close": 1.4701062440872192
+        },
+        "SZ300644": {
+          "units": 116889.49076560992,
+          "pending": false,
+          "cost": 435414.0401861572,
+          "entry": "2025-12-30",
+          "last_close": 3.7260677814483643
+        },
+        "SH603700": {
+          "units": 358099.22392929404,
+          "pending": false,
+          "cost": 434627.4189605713,
+          "entry": "2025-12-30",
+          "last_close": 1.2523618936538696
+        }
+      }
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 1856233.914639851,
+      "nav": 5452206.8817009935,
+      "positions": {
+        "SH603028": {
+          "units": 161940.90125516933,
+          "pending": false,
+          "cost": 437229.52339416504,
+          "entry": "2025-12-30",
+          "last_close": 2.9236345291137695
+        },
+        "SZ301169": {
+          "units": 171251.94129892005,
+          "pending": false,
+          "cost": 444910.6507955933,
+          "entry": "2025-12-30",
+          "last_close": 2.603708505630493
+        },
+        "SZ300707": {
+          "units": 192328.0697112325,
+          "pending": false,
+          "cost": 443134.2139974976,
+          "entry": "2025-12-30",
+          "last_close": 2.240910053253174
+        },
+        "SH600768": {
+          "units": 288047.4074405679,
+          "pending": false,
+          "cost": 442169.46156555176,
+          "entry": "2025-12-30",
+          "last_close": 1.5941815376281738
+        },
+        "SZ300807": {
+          "units": 140706.20045809317,
+          "pending": false,
+          "cost": 440181.85781524656,
+          "entry": "2025-12-30",
+          "last_close": 3.177110433578491
+        },
+        "SZ301257": {
+          "units": 297349.8918588589,
+          "pending": false,
+          "cost": 437990.0991723633,
+          "entry": "2025-12-30",
+          "last_close": 1.4701062440872192
+        },
+        "SZ300644": {
+          "units": 118870.66857519653,
+          "pending": false,
+          "cost": 442793.93917236326,
+          "entry": "2025-12-30",
+          "last_close": 3.7260677814483643
+        },
+        "SH603700": {
+          "units": 366780.41723667085,
+          "pending": false,
+          "cost": 445163.84123840334,
+          "entry": "2025-12-30",
+          "last_close": 1.2523618936538696
+        }
+      }
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "name": "profit_persistence",
+    "pool": "tiny",
+    "weights": [
+      3,
+      3,
+      2
+    ],
+    "gate": "all",
+    "period": "42",
+    "seats": 9,
+    "cap": 0.78,
+    "phase": 0,
+    "financial_window": 65,
+    "price_window": 35,
+    "price_signal": "high",
+    "version": "stock_fund_trend_profit_persistence_v1",
+    "rule": "profit_persistence:65-35-high:tiny:332:all:42:9:0.78",
+    "label": "经营资产回报持续改善顺势",
+    "description": "使用营业利润资产比在连续两个财务观测区间的较弱增量，结合价格上行确认。",
+    "fields": [
+      "fin_report_age_days",
+      "fin_operating_profit_ttm",
+      "fin_total_assets"
+    ],
+    "market_cap_cny": [
+      600000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "cagr5": 0.20536564661615175,
+    "cagr4": 0.20737274965343389,
+    "mdd5": -0.20453601134767418,
+    "mdd4": -0.2067907805839454,
+    "nearby": 3,
+    "weight_near": 1,
+    "peer_count": 121,
+    "closest": "earnings_yield_capital_momentum_v1",
+    "correlation": 0.4775990736465102,
+    "cohort": "quality",
+    "evidence_dir": "quality",
+    "dependencies": [
+      "开发中策略/A股顺势单策略_20261204/quality/预登记.md",
+      "开发中策略/A股顺势单策略_20261204/quality/fund_trend_rules.py",
+      "开发中策略/A股顺势单策略_20261204/quality/scan_fund_trend.py",
+      "开发中策略/A股顺势单策略_20261204/quality/verify_fund_trend.py",
+      "开发中策略/A股顺势单策略_20261204/quality/freeze_data_audit.json",
+      "开发中策略/A股顺势单策略_20261204/quality/profit_persistence_qualified.csv",
+      "开发中策略/A股个股事件与传导_20261204/quality/quality_rules.py"
+    ],
+    "execution": "总市值 6–50 亿元，20日均成交额至少 1000 万元。每 42 个交易日复查，最多 9 席，目标仓位 78%。全年可开仓。收盘确定计划，次日开盘撮合，旧仓到期退出，卖出受阻续挂。前收上浮5%或4%买入保护，整百股，单票2% ADV20。双向佣金万3且每笔最低5元、单边万5滑点、卖出按当期印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股顺势单策略_20261204/冻结名单.json": "85743dbac552dbe304c1bc7817493eb45400ccd6f02e99a4c914501699d7de9f",
+    "开发中策略/A股顺势单策略_20261204/register_trend.py": "9afe05fa622c3ff69b386836befbef5034a0d681838a1a6e534cee6a6611029d",
+    "策略研究流水线_本地版/stock_single_trend_forward.py": "01215b05cb03eac5746965591889ac30d94b024cd651795b68aa66411882f874",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股顺势单策略_20261204/quality/预登记.md": "cba6733e434d618fc36aab110169037f94cdd1ac099e65767c9d692294525f1f",
+    "开发中策略/A股顺势单策略_20261204/quality/fund_trend_rules.py": "dffb9bf844130bc84509a623fa69946d859ca1b122c26433ca933024064f97c7",
+    "开发中策略/A股顺势单策略_20261204/quality/scan_fund_trend.py": "04cdf18dc16f327c0e97debac79a6b34c33f8bdaf25c27fcac27b786d0c7b912",
+    "开发中策略/A股顺势单策略_20261204/quality/verify_fund_trend.py": "e117891657c811c1cebbb7e5b8946e2aee436307063ee80ae93970759a347970",
+    "开发中策略/A股顺势单策略_20261204/quality/freeze_data_audit.json": "bab7a71c8010b6b8ce0eea72cc8d873bfe0d8196f9229fc207a79faa011ac94e",
+    "开发中策略/A股顺势单策略_20261204/quality/profit_persistence_qualified.csv": "0d19c544cb172892a5b2ac0d60f925e54a50848d5f089bc6b0a51b99080edd15",
+    "开发中策略/A股个股事件与传导_20261204/quality/quality_rules.py": "a55ba2cda8cd05d28d6e464ebe1b6c084278d9f35ad23f1929a9c72e0ec5650b",
+    "策略研究流水线_本地版/strategies/stock_fund_trend_profit_persistence_v1/历史账户.csv": "1f206c59e7d930d56f0f34bfdd1f31063593ce9e0ef197a14c4eedd9177004be",
+    "策略研究流水线_本地版/strategies/stock_fund_trend_profit_persistence_v1/历史净值.csv": "8724339ae7920c8267d2ed889c6ca9e2db0de1a6e079a7c0829a79c2eb952ede",
+    "策略研究流水线_本地版/strategies/stock_fund_trend_profit_persistence_v1/历史逐笔.csv": "3c2adb4ff0eac8856115601dc0767c3b52757bb343a5fe1fb3e564789f8d6f04",
+    "策略研究流水线_本地版/strategies/stock_fund_trend_profit_persistence_v1/historical_state.json": "1fdf8e4f53a89babd0513e4d9f6615b99478581b584901e617f014de7509db41",
+    "策略研究流水线_本地版/strategies/stock_fund_trend_profit_persistence_v1/profile.json": "093704a76a140713c18d9eb476d6f37fcc158efe26492cc38b2a52c7f5bdc866",
+    "策略研究流水线_本地版/strategies/stock_fund_trend_profit_persistence_v1/历史评审.md": "98783da48e41d24356b86225b65bccfc291f5c7b5e6dd307a83115d1a0aaae9b"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T23:53:02+08:00"
+}

@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_biotech_funding_impulse_126d_v1,5,full,base,0.38863410240204543,0.37224777339127346,-0.21631694493289333
+
+global_etf_biotech_funding_impulse_126d_v1,4,full,base,0.3924983457810569,0.3759281686284035,-0.218228634863188
+

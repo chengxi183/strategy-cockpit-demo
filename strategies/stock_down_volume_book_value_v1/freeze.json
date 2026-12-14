@@ -1,0 +1,85 @@
+{
+  "strategy_version": "stock_down_volume_book_value_v1",
+  "registered_on": "2026-12-03",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 5927722.576983664,
+      "nav": 5927722.576983664,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 6015037.059468546,
+      "nav": 6015037.059468546,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "a": "down_volume",
+    "b": "book_yield",
+    "kind": "blend",
+    "weight": 0.35,
+    "gate": "season",
+    "pool": "micro",
+    "step": 10,
+    "seats": 6,
+    "cap": 0.9,
+    "phase": 0,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "选 4–50 亿元、20日平均成交额不低于 1000 万元的合格个股。每 10 个交易日收盘检查，偏移 0 日，最多 6 席，目标仓位 90%。2、3、5、7、8、10、11 月可开仓，旧仓按同一时钟退出。下一交易日开盘用前收上浮 5% 或 4% 的限价，100 股整手，单股不超过 2% ADV20。双向佣金万3且最低5元、单边滑点万5，卖出按历史印花税。财报按截止信号日可得数据，披露距今最多185天。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股跨家族因子模型_20261203/预登记.md": "99b3b8bd2e122e6c050c070112c93eee30d5b5ccb2dd0a8c291177da131f6154",
+    "开发中策略/A股跨家族因子模型_20261203/补充预登记.md": "0302b79ed92b9dab6e3e1cdc0e6a9dde3a78e752f6a33a4cd74c1a180c26a13a",
+    "开发中策略/A股跨家族因子模型_20261203/交互预登记.md": "8f2031dbadbb99ac50ea8bf9c029384118a554abba45d5d6724efaa7933f4bb0",
+    "开发中策略/A股跨家族因子模型_20261203/signals.py": "31ef82667cedb023cec1cf2c4e05577b7d6005ac2f0778c2ecde0b8fdef88926",
+    "开发中策略/A股跨家族因子模型_20261203/research_models.py": "4fe8d3f86743c8c3385c7aadd7b3d15f403630374495b382919481bc600b8c4c",
+    "开发中策略/A股跨家族因子模型_20261203/focus.py": "792f4607bc3cacec883356cb9e510e15c55ffad4a5794ea43d160c5bb1b3b5ee",
+    "开发中策略/A股跨家族因子模型_20261203/interactions.py": "5956963242cf73484cd2dbb7c18ed5cbb8ae764235f45d56e9007bce1ea60639",
+    "开发中策略/A股跨家族因子模型_20261203/verify_models.py": "13c9672dcab9ed6ce1b29fb0ded80c24769a4e6c801f320278d3219cf347d0fc",
+    "开发中策略/A股跨家族因子模型_20261203/model_choices.py": "ae7cefc268aa3604207f63692e69685f5d6c903dbe2a4cfe1b61d7c10f9b64c9",
+    "开发中策略/A股跨家族因子模型_20261203/冻结复核.csv": "7e80e46dbf69c7ba580589810218a165f30bd2403858df817795814a639a7551",
+    "开发中策略/A股跨家族因子模型_20261203/冻结相关.csv": "44c0974fc25a460abb2bfe439f0741e2674ecc957cf1cf0cb8b1a3f33b9ba9b0",
+    "开发中策略/A股跨家族因子模型_20261203/信号持仓交集.csv": "c998b86f7f6e0c6ef701f370a3c9f9429eecd5bc5eb5eafcfb659060fe2f5fd0",
+    "开发中策略/A股跨家族因子模型_20261203/冻结数据审计.json": "5eab49a0fcad2cdb0c399d29304b18f755c8e5415861dd8c8361a3c7087a5888",
+    "开发中策略/A股跨家族因子模型_20261203/micro_qualified.csv": "e7348008ea5729d10c3408ccb5f212e60850f16088647cba97c59139125663b4",
+    "策略研究流水线_本地版/stock_models_forward.py": "4ccf3ac759e0a92a7ef26ee13f95a3f86270113091f203a30c512dcacb45dc08",
+    "策略研究流水线_本地版/collect_stock_models.py": "51bed168aee96963994428c7d7f849dc0dff5b606a28b8b10ba16704f8db921b",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/strategies/stock_down_volume_book_value_v1/历史账户.csv": "75ef61fe1ec249cc331c808ff8392d7a77f8595b35c63680f6880839fa8d2036",
+    "策略研究流水线_本地版/strategies/stock_down_volume_book_value_v1/历史净值.csv": "706bcbcda06807d9be3a9a2935a6f1204ca8518373d1c625350959e85fb5996c",
+    "策略研究流水线_本地版/strategies/stock_down_volume_book_value_v1/历史逐笔.csv": "eb817b623624c8b7fe841add230c643cadbcc01b3530fbeb7b5fd4e61ea6b297",
+    "策略研究流水线_本地版/strategies/stock_down_volume_book_value_v1/historical_state.json": "95c8c1af4d66193e57ae091bbebaa8c18f840c53f0c4b07418049a053720528d",
+    "策略研究流水线_本地版/strategies/stock_down_volume_book_value_v1/profile.json": "d85a8fc15305fa874237d674f1863c1759c59363293e7a805210f8eaf336b06b",
+    "策略研究流水线_本地版/strategies/stock_down_volume_book_value_v1/历史评审.md": "f3435f12b6fa201e13b696730de7d3f67d0e3d87ac3c3c39d25ac4160d93140c"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

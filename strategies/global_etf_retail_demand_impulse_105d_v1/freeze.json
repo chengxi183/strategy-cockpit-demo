@@ -1,0 +1,126 @@
+{
+  "strategy_version": "global_etf_retail_demand_impulse_105d_v1",
+  "registered_on": "2026-12-12",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "strategy_variant": "global_etf_retail_demand_impulse_105d_v1",
+    "trade_universe": [
+      "510300.SH",
+      "518880.SH",
+      "513100.SH",
+      "159915.SZ",
+      "511880.SH"
+    ],
+    "minimum_hold_sessions": 12,
+    "signal": "XRT相对XLP的26日日均价差变化高于105日日均变化时取本地权益21日正收益领先者，否则黄金。",
+    "execution": "Signal at domestic close, execute at next tradable open. One account, one ETF at a time, CNY 1,000,000 observation capital."
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "observation_start": "2026-12-12",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "data_update_contract": {
+    "policy_version": "cockpit_qlib_daily_v1",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "frequency": "daily",
+    "required_tables": [
+      {
+        "pattern": "market/observation/cn_etf.parquet",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "pre_close",
+          "adj_factor",
+          "amount"
+        ],
+        "minimum_non_null_ratio": {
+          "open": 0.99,
+          "high": 0.99,
+          "low": 0.99,
+          "close": 0.99,
+          "pre_close": 0.99,
+          "adj_factor": 0.99,
+          "amount": 0.99
+        },
+        "freshness_rule": "Required ETF fields cover the registered lookback and the latest published domestic session."
+      },
+      {
+        "pattern": "market/observation/us_daily.parquet",
+        "columns": [
+          "date",
+          "symbol",
+          "close"
+        ],
+        "minimum_non_null_ratio": {
+          "close": 0.99
+        },
+        "freshness_rule": "Signal assets use the latest completed overseas session available before the domestic signal close."
+      },
+      {
+        "pattern": "market/observation/global_etf_candidates_batch2.parquet",
+        "columns": [
+          "date",
+          "version",
+          "target",
+          "observed",
+          "values"
+        ],
+        "minimum_non_null_ratio": 1.0,
+        "freshness_rule": "逐版本逐日校验信号和所需行情窗口，缺失时停止推进。"
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "frozen_global_etf_signal",
+        "formula": "XRT相对XLP的26日日均价差变化高于105日日均变化时取本地权益21日正收益领先者，否则黄金。",
+        "version": "global_etf_retail_demand_impulse_105d_v1",
+        "inputs": [
+          "510300.SH",
+          "518880.SH",
+          "513100.SH",
+          "159915.SZ",
+          "511880.SH",
+          "XRT",
+          "XLP"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "point_in_time_rule": "Read only the explicitly selected immutable shared Qlib snapshot. Overseas data is limited to a completed session before the domestic signal close.",
+    "coverage_rule": "Required securities, fields and rolling windows must be complete through the snapshot end. Stop without advancing when a required input is missing.",
+    "missing_data_rule": "Fail closed on missing required inputs and preserve the last verified ledger with DATA_BLOCKED provenance.",
+    "update_script": "global_etf_candidates_batch2_forward.py",
+    "snapshot_mode": "explicit_immutable_snapshot"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/global_etf_candidates_batch2_forward.py": "13b9110d630315d833f2d8b789dbf5eea215dfec9047311bc09448b1883e2a6f",
+    "策略研究流水线_本地版/global_etf_candidates_forward.py": "28996140ebb3fdc9817fd3576a3e2d181e2c35fd2b5266e584d1df0e5c3fb986",
+    "开发中策略/全球轮动/五机制扩展研究_20261209/run_research.py": "f010255d01d00944cf1055960d003fd4edbb24288d1e9e5ef7b2fedd009fd77e",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/global_etf_retail_demand_impulse_105d_v1/历史净值.csv": "4b7526b15c01cbb6181257c182638dec0368846565127627726e4a68b0bf770c",
+    "策略研究流水线_本地版/strategies/global_etf_retail_demand_impulse_105d_v1/历史账户.csv": "e141427a7c4f5b18f3ceb7799bfbb481518e76f4ea40b74cdc05a28da58d80a2",
+    "策略研究流水线_本地版/strategies/global_etf_retail_demand_impulse_105d_v1/历史回测/daily.csv": "b9218cc843a42d901e099fff56ed3834ebb9e97d50ce32e641e702a7bd13378c",
+    "策略研究流水线_本地版/strategies/global_etf_retail_demand_impulse_105d_v1/历史回测/fills.csv": "394cb076a057dd0d78f01b5f779a641f7b096d3cf990f02d70fb89b905c0385b",
+    "策略研究流水线_本地版/strategies/global_etf_retail_demand_impulse_105d_v1/历史回测/signals.csv": "a878f3df95a59abb1c5e4b1283c355bc8c01739f3a23eed81ab03d8cd3529ea1"
+  },
+  "historical_source": {
+    "snapshot": "2026-12-11-fdfb73f1707c19cd",
+    "history_cutoff": "2025-12-31"
+  }
+}

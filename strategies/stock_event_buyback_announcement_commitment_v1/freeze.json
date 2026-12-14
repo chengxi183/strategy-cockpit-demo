@@ -1,0 +1,93 @@
+{
+  "strategy_version": "stock_event_buyback_announcement_commitment_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 8826629.029673267,
+      "nav": 8826629.029673267,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 8869995.497578146,
+      "nav": 8869995.497578146,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "name": "buyback_announcement_commitment",
+    "width": 24,
+    "pool": "micro",
+    "mix": 0.4,
+    "gate": "season",
+    "step": 10,
+    "seats": 6,
+    "cap": 0.96,
+    "rule": "buyback_announcement_commitment:24:micro:0.40:season:10:6:0.96",
+    "table": "repurchase",
+    "nearby": 8,
+    "weight_near": 2,
+    "label": "回购预案承诺力度",
+    "description": "回购预案公布后，优选计划回购金额占公告生效前市值较高的个股。",
+    "version": "stock_event_buyback_announcement_commitment_v1",
+    "phase": 0,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "cohort": "events",
+    "coverage": {},
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "总市值 4–50 亿元，20 日均成交额至少 1000 万元。在 2、3、5、7、8、10、11 月允许新开仓。以 2016 年末为锚每 10 个交易日复查。最多 6 席，目标仓位 96%。收盘确定计划，次日开盘成交。旧仓到期退出，卖出受阻续挂。前收上浮 5% 或 4% 买入保护、100 股整手、单票 2% ADV20。双向佣金万 3 且每笔最低 5 元、单边滑点万 5、历史印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股事件与传导_20261204/冻结名单.json": "b94eebbcbbc558000bae274bb8fc1df2bc8bda043110bbd681487a2d9bdc5702",
+    "开发中策略/A股个股事件与传导_20261204/register_batch.py": "8ac41f784b01f13ab53c7c2d335d4ed117c8e090889be3b3ab2ac53ce2cb081f",
+    "策略研究流水线_本地版/stock_event_transmission_forward.py": "403f1ed337c043eef5cec33ea70140308a555199481e9fdf4161f9fdab1fc1d5",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股事件催化续研_20261204/catalyst_events.py": "d2cf31cfe804557a966f40dee9f66e2ce7d2341a3dbd735f4b387296c9077a37",
+    "开发中策略/A股事件催化续研_20261204/run_catalysts.py": "3bf07d2a3f1319fd3e284871cc820ef4b3ca6bf46fcf8346b4f00708993c73b6",
+    "开发中策略/A股事件催化续研_20261204/review_catalysts.py": "63a3f4417be1677b481a5cb947e79e2c4860a094a96d9202e6f2ab93fe3152b2",
+    "开发中策略/A股事件催化续研_20261204/capital_audit.json": "e9e9b75ba3f12000dead8d509e94aa9bcaa941f0cc5a07b24fa0abf1b482540d",
+    "开发中策略/A股事件催化续研_20261204/capital_qualified.csv": "827bde3b441243ba5b1d7fad1ecb4fab2764e6f92e8fd76f355b8a3e2671497d",
+    "开发中策略/A股事件催化续研_20261204/预登记.md": "f0cdb91f26b3c17e528af304e60c3c3b40e83ab71481bf1f8579d3e86368984c",
+    "开发中策略/A股事件催化续研_20261204/buyback_announcement_commitment/spec.json": "d4654af56f8fc105417e4a11f7401a9eacf35f1d9c8b3258ee29577d0b633f25",
+    "开发中策略/A股个股事件与传导_20261204/events/event_replay_signals.py": "4991f9b20c7506282a333deeb785688eee8d982c378a011cec446ee5ef9587b7",
+    "开发中策略/A股个股事件与传导_20261204/events/collect_event_sources.py": "958fda97d8f4fe97aba2ae32d703ea7314741ef8848a081c141846c44c1423df",
+    "开发中策略/A股个股事件与传导_20261204/events/cutoff_audit.json": "ca4ee302558e9c49ed006715e4c01c85009601dd5424e83a00f726105e959aea",
+    "开发中策略/A股个股事件与传导_20261204/events/cutoff_repurchase.parquet": "041d3efc2175cb1673ebcc6236b097fc8fefcc8b7ebc4ef1cf76b248c6cb16e4",
+    "策略研究流水线_本地版/collect_event_transmission.py": "ac10d15acca53795be72da4a5327e5b0fe7353ebaebf20fb99b99f5e4ceff06e",
+    "策略研究流水线_本地版/strategies/stock_event_buyback_announcement_commitment_v1/历史账户.csv": "ece621b6c2f206baf3bf1ee07b140f44998aeddb898a6d2570453b665d10877e",
+    "策略研究流水线_本地版/strategies/stock_event_buyback_announcement_commitment_v1/历史净值.csv": "33a8068d759660bb849183b58266a6b67de5af0a8f6695a0586b884ee9e931f1",
+    "策略研究流水线_本地版/strategies/stock_event_buyback_announcement_commitment_v1/历史逐笔.csv": "f33744d5a39d247bd16c7d966c92cc674409c32dac278c48a5c8188d76319b16",
+    "策略研究流水线_本地版/strategies/stock_event_buyback_announcement_commitment_v1/historical_state.json": "9c1b28f7b203f39ea9b8caf9706ef2b6f88ad499c0a12390e623fe414bfe1459",
+    "策略研究流水线_本地版/strategies/stock_event_buyback_announcement_commitment_v1/profile.json": "805c7da90b6bd01ed8049c636fcc19f7a841da7288e89191a9bac452dbd26588",
+    "策略研究流水线_本地版/strategies/stock_event_buyback_announcement_commitment_v1/历史评审.md": "2d4004d9cc202414fc26e15ab735731bc13693005b5829b9639fafb3581961ba"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T22:01:37+08:00"
+}

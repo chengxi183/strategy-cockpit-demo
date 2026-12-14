@@ -1,0 +1,92 @@
+{
+  "strategy_version": "stock_multifactor_gap_absorption_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 7694374.9368911395,
+      "nav": 7694374.9368911395,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 7469958.950895359,
+      "nav": 7469958.950895359,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "model": "gap_absorption",
+    "pool": "micro",
+    "names": [
+      "gap_reversal",
+      "steady_turnover",
+      "size"
+    ],
+    "weights": [
+      2,
+      4,
+      2
+    ],
+    "kind": "joint",
+    "gate": "season",
+    "step": 5,
+    "seats": 6,
+    "cap": 0.78,
+    "phase": 0,
+    "execution": "交易池市值 4–50 亿元，20 日均成交额至少 1000 万元。2、3、5、7、8、10、11 月开新仓。每 5 个交易日收盘更新，最多 6 只，目标仓位 78%。旧仓按期退出，卖出受阻续挂。次日开盘模拟成交，前收上浮 5% 或 4% 作为买入保护。整百股、单股 2% ADV20 上限、佣金万 3 且最低 5 元、单边滑点万 5、卖出按历史印花税。财报采用信号日已可得数据，当期财报距披露至多 185 日。",
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ]
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股机制扩展20_20261204/预登记.md": "9d379cc9ab29b40ebf2d7aea53bb094e700436bc6bc00b3951204703730853a6",
+    "开发中策略/A股机制扩展20_20261204/补充预登记.md": "06927e2b8cc1cc6f4bdece9936ea88ae53ee85776524007c1718daa3dd5a7865",
+    "开发中策略/A股机制扩展20_20261204/expansion_rules.py": "6c626262cb05bd32d05736cc8a7ced7d944c3e96636ba51e749495669583946e",
+    "开发中策略/A股机制扩展20_20261204/research_expansion.py": "0087392385a7ce70dcfb3f3b337370f13e00d66a39bbbde792b7e6811b3723b3",
+    "开发中策略/A股机制扩展20_20261204/冻结复核.csv": "751001bdfb00aa8ab04d0675d4123ca0a6f843a42d34c0f7489fc19b689f4816",
+    "开发中策略/A股机制扩展20_20261204/冻结相关.csv": "052b565dbff8f589d8e56b82b03427b76d948fc0b3c5914a7cddcdcbf1c5436b",
+    "开发中策略/A股机制扩展20_20261204/共同选股.csv": "692760d756ae3432c16ad61a1ab682a9922958c338fe770a3dd9b06fdd517760",
+    "开发中策略/A股机制扩展20_20261204/冻结数据审计.json": "3b287521e74c8ea3d188584bf94e6c69eb7aac8e057e6c47e24d66385e26426b",
+    "开发中策略/A股机制扩展20_20261204/gap_absorption_qualified.csv": "9a46eeb298d7451a0874506dec6bf065d48fada1cf0b7cba2303173136a56c3d",
+    "开发中策略/A股多因子组合续研_20261204/factor_rules.py": "ba07c0974c9fd83fd60fba70a5df2077e993c6cc0c5dbd4e1c5c424372b95d68",
+    "开发中策略/A股多因子组合续研_20261204/scan_factors.py": "3f63a2c9affdca11a49c1f63ba165496b9b457928e43545a6bc3bffde5396db8",
+    "开发中策略/A股多因子组合续研_20261204/freeze_check.py": "98b7e7daac72aae61486168ceb6a827b06ad24a981e4efc28be5faf1d7e9a595",
+    "开发中策略/A股多因子第二批_20261204/second_rules.py": "b896b9a8d7c6c9a5107031981caa347fd18b439303e2646edc2b9167ff11b40e",
+    "策略研究流水线_本地版/stock_expansion_forward.py": "b40f454abc6db47d6e698f2d3067e8d078534c0f6dfa259f50217d009d5b580f",
+    "策略研究流水线_本地版/collect_stock_expansion.py": "00430bf088cb9d665fdfe732a26a08f7d6e6c6191cc906075b75905cc265ce14",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/strategies/stock_multifactor_gap_absorption_v1/历史账户.csv": "34b01f14bae537d9d731ff3ab5f88c1fe4c9265cd2889f707fd439624aaa036f",
+    "策略研究流水线_本地版/strategies/stock_multifactor_gap_absorption_v1/历史净值.csv": "7d95c78cfc8526dbb875162777b58b72216605fc1ab0da9c0ce27b91bccec2a8",
+    "策略研究流水线_本地版/strategies/stock_multifactor_gap_absorption_v1/历史逐笔.csv": "be530a37a75513d8422872cc02eaa23c42bc0de95cb6e185f4b839671b97374a",
+    "策略研究流水线_本地版/strategies/stock_multifactor_gap_absorption_v1/historical_state.json": "6fac56d0cee8e69fdc24e3a1031b7d2133d42abbdc837bfe149391450c075afc",
+    "策略研究流水线_本地版/strategies/stock_multifactor_gap_absorption_v1/profile.json": "e95d05d6aa1ccc63faa847aebb4d976b6a139a9866f0f4358a4eda879ff1b403",
+    "策略研究流水线_本地版/strategies/stock_multifactor_gap_absorption_v1/历史评审.md": "0d90dd7d626ed6eebcbcd768ad2487c58dfae5384f32fcfc1ff4a74b0f312aa7"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

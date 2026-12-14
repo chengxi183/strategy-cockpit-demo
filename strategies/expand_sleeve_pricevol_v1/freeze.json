@@ -1,0 +1,97 @@
+{
+  "strategy_version": "expand_sleeve_pricevol_v1",
+  "registered_on": "2026-11-22",
+  "research_only": true,
+  "production_authorized": false,
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "rules": {
+    "index": {
+      "code": "000906.SH",
+      "lookback": 20,
+      "return_max": -0.04,
+      "cooldown_sessions": 10
+    },
+    "breadth": {
+      "index_return_strictly_negative": true,
+      "min_market_cap_cny": 8000000000,
+      "stock_lookback": 5,
+      "stock_loss_min": 0.08,
+      "fraction_min": 0.25,
+      "cooldown_sessions": 10
+    },
+    "same_day_merge": true,
+    "candidate_fall20_fraction": 0.1,
+    "exclude_strongest_fall5_decile": true,
+    "selection_count": 20,
+    "position_cap_weak": 0.6,
+    "position_cap_other": 0.85,
+    "weak_market_prior_close_ma120_distance_max": -0.07,
+    "buy_limit_buffer": 0.05,
+    "sell_terms": {
+      "even_slot_close": 8,
+      "odd_slot_queue_close": 10
+    },
+    "buy_delay_sessions": 1,
+    "redistribution": 0.5,
+    "whole_lot_reserve_reuse": 0.5,
+    "pending_sale_release": 0.5,
+    "initial_cash_cny": 1000000,
+    "idle_cash_return": 0,
+    "leverage": false,
+    "family": "reversal",
+    "variant": "sleeve_pricevol"
+  },
+  "selection_description": "深跌缩量，模型前10只与因子前20%中模型靠前的另外10只交错排席。",
+  "forward_model": {
+    "type": "ridge",
+    "alpha": 1,
+    "training_days": 83,
+    "training_rows": 28139,
+    "latest_label_maturity": "2025-12-05",
+    "features": [
+      "fall20_rank",
+      "scaled_rank",
+      "adjusted_rank",
+      "fall5_rank",
+      "contraction_rank",
+      "prior_vol_rank",
+      "distance_high200_rank"
+    ],
+    "coefficients": [
+      0.008226470046682607,
+      -0.005917510076451288,
+      -0.004369699247566176,
+      0.0028722732658774757,
+      0.005833730945982686,
+      0.009292044447637584,
+      -0.011536142217021992
+    ],
+    "intercept": 3.9399564939311936e-19,
+    "last_historical_selection_reproduced": "2025-11-21"
+  },
+  "forward_evaluation": {
+    "minimum_rounds_first_review": 10,
+    "merge_gap_trading_sessions": 10
+  },
+  "runtime_hashes": {
+    "资料\\A股扩展_20261122\\ranking.py": "78921876f9cdeb6223330e9a0030ed74db35feb491f3e4e0bcfff2aa3cd4188e",
+    "资料\\A股扩展_20261122\\shadow.py": "2b2107fd62da7f56cd149780ce75995bf0f8eb72e072429bd236221b29924a5d",
+    "strategies\\simple_dual_trigger_v1\\forward.py": "f4778a5549be3e6218ab09b17043a1af2b47260c01b57ebe289b55f64989474c",
+    "strategies\\simple_dual_trigger_v1\\execution.py": "1f2068c6a898845f7d64e0b265e398bc605efd315cf765beed58837cdfc264aa",
+    "strategies\\simple_dual_trigger_v1\\market.py": "59853239d9f92d6e8c05d88a298bc34add535704f327a486431fb55bc43216e9",
+    "strategies\\simple_dual_trigger_v1\\tushare_market.py": "9297ae3c6ec2e29371054f07864bb708bbab23d468357be0fd039569ec884dc1",
+    "strategies\\simple_dual_trigger_v1\\inputs\\rules.py": "f55b6198cc034405d9c47bb78e2ae7a2a38bb4d4d16dd8ea95b6b0f7b6d3f0ed"
+  },
+  "evidence_sha256": {
+    "PROTOCOL.md": "9760e29d0ea3e34e48c2ca54cc95a9b0214b043d5637d4d1f724ed2c03ef096d",
+    "历史评审.csv": "2775f789d9d031db6b3bb4032f04db4f0f4f402bb2a0abd8caaf6edb3ffd4d5a",
+    "build_history.py": "f289a9e3898cfe8cf1700cebe0706809fc0e95184517326300c0bffd70aee223",
+    "review.py": "a25f897826650bf61f32a1841ac096d957fe0a59bf3c1057c14c1b369e744d93",
+    "历史账户.csv": "9ef9a90806164c73608da2e72764accba4b66a4d0a56de4714107f785d70006f",
+    "engine.py": "64cb15d21ee405be66db00edcb0887b48b0a94f30c2c8a92aacc42ea188b1c10"
+  }
+}

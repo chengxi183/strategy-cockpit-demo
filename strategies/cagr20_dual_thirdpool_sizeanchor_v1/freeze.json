@@ -1,0 +1,106 @@
+{
+  "strategy_version": "cagr20_dual_thirdpool_sizeanchor_v1",
+  "registered_on": "2026-11-22",
+  "research_only": true,
+  "production_authorized": false,
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "rules": {
+    "index": {
+      "code": "000906.SH",
+      "lookback": 20,
+      "return_max": -0.04,
+      "cooldown_sessions": 10
+    },
+    "breadth": {
+      "index_return_strictly_negative": true,
+      "min_market_cap_cny": 8000000000,
+      "stock_lookback": 5,
+      "stock_loss_min": 0.08,
+      "fraction_min": 0.25,
+      "cooldown_sessions": 10
+    },
+    "same_day_merge": true,
+    "candidate_fall20_fraction": 0.1,
+    "exclude_strongest_fall5_decile": true,
+    "selection_count": 20,
+    "position_cap_weak": 0.6,
+    "position_cap_other": 0.85,
+    "weak_market_prior_close_ma120_distance_max": -0.07,
+    "buy_limit_buffer": 0.05,
+    "sell_terms": {
+      "even_slot_close": 8,
+      "odd_slot_queue_close": 10
+    },
+    "buy_delay_sessions": 1,
+    "redistribution": 0.5,
+    "whole_lot_reserve_reuse": 0.5,
+    "pending_sale_release": 0.5,
+    "initial_cash_cny": 1000000,
+    "idle_cash_return": 0,
+    "leverage": false,
+    "family": "reversal",
+    "variant": "thirdpool_sizeanchor",
+    "gate": "dual"
+  },
+  "selection_description": "小市值长期折价，因子前三分之一池按原模型取股，取20席。第8日收盘及第10日到期分批退出。",
+  "forward_model": {
+    "type": "ridge",
+    "alpha": 1,
+    "training_days": 83,
+    "training_rows": 28139,
+    "latest_label_maturity": "2025-12-05",
+    "features": [
+      "fall20_rank",
+      "scaled_rank",
+      "adjusted_rank",
+      "fall5_rank",
+      "contraction_rank",
+      "prior_vol_rank",
+      "distance_high200_rank"
+    ],
+    "coefficients": [
+      0.008226470046682607,
+      -0.005917510076451288,
+      -0.004369699247566176,
+      0.0028722732658774757,
+      0.005833730945982686,
+      0.009292044447637584,
+      -0.011536142217021992
+    ],
+    "intercept": 3.9399564939311936e-19,
+    "last_historical_selection_reproduced": "2025-11-21"
+  },
+  "forward_evaluation": {
+    "minimum_rounds_first_review": 10,
+    "merge_gap_trading_sessions": 10
+  },
+  "runtime_hashes": {
+    "资料/A股20准入_20261122/shadow.py": "12f3a017c7b732fdb5ab2032d2f6d6fdb1b22308eb5ad86dbac875ce211ce82a",
+    "资料/A股20准入_20261122/ranking.py": "52a9c9e5c6308a96de424cc71a32c3e888b06a295ebd965b9d062747d61638dd",
+    "strategies/simple_dual_trigger_v1/forward.py": "f4778a5549be3e6218ab09b17043a1af2b47260c01b57ebe289b55f64989474c",
+    "strategies/simple_dual_trigger_v1/execution.py": "1f2068c6a898845f7d64e0b265e398bc605efd315cf765beed58837cdfc264aa",
+    "strategies/simple_dual_trigger_v1/market.py": "59853239d9f92d6e8c05d88a298bc34add535704f327a486431fb55bc43216e9",
+    "strategies/simple_dual_trigger_v1/tushare_market.py": "9297ae3c6ec2e29371054f07864bb708bbab23d468357be0fd039569ec884dc1",
+    "strategies/simple_dual_trigger_v1/refresh_market.py": "849a69c117a526a21113c949fa658df6a18bb1876e9a78135f275d02894d838b",
+    "strategies/simple_dual_trigger_v1/inputs/rules.py": "f55b6198cc034405d9c47bb78e2ae7a2a38bb4d4d16dd8ea95b6b0f7b6d3f0ed"
+  },
+  "evidence_sha256": {
+    "历史评审.csv": "24a5cf164275bfb4de72557286ba7df65d54e9d4f292bfc20c850f5c97c8409a",
+    "入选重合对照.csv": "b433e578057753c0977afb07beca0dae8e2372ab20d0e5e6af6f98713c6f8db4",
+    "反转窗口.csv": "b6c514d9d783bc23452ab0f41914ad69d8da5817d5d6da1f10e6317fbdf49663",
+    "build_history.py": "80ef5225c442a76b775bf4f579752ff26a29af32b09623450b2b7b488aa983db",
+    "ranking.py": "52a9c9e5c6308a96de424cc71a32c3e888b06a295ebd965b9d062747d61638dd",
+    "review.py": "9e4771c224333f69b66e074da156f2ffb14abe7f32a99a9f9bb85fa75aa357fc",
+    "反转/accounts.csv": "31b18922ae4cb8b13bd082a9fc0d8e57834cbd164ec918405e794a8583b9feea",
+    "反转/orders.parquet": "064bb3fe9232b55d84168dba5791b21e11e55a1c962c7e9e7c33b3bb0147d040",
+    "反转/daily.parquet": "0537957b0fa1bcd6628e7435845eedcb9387f9f82af483ec5a6f7fdff82994a6",
+    "PROTOCOL.md": "e3580a57d7332be5408dc776fef7fb2ce95a052d27bcbebf821e157eacd2676f",
+    "第三轮预登记.md": "d3de7608df5adb0e19ae31023b2557414d9a60f4c8ded6756a4db52b1bbc9d30",
+    "第二轮预登记.md": "d89b1f0fcd410665e7d8cc32f038bdef0b52a14ae8141417e21654bbb18f1bce",
+    "历史账户.csv": "b71d2fb36d50ce080fc4c65bb5a892c5e362d59354274f52889c6eb326fd63c7"
+  }
+}

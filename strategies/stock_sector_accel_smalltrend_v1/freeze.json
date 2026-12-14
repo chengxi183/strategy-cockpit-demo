@@ -1,0 +1,147 @@
+{
+  "strategy_version": "stock_sector_accel_smalltrend_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 2631745.7170239696,
+      "nav": 6836808.784293421,
+      "positions": {
+        "SH600768": {
+          "units": 546236.242158638,
+          "pending": false,
+          "cost": 838504.2838224792,
+          "entry": "2025-12-30",
+          "last_close": 1.5941815376281738
+        },
+        "BJ920642": {
+          "units": 815867.3746905976,
+          "pending": false,
+          "cost": 1064711.0380256653,
+          "entry": "2025-12-30",
+          "last_close": 1.2288458347320557
+        },
+        "SZ301037": {
+          "units": 334097.5899460728,
+          "pending": false,
+          "cost": 505700.2527429199,
+          "entry": "2025-12-30",
+          "last_close": 1.4999210834503174
+        },
+        "SZ002828": {
+          "units": 654618.9870442727,
+          "pending": false,
+          "cost": 1063366.0202293396,
+          "entry": "2025-12-30",
+          "last_close": 1.5844602584838867
+        },
+        "SZ000637": {
+          "units": 1314238.9277535353,
+          "pending": false,
+          "cost": 806909.9908687591,
+          "entry": "2025-12-30",
+          "last_close": 0.603657603263855
+        }
+      }
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 2599004.3086089278,
+      "nav": 6848254.376052061,
+      "positions": {
+        "SH600768": {
+          "units": 551505.4020508435,
+          "pending": false,
+          "cost": 846592.7495828248,
+          "entry": "2025-12-30",
+          "last_close": 1.5941815376281738
+        },
+        "BJ920642": {
+          "units": 825465.8143928399,
+          "pending": false,
+          "cost": 1077237.050237732,
+          "entry": "2025-12-30",
+          "last_close": 1.2288458347320557
+        },
+        "SZ301037": {
+          "units": 336977.74158353894,
+          "pending": false,
+          "cost": 510059.73768035887,
+          "entry": "2025-12-30",
+          "last_close": 1.4999210834503174
+        },
+        "SZ002828": {
+          "units": 662692.3969564324,
+          "pending": false,
+          "cost": 1076480.5035209656,
+          "entry": "2025-12-30",
+          "last_close": 1.5844602584838867
+        },
+        "SZ000637": {
+          "units": 1325636.1217069535,
+          "pending": false,
+          "cost": 813907.5842855072,
+          "entry": "2025-12-30",
+          "last_close": 0.603657603263855
+        }
+      }
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "factor": "industry_lead_rotation",
+    "window": 65,
+    "pool": "micro",
+    "weight": 0.35,
+    "style": "positive",
+    "gate": "proxy140",
+    "step": 12,
+    "seats": 6,
+    "cap": 0.94,
+    "phase": 0,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [],
+    "execution": "选择市值 4–50 亿元且20日平均成交额至少 1000 万元的合格 A 股。每 12 个交易日收盘更新，最多 6 席，目标仓位 94%。以前一日可选且20日平均成交额至少1000万元、市值至多80亿元的股票计算当日等权代理收益。代理在自身140日均线上方时可开新仓。旧仓按同一时钟退出，卖出受阻则续挂。次日开盘以除权参考前收上浮5%或4%为买入保护，整百股，单票上限2% ADV20。双向佣金万3且每单最低5元，单边滑点万5，卖出按当时印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股趋势机制_20261204/预登记.md": "d5d6a25365cf6db3721a0b71b5da45239860f50476e9bb8c2be00e199463ceeb",
+    "开发中策略/A股个股趋势机制_20261204/持仓补充预登记.md": "3166ab8f0ab09118bf7be30563f742506ba26f6c8d540cf8a9cdcc440c99fb0e",
+    "开发中策略/A股个股趋势机制_20261204/趋势排序预登记.md": "e5c46685b6869e77bf060a6b4467934b056a12e77ccf0f4726e94edee91b0194",
+    "开发中策略/A股个股趋势机制_20261204/scan.py": "c5ba601624176bfacf99c0c48a78eca8bc68e2d0b8a8976e7fbd5d80cb4f0c28",
+    "开发中策略/A股个股趋势机制_20261204/holding.py": "efdc17c4136190b014f9a5d0d9425766b8c86bb3cbf6517e104b84739da56b1b",
+    "开发中策略/A股个股趋势机制_20261204/confirmation.py": "5c9e3ffdc337699366de5f2abb1f39551047ea7a6706449ebfae5addf82431e8",
+    "开发中策略/A股个股趋势机制_20261204/trend_rules.py": "79c188dbff3d5aed33d29560c01fd2388702bd0f7d36378b5faeb0aee56cad74",
+    "开发中策略/A股个股趋势机制_20261204/verify_trends.py": "bdad09fee4b1de5ad8b5bf44f287b1d72c83cee83604234a8d8f559efe5de45d",
+    "开发中策略/A股个股趋势机制_20261204/冻结复核.csv": "e77a6ac4d7e93297ba647c1c6d0673be42f89f1f016d9cc9e631c8e29f93f47d",
+    "开发中策略/A股个股趋势机制_20261204/冻结数据审计.json": "08cdd97cc61a4e3c0dd8d5d3f5ee14b96d1da828b36183a8fe404dddeda28c9b",
+    "开发中策略/A股个股趋势机制_20261204/同批历史相关.csv": "3d8f05f28e367a4d32c70bfb16645cd566dd22cc128126dba858b3c8ac53152a",
+    "开发中策略/A股个股趋势机制_20261204/共同信号选股.csv": "2b12f655a52cc46eac63bec35d2dbb3923fa556c76fe9f623d282d2e384df45a",
+    "开发中策略/A股个股趋势机制_20261204/confirm_sector_qualified.csv": "7110a4a826647e1a7a7dcbaa6c853e69e60105b5d7157f2290f9953bab250b74",
+    "策略研究流水线_本地版/stock_trend_mechanisms_forward.py": "8156e75824b1799bac08278df6216a205fd3fa324479904f41fafe6826977b12",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/strategies/stock_sector_accel_smalltrend_v1/历史账户.csv": "d4009c1f40f430c69e28ef53ccfde9b98f849e1224c231606f84f22429343c32",
+    "策略研究流水线_本地版/strategies/stock_sector_accel_smalltrend_v1/历史净值.csv": "9a262aab5ff742e11f9cd84a5a1d96cacff2dbdc2557c837677aa97b79febb08",
+    "策略研究流水线_本地版/strategies/stock_sector_accel_smalltrend_v1/历史逐笔.csv": "434deb209b5c2708a9bff36a9a761812a53eb2e8f6f6c89ba7289263dea8b7c1",
+    "策略研究流水线_本地版/strategies/stock_sector_accel_smalltrend_v1/historical_state.json": "d297957e94f193d2c064d626884802948ff89a8485fe4d52f7674951fdce412d",
+    "策略研究流水线_本地版/strategies/stock_sector_accel_smalltrend_v1/profile.json": "3f4d28030fb1a92a2a4a5888911cb27c5b91df96daf6a3e1d45f09ce9be683a3",
+    "策略研究流水线_本地版/strategies/stock_sector_accel_smalltrend_v1/历史评审.md": "6ac18daf6bae63757419eac9608e723fe79066d25b0d6bbf72f2dd1737dc8122"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

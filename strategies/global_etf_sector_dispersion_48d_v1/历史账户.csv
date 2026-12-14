@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_sector_dispersion_48d_v1,5,full,base,0.20188042700711972,0.19391624777046768,-0.17028137878083216
+
+global_etf_sector_dispersion_48d_v1,4,full,base,0.20376499885018662,0.19572059493453176,-0.17184968709166726
+

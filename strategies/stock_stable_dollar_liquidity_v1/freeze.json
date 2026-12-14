@@ -1,0 +1,61 @@
+{
+  "strategy_version": "stock_stable_dollar_liquidity_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 5823958.994740651,
+      "nav": 5823958.994740651,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 5857155.205346093,
+      "nav": 5857155.205346093,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "forward_evaluation": "frozen_replay",
+  "rules": {
+    "factor": "stable_dollar_liquidity",
+    "window": 35,
+    "step": 8,
+    "seats": 9,
+    "cap": 0.9,
+    "phase": -1,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "历史账户采用次日开盘、前收上浮5%/4%、100股整手、2% ADV20容量及现行股票费用。"
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/strategies/stock_stable_dollar_liquidity_v1/历史账户.csv": "f8771f9539b5623bc0abc17651a85e429168e1fcd6d993fc0022dd162b02a77e",
+    "策略研究流水线_本地版/strategies/stock_stable_dollar_liquidity_v1/历史净值.csv": "58f46b9e16dc7fe5247f3151b65935fd2f6c655ef43796a05b1251e9b3afdc09",
+    "开发中策略/A股个股收益来源扩展_20261202/trading_accounts.csv": "80a2284cdb340fb0c32b9238c4766e1a2957949546ecf70a26c41b3585a05485",
+    "开发中策略/A股个股收益来源扩展_20261202/trading_qualified.csv": "8fcd1a0346053c9762d758d8cb83f935f0e1c7437df002bad1fa01c3328b1912",
+    "策略研究流水线_本地版/strategies/stock_stable_dollar_liquidity_v1/历史评审.md": "a63052276ef89582bd4f08e2a36ba5f9cae41216889a08068b77e72cdac9dcc4",
+    "策略研究流水线_本地版/strategies/stock_stable_dollar_liquidity_v1/profile.json": "3384e66cd01eb0cce0bf8ea220e99e5cb8663dcfae8f78a1450f0af4b7e4bb1a",
+    "策略研究流水线_本地版/strategies/stock_stable_dollar_liquidity_v1/期末账户复核.json": "823a3ad770bdf7493cb0c2ebc5be0e2400f86d824be076fb928085bf99733687"
+  },
+  "historical_end_states_verified": true,
+  "year_end_plan": [],
+  "admission_withdrawal": "统一股票池后的修正规则见 stock_stable_dollar_liquidity_v2，原登记归档。"
+}

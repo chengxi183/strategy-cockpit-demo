@@ -1,0 +1,99 @@
+{
+  "strategy_version": "us_homebuilders_domestic_rotation_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 474541.84818595275,
+      "units": 3458965.9198465697,
+      "holding": 2,
+      "nav": 9177978.10306673
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 397875.60171105154,
+      "units": 3557578.113027897,
+      "holding": 2,
+      "nav": 9349439.463858264
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "us_homebuilders_domestic_rotation_v1",
+    "assets": [
+      "510050.SH",
+      "510300.SH",
+      "510500.SH",
+      "159915.SZ",
+      "510880.SH",
+      "159901.SZ",
+      "159949.SZ",
+      "518880.SH",
+      "512100.SH"
+    ],
+    "us_symbols": [
+      "xhb",
+      "xlu",
+      "ief"
+    ],
+    "index_symbols": [],
+    "method": "quality",
+    "signal_kind": "global_structures",
+    "initial_cash_cny": 1000000.0,
+    "description": "美国住宅建造ETF XHB 的50日收益强于公用事业ETF XLU，且美债ETF IEF 的16日对数收益高于−2%时，按16日正动量选择境内宽基ETF。",
+    "execution": "每 7 个A股交易日复查，以2016-12-30为周期锚，缺合格权益时持黄金ETF。收盘确定目标，下一交易日开盘模拟成交。成交额门槛为20日平均2,000万元，100份整手，双向佣金万0.5且每单最低5元，单边万5滑点，单日2% ADV20容量，买入采用前收上浮5%或4%限价。现金收益为零，初始账户100万元。",
+    "signal_parameters": {
+      "risk": [
+        "510050.SH",
+        "510300.SH",
+        "510500.SH",
+        "159915.SZ",
+        "510880.SH",
+        "159901.SZ",
+        "159949.SZ",
+        "512100.SH"
+      ],
+      "defense": [
+        "518880.SH"
+      ],
+      "model": "homebuilder_lead",
+      "window": 50,
+      "clock": 7,
+      "offset": 0,
+      "active_defense": false
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股主动迭代_20261207/ETF路径冻结选择.md": "8243cc7dc1507ffb0a175b33866b7ec94d251a875060cdafa82c32c9cede29e4",
+    "开发中策略/A股主动迭代_20261207/ETF路径与风格预登记.md": "5eadbf6bd16e5c473505f05df98c868f7549402cab6e75fc656533db2175952f",
+    "开发中策略/A股主动迭代_20261207/etf_path_search.py": "b5df9a4b87b17f1db0d60271b9970a0272853c169773f8038c1416b09b515448",
+    "开发中策略/A股主动迭代_20261207/etf_validation.py": "2f1cd973b66ded0f81511a7b5fba301a5499062eaf58ef0534a141d282a19a5a",
+    "策略研究流水线_本地版/etf_paths.py": "7da92e1f7ad1d8237cc1919480c28438d43797f2629a0532b8c93760b241df06",
+    "策略研究流水线_本地版/etf_diversification.py": "f76d9189eb64e267d32094f9d8134f1c9ec7c19579a42827d824d545aa908119",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/A股主动迭代_20261207/ETF跨市场及截面冻结选择.md": "0523a2ae3c0c59b4bf3b9ac0c9a59809ab3e20267dbd322c39bec4700af1f1f8",
+    "策略研究流水线_本地版/etf_global_structures.py": "3d8a870692de11cbb8d334d938969c65a08542130595d01fa82f3307827bc169",
+    "开发中策略/A股主动迭代_20261207/ETF跨市场结构预登记.md": "bf7596fb6737f2e669ed8128787952b2a9dc543da5c5f7903529914572363b1e",
+    "开发中策略/A股主动迭代_20261207/etf_global_search.py": "4b339538deb3b63894d4da6d775e1b45d04ea1b8c0b271ae02bce5a6a272b7a0",
+    "策略研究流水线_本地版/strategies/us_homebuilders_domestic_rotation_v1/历史近邻.csv": "6817d06068f790e64a47ca6f1762404b90e05f224521af7ef86f17438cba5fd1",
+    "策略研究流水线_本地版/strategies/us_homebuilders_domestic_rotation_v1/历史账户.csv": "e613b6ab21fff37124a5adf01e7e43bc98d281c33d1bf7f6e037b37b313e9b51",
+    "策略研究流水线_本地版/strategies/us_homebuilders_domestic_rotation_v1/历史净值.csv": "fdcae912130707abca9991db7230b74eefd88010d88a5747026fd611050c3cdb",
+    "策略研究流水线_本地版/strategies/us_homebuilders_domestic_rotation_v1/历史逐笔.csv": "34dd5eed2d46bc6c2675d11af07973436aefa2e0fda60665c9aaadc6c95eb2cb",
+    "策略研究流水线_本地版/strategies/us_homebuilders_domestic_rotation_v1/historical_state.json": "24cc0a936a178dedda6074f6967aa74350479ce625a7b849d5fa70ddc99c9d68",
+    "策略研究流水线_本地版/strategies/us_homebuilders_domestic_rotation_v1/profile.json": "0fd8be1af5580422b3af0d6d99a0c1f35e34789444b603836242cc621d50548c",
+    "策略研究流水线_本地版/strategies/us_homebuilders_domestic_rotation_v1/历史评审.md": "76e7fc96f6d247238e439414efef18c01c989565f940c691cb980c03991cb3e5"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

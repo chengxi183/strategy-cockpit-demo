@@ -1,0 +1,177 @@
+{
+  "strategy_version": "cta_carry_sector_liquidation_v1",
+  "registered_on": "2026-12-12",
+  "historical_sample": [
+    "2017-01-03",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "forward_evaluation": {
+    "observation_start": "2026-12-12",
+    "observation_anchor": "2026-12-11",
+    "status_at_freeze": "AWAITING_DATA",
+    "history_cutoff": "2025-12-31"
+  },
+  "data_update_contract": {
+    "coverage_rule": "每天覆盖期货日历及全部商品代码。目标、事件及残留值必填，空合约仅用于不交易。",
+    "policy_version": "cockpit_qlib_daily_v1",
+    "snapshot_mode": "explicit_immutable_snapshot",
+    "point_in_time_rule": "使用统一发布的不可变Qlib快照，信号截止当日收盘，次一开盘执行。",
+    "required_tables": [
+      {
+        "minimum_non_null_ratio": {
+          "high": 0.45,
+          "low": 0.45,
+          "oi": 0.45,
+          "close": 0.45,
+          "settle": 0.45,
+          "amount": 0.45,
+          "open": 0.45,
+          "ts_code": 1,
+          "trade_date": 1,
+          "pre_close": 0.45,
+          "volume": 0.45
+        },
+        "pattern": "market/observation/futures/*.parquet",
+        "freshness_rule": "Cover signal, rolling warm-up, execution and settlement through the latest futures session.",
+        "columns": [
+          "ts_code",
+          "trade_date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "settle",
+          "pre_close",
+          "volume",
+          "amount",
+          "oi"
+        ]
+      },
+      {
+        "minimum_non_null_ratio": {
+          "listing": 1,
+          "group": 1,
+          "ts_code": 1,
+          "expiry": 1,
+          "contract_order": 1,
+          "product": 1,
+          "group_id": 1,
+          "exchange": 1
+        },
+        "pattern": "market/observation/futures_contracts.parquet",
+        "freshness_rule": "Unique point-in-time contract master with product, group, listing, expiry and exchange.",
+        "columns": [
+          "ts_code",
+          "product",
+          "group",
+          "group_id",
+          "contract_order",
+          "listing",
+          "expiry",
+          "exchange"
+        ]
+      },
+      {
+        "minimum_non_null_ratio": {
+          "date": 1
+        },
+        "pattern": "market/observation/futures_calendar.parquet",
+        "freshness_rule": "Sorted unique calendar covers the published snapshot end.",
+        "columns": [
+          "date"
+        ]
+      },
+      {
+        "pattern": "market/observation/cta/cta_carry_sector_liquidation_v1.parquet",
+        "columns": [
+          "date",
+          "product",
+          "target",
+          "contract",
+          "rebalance",
+          "exit_event",
+          "exit_residual"
+        ],
+        "minimum_non_null_ratio": 1,
+        "freshness_rule": "与期货日历及商品主档逐日逐品种覆盖，前向入口逐项校验。"
+      }
+    ],
+    "derived_factors": [
+      {
+        "name": "cta_carry_sector_liquidation_v1_target",
+        "formula": "在期限结构、偏度与黄金单一净头寸账户中保留原期限结构失效减仓。月内至少经过四个交易日后，若同板块其他品种的10日累计收益逆持仓方向超过按本品种波动率换算的0.75σ，且该板块至少65%可计算品种的近10日持仓量变化为负，首次触发时将目标缩至35%，下个可成交开盘执行。已有期限结构失效触发时，以剩余目标为基数。月末重建目标。",
+        "version": "cta_carry_sector_liquidation_v1",
+        "inputs": [
+          "market/observation/futures/*.parquet: settle, open, oi, volume, amount",
+          "market/observation/futures_contracts.parquet: product, group, listing, expiry",
+          "market/observation/futures_calendar.parquet: date"
+        ],
+        "update_frequency": "daily"
+      }
+    ],
+    "update_script": "cta_side_risk_forward.py",
+    "frequency": "daily",
+    "provider": "shared_cockpit_qlib_snapshot",
+    "missing_data_rule": "行情、持仓结算、共享信号或日期覆盖校验失败时停止更新。"
+  },
+  "rules": {
+    "strategy_variant": "sector_panic_c0.65_z0.75_r0.35",
+    "frozen_rule": "在期限结构、偏度与黄金单一净头寸账户中保留原期限结构失效减仓。月内至少经过四个交易日后，若同板块其他品种的10日累计收益逆持仓方向超过按本品种波动率换算的0.75σ，且该板块至少65%可计算品种的近10日持仓量变化为负，首次触发时将目标缩至35%，下个可成交开盘执行。已有期限结构失效触发时，以剩余目标为基数。月末重建目标。",
+    "execution": "收盘形成，下一实际合约开盘执行，结算价盯市，单边成本7.5bp，现金收益为零。"
+  },
+  "files_sha256": {
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_concentration_controls_20261212.py": "b916508152523ce7cacdde0e595ae31ff8f481e35517be5369dd0510cef27e54",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_reference_expansion.py": "17a1c7f1393d66af83706c209d5650f654ae9d90091d6af59544eb622c0bedf6",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_reference_followup.py": "8e6c3eb601876a9e59819604a48bcab5158cb5ffbc644f7ee3a08188d5534731",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_curve_flow_exit_20261212.py": "626f3c8bcf02371f097389d92c09a7335892c956793ed4ca0b6f6d93b8795028",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_product_selection_mechanisms_20261211.py": "b6facf20188d3a5bc1beaeff676bc771698b88233f3425e2915ed8547cbd9f2e",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\shared_cta_controls.py": "367867b7a9f1924a38c7919c5a824ef4fdac6fddeb790229ef70f91832abd591",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\shared_cta_screen.py": "b1996eac7663df98b73961fa1942b7f286671db1666f462ef9141954e804e8fb",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212.py": "40c0dea0f4d6cfa1b2a9e87ae360550590538731b09ab4a66c56c43afe22b70f",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_risk_contribution_20261212.py": "85b9b8bfec0d3da8b28c445bb10f82dbee0c996380433fe0219b78f794ff9b68",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA合约信号换月研究_20261012\\data3.py": "a359caf97492ae73e67e4fd722a0ed61070c6a3659ef5ce311d5cbf9698e1ee0",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA曲线组合量价研究_20261012\\data4.py": "4e083b376e4990bc9260f315893f88a29abdba55935c1196ee5d97f6bfe8d90a",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA期限结构风险预算研究_20261012\\features.py": "bd3d9ef8ccb10f2f594030863439a70a1d6aa40862c88822dbb62fbbe928a649",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA环境品种门禁研究_20261012\\data5.py": "50a9fe73c7fca2d15683ec07a5e9096d3bb3e59a8bb59c431d5df3fefc820273",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\account_risk_engine.py": "ea31845f1c651d0215ff9a546cc714607e45bb86073209914392648ef1064722",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\repaired_curve_study.py": "8e919b62c2f564234152adb008a5cec95ffa79dff5fd5cd8800cf90c0a1c7cd0",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_exit_research_20261209\\product_exit_engine.py": "66024da561bf4ce12c4414d15394cc1b02903bc794a35426753b81f836f38c46",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_exposure_matched_20261212.py": "54b50181e429d2ab964e086d970c5e14a474d1e049f625392647bfe86ddb0fa4",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\skew_cluster_20261015.py": "0bc9a56fd46e05941749911b07ccbf99da4107a7029aa87b6f5ac3bdca86327e",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\strategy_cluster.py": "9e8e2305fcfe009fad2a9d66a944198de907207abaa1d3ac11a9dd84b37ce13f",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\cta_side_risk_forward.py": "fae72de58f934e4625f54a0b36ecbe95e58672a81f7c64ebcd21d4014bee4221",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\observation_cta.py": "bb0b42e3fbff7aa5634bbeb8aeb14a15f2c2b7770c8264fc9f02bda98987ef59",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\forward_qlib.py": "151346cf34afae494d3710e8c9622d8fe7b7780ccbf3600025c8be7aca79331c",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\trend_forward.py": "bebb352e429753080f49d56b26e725a5de55b8fd09e54c0d277a85d43e77191e",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\protocol.json": "5d20f2e80b3cefdf16a1121c809ed896890e371803814702bdbb657809ea57d8",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\data_receipt.json": "2f4753f20e5b0a7f3c5f14432386345df59505462a3df3fd0eb081cbd3e8fbc2",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\paired_controls.csv": "ff8696cba0c065ba89fe655a1b11f43da8af199e9d5554cbb3da196d90380a89",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\metrics.csv": "a1c7370229249cf0ac0a55ce4e8dd5ba37b45beb36635c79a91971ccb748ba64",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\qualification.csv": "40f98c7b96588839d1482a963a3e9118e0a09af0d7ef1f67e47228373e0a3d32",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\base\\daily.csv": "0e0105b2c3165fb1489080396558ca87555c6818130b12c7773dc325179535d9",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\base\\audit.json": "0c37636de7f470c28135386d41dee0dd909dd2e7615babbdda02d76104149572",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\base\\fills.csv": "85bfc3fa867da6b573f18de0091e8a3e69c0ef449b06c322bd9b9ba95cdf47d5",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\base\\annual.csv": "22350cf5edffeb384342491b642d3d6631c77078f8957e8cc8ed8d4c2398adde",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\late\\daily.csv": "e03553f02646597dcee4ab97434d72f4f085a69422f4f58d775853eefe50d107",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\late\\audit.json": "1e184665982c9c259ac4c94609ad33fe383f890462188d61f8b534a8d64a4c5b",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\late\\fills.csv": "84001993de8b95a8bda9ea5b94534a9c426320a2434288ec3b03bec7911b0ba5",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\late\\annual.csv": "ae05dc52ff99898984d641020169c8d6f0a8d411d5c3fcfb6a9f870c55d309d3",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\flat_bar\\daily.csv": "cd061fd1633e7dfa96fbbb97976493eea21b0457aeb6fa9f466c631362a750a5",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\flat_bar\\audit.json": "11835795b18bb555b2a0e8153d42be337805008abcfc606a01e7605d0f2f1b4b",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\flat_bar\\fills.csv": "7060768e10a3931a5b9238e148efda2c3bb639499662a4864ca5afeac0ed5414",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_shared_qlib_20261210\\cta_stress_neighborhood_20261212\\development\\accounts\\sector_panic_c0.65_z0.75_r0.35\\flat_bar\\annual.csv": "0586ab913bac75b01e2bb41c4212431e96dc5002365bb77bf35429f8c1923a05",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\cta_exit_research_20261209\\cta_exit_study.py": "ac4f3f413bc8a1bd6a6882df5c8dae926e8fd6052db29e70ba362cee3b112851",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\private_cta_20261209\\cta_diversification_study.py": "c902619a8fc1cbda9b4beb5682d435a4ab6c5f04789e8028009950855c557a40",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\private_cta_20261209\\cta_private_manager_study.py": "8b6e425e42a2fc17bf46680df2b7a35ef2365a49acf593e35e922470bcd3f0bd",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\开发中策略\\CTA策略簇研究_20261013\\runs\\private_cta_20261209\\plot_results.py": "25ebc13bc398f4b2a3fa1119f6b3f0e6b047d0299bf063cd37b386530a71c758",
+    "D:\\BaiduSyncdisk\\codex\\股票投资\\策略研究流水线_本地版\\strategies\\cta_carry_sector_liquidation_v1\\研究记录.md": "39e138af2fa49c7b47462c2f3c318808ec4b416f34e437f1a6d12cafa3db5116"
+  },
+  "data_update_operational_checks": {
+    "initial_update_passed": true,
+    "idempotent_rerun_passed": true,
+    "provenance_passed": true
+  }
+}

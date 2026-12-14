@@ -1,0 +1,107 @@
+{
+  "strategy_version": "stock_trend_buyback_followthrough_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 6105105.917659321,
+      "nav": 6105105.917659321,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 6188527.16864096,
+      "nav": 6188527.16864096,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "name": "buyback_announcement_commitment",
+    "width": 65,
+    "pool": "micro",
+    "weight": "224",
+    "gate": "breadth",
+    "step": 20,
+    "seats": 9,
+    "cap": 0.92,
+    "rule": "buyback_announcement_commitment:65:0.015:micro:224:breadth:20:9:0.92",
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "open_months": [],
+    "phase": 0,
+    "gain": 0.015,
+    "nearby": 4,
+    "weight_near": 3,
+    "version": "stock_trend_buyback_followthrough_v1",
+    "label": "回购预案后价格延续",
+    "description": "只考虑公告已生效至少两日、较公告生效前收盘上涨至少1.5%且20日收益为正的股票。回购力度、公告后涨幅和市值分位按1:1:2排序。",
+    "note": "两档较纯回购力度与市值对照年化高约2个百分点，与已冻结回购预案策略的历史日收益相关为0.33。",
+    "cohort": "events",
+    "evidence_dir": "events",
+    "account_dir": "buyback",
+    "period": "20",
+    "correlation": 0.4837237791357526,
+    "dependencies": [
+      "开发中策略/A股顺势单策略_20261204/events/预登记.md",
+      "开发中策略/A股顺势单策略_20261204/events/trend_event_replay.py",
+      "开发中策略/A股顺势单策略_20261204/events/trend_event_rules.py",
+      "开发中策略/A股顺势单策略_20261204/events/verify_event_trends.py",
+      "开发中策略/A股顺势单策略_20261204/events/buyback_related.csv",
+      "开发中策略/A股顺势单策略_20261204/events/buyback/spec.json",
+      "开发中策略/A股顺势单策略_20261204/events/公告跟进预登记.md",
+      "开发中策略/A股顺势单策略_20261204/events/disclosure_audit.json",
+      "开发中策略/A股顺势单策略_20261204/events/scan_disclosure_trends.py",
+      "开发中策略/A股顺势单策略_20261204/events/disclosure_qualified.csv",
+      "开发中策略/A股个股事件与传导_20261204/events/event_replay_signals.py",
+      "开发中策略/A股个股事件与传导_20261204/events/collect_event_sources.py",
+      "开发中策略/A股个股事件与传导_20261204/events/cutoff_repurchase.parquet",
+      "开发中策略/A股事件催化续研_20261204/catalyst_events.py"
+    ],
+    "execution": "总市值 4–50 亿元，20日均成交额至少 1000 万元。每 20 个交易日复查，最多 9 席，目标仓位 92%。小盘股站上55日均线的占比超过38%，且该比例较10日前上升或高于50%时开仓。收盘确定计划，次日开盘撮合，旧仓到期退出，卖出受阻续挂。前收上浮5%或4%买入保护，整百股，单票2% ADV20。双向佣金万3且每笔最低5元、单边万5滑点、卖出按当期印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股顺势单策略_20261204/冻结名单.json": "85743dbac552dbe304c1bc7817493eb45400ccd6f02e99a4c914501699d7de9f",
+    "开发中策略/A股顺势单策略_20261204/register_trend.py": "9afe05fa622c3ff69b386836befbef5034a0d681838a1a6e534cee6a6611029d",
+    "策略研究流水线_本地版/stock_single_trend_forward.py": "01215b05cb03eac5746965591889ac30d94b024cd651795b68aa66411882f874",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股顺势单策略_20261204/events/预登记.md": "d4f75e8debf85b1b959de2356cbc4b6c430403ae98b3bb4cae1ccf03937bb774",
+    "开发中策略/A股顺势单策略_20261204/events/trend_event_replay.py": "3f2fcbebcf780ce0a94527662da4fb6bce268918f5a4a9cb3180e4e3b0e7aca5",
+    "开发中策略/A股顺势单策略_20261204/events/trend_event_rules.py": "82c14bc4ed2c4389ba4c4fc35c4c5d7b68e03e39879dfc84f3df1e4018dca852",
+    "开发中策略/A股顺势单策略_20261204/events/verify_event_trends.py": "811d5b461e76ae018289960bb4ff108a068b215a7af7a732fda3d010d18f1d28",
+    "开发中策略/A股顺势单策略_20261204/events/buyback_related.csv": "9bb3e1eab64e1e081a176549a1e46b705c0a214b73c89a42b7df62d7573c6a47",
+    "开发中策略/A股顺势单策略_20261204/events/buyback/spec.json": "34141d8b9ce6e4b9751d42de7857459886be8aeadba46eaf039e0dc904a4ddb1",
+    "开发中策略/A股顺势单策略_20261204/events/公告跟进预登记.md": "98ffd4ee79e58cb87696079dfd5bfebcbfee397c66a7eaf95b84d6f2969034e6",
+    "开发中策略/A股顺势单策略_20261204/events/disclosure_audit.json": "9fe8f91cb45f2038341c77cadb467bbf09ed58cc686f061f975a396e17629a5d",
+    "开发中策略/A股顺势单策略_20261204/events/scan_disclosure_trends.py": "71df1d78684e056a41e6c2d5f46aebfc7adf67282eedc313874a61323442d1e8",
+    "开发中策略/A股顺势单策略_20261204/events/disclosure_qualified.csv": "7e4cdc5f47a601c0474164b515ccd9653193d096639baa239a8124b09841cb49",
+    "开发中策略/A股个股事件与传导_20261204/events/event_replay_signals.py": "4991f9b20c7506282a333deeb785688eee8d982c378a011cec446ee5ef9587b7",
+    "开发中策略/A股个股事件与传导_20261204/events/collect_event_sources.py": "958fda97d8f4fe97aba2ae32d703ea7314741ef8848a081c141846c44c1423df",
+    "开发中策略/A股个股事件与传导_20261204/events/cutoff_repurchase.parquet": "041d3efc2175cb1673ebcc6236b097fc8fefcc8b7ebc4ef1cf76b248c6cb16e4",
+    "开发中策略/A股事件催化续研_20261204/catalyst_events.py": "d2cf31cfe804557a966f40dee9f66e2ce7d2341a3dbd735f4b387296c9077a37",
+    "策略研究流水线_本地版/strategies/stock_trend_buyback_followthrough_v1/历史账户.csv": "2dbe525066d622851f4aa4366ecba45c0364f86a87d88ca0c2d83b8999ae80da",
+    "策略研究流水线_本地版/strategies/stock_trend_buyback_followthrough_v1/历史净值.csv": "6ed4169cc1fe61473a3ab01da94bdd46b2d42fc901842b4a6ce1f1149df57df0",
+    "策略研究流水线_本地版/strategies/stock_trend_buyback_followthrough_v1/历史逐笔.csv": "0a94778878a25764b378779c092fe2f7aec126b59bd1cd7b8769a664090ae924",
+    "策略研究流水线_本地版/strategies/stock_trend_buyback_followthrough_v1/historical_state.json": "fc337d190a94da64f8d852b59ec85612b99012a1a2755c95399c68f181c9539e",
+    "策略研究流水线_本地版/strategies/stock_trend_buyback_followthrough_v1/profile.json": "e5f3a752a30d9541321241b1a5ae9d176d3822c881376f77192bc7b3a5677de3",
+    "策略研究流水线_本地版/strategies/stock_trend_buyback_followthrough_v1/历史评审.md": "9288edb56cf4b2ea04ea2e2d91b8a8640fc2b3329930589d1a65bcb36d48c446"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T23:53:02+08:00"
+}

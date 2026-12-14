@@ -1,0 +1,83 @@
+{
+  "strategy_version": "trend_growth_gold_reversal_v1",
+  "registered_on": "2026-11-27",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "span": 140,
+    "stride": 5,
+    "reversal_weight": 0.6,
+    "assets": [
+      "513100.SH",
+      "159915.SZ",
+      "518880.SH"
+    ],
+    "initial_cash_cny": 1000000,
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "adv_order_max": 0.02,
+    "stock_open_cap": 0.85,
+    "trend_adv_min_cny": 20000000,
+    "risk_window": 40,
+    "min_risk": 0.002,
+    "sell_terms": [
+      8,
+      10
+    ],
+    "etf_retry_days": 1,
+    "etf_cost": {
+      "commission": 5e-05,
+      "minimum": 5,
+      "slippage": 0.0005
+    },
+    "stock_cost": {
+      "commission": 0.0003,
+      "minimum": 5,
+      "slippage": 0.0005,
+      "sell_stamp_before_20230828": 0.001,
+      "sell_stamp_from_20230828": 0.0005
+    }
+  },
+  "historical_data_sha256": "ae961e2626d570e345dc199f31618f35c1f96e2d6e603219dcbeaade6fcfdfa3",
+  "engine_module": "forward_adapter",
+  "engine_path": "开发中策略/趋势策略续研_20261127/趋势与反转",
+  "files_sha256": {
+    "开发中策略/趋势策略续研_20261127/趋势与反转/research.py": "96d198db519c8a9fce3601bea09e0a0d9bf37c907a8a217ab78fab61af8b576e",
+    "开发中策略/趋势策略续研_20261127/趋势与反转/review.py": "bda0d07b24ae9d11d08242eb57ec508f72ea57cbb6beb09890318e109e5a7e81",
+    "开发中策略/趋势策略续研_20261127/趋势与反转/robust.py": "6b8bb9ca3eea60637d2d0ae2add1c3081630bc2d853caec682492e7a7374c69a",
+    "开发中策略/趋势策略续研_20261127/趋势与反转/execution_review.py": "b9feb649d4437d7fbc64448212768e8ac619daeaf5a36522fbdb275803328b7f",
+    "开发中策略/趋势策略续研_20261127/趋势与反转/candidate_bundle.py": "5953ed9600bda600e28632b1ffb2f0c80d5d1380e7fba5fefdfc2a4238f5fe98",
+    "开发中策略/A股20准入研究_20261122/反转/orders.parquet": "064bb3fe9232b55d84168dba5791b21e11e55a1c962c7e9e7c33b3bb0147d040",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4",
+    "开发中策略/趋势策略研究_2017至2025/etf.py": "8ab107c7085d0f41e6becae3a9c88ba0daf3c1b3d0116e23b011cb5f3c361b3f",
+    "开发中策略/高股息与Alpha186研究_20261124/急跌容量撮合.py": "af6e8e517e9b29a009da9d1bb93668ef8f7db96e3d3a2216dd250172927b38a1",
+    "开发中策略/趋势策略续研_20261127/趋势与反转/forward_adapter.py": "02c93c92c1a45c646a7e6b9c397a8869d0a69eb6954379440abc13d171a0867e",
+    "开发中策略/趋势策略续研_20261127/趋势与反转/三策略复核清单.json": "72d9645824df89adcf85679d453d075c6d33d5d602676ebb45c2c3cd0fa8ab72",
+    "开发中策略/趋势策略续研_20261127/趋势与反转/三策略历史净值.csv.gz": "ac5e623fb053be1b3c3dcea9d0768dadd0c7ceda2fadda3863d1ec64f2418c23",
+    "开发中策略/趋势策略续研_20261127/趋势与反转/组合历史期末状态.json": "3b10479b28222e7d580c4cbfd24cf8673f6a379149831ceb6965a19def764f2d",
+    "策略研究流水线_本地版/strategies/cagr20_dual_combine_sizeanchor_v1/freeze.json": "891efc82a94318031973c8969c6688b1cf0f08de72bf3b6f1621268094cea03e",
+    "策略研究流水线_本地版/strategies/trend_growth_gold_reversal_v1/历史期末状态.json": "58d55f60649369b719163ad91345c5eda9c10284c88d1be017acb72b18cb932a",
+    "策略研究流水线_本地版/trend_forward.py": "bebb352e429753080f49d56b26e725a5de55b8fd09e54c0d277a85d43e77191e",
+    "策略研究流水线_本地版/strategies/trend_growth_gold_reversal_v1/历史账户.csv": "f438fd886f2406ea629a06f9cd01bc785ae50151e16781a67fc5a78fb776af91",
+    "策略研究流水线_本地版/strategies/trend_growth_gold_reversal_v1/profile.json": "23460cab0663a8b204eb262cce59b84f96230fa0a2883649db191708c3b89e85",
+    "策略研究流水线_本地版/资料/趋势续研_20261127/历史准入复核.md": "23c0b364b34d379d91d3c851bf227f0bc993687782fb7233bbc25cc970cc8b45",
+    "策略研究流水线_本地版/parent_plans.py": "045f8bcdba8d27da52bd3a3a85f366a45dd187d16099eba486bac51dde80dde8"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "first_forward_year": 2026,
+    "status_at_freeze": "AWAITING_DATA",
+    "shadow_initial_cash_cny": 1000000
+  },
+  "parent_version": "cagr20_dual_combine_sizeanchor_v1",
+  "parents": {
+    "cagr20_dual_combine_sizeanchor_v1": "891efc82a94318031973c8969c6688b1cf0f08de72bf3b6f1621268094cea03e"
+  }
+}

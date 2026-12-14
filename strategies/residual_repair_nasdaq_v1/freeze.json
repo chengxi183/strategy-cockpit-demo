@@ -1,0 +1,47 @@
+{
+  "strategy_version": "residual_repair_nasdaq_v1",
+  "registered_on": "2026-11-25",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "initial_cash": 2000000,
+    "sleeves": [
+      {
+        "name": "急跌修复",
+        "cash": 1200000,
+        "positions": []
+      },
+      {
+        "name": "境内纳指ETF 513100.SH",
+        "cash": 800000,
+        "positions": []
+      }
+    ],
+    "parent_event": "cagr20_dual_joint_residanchor_v1",
+    "satellite": "nasdaq",
+    "harvest": false,
+    "stock_collision_priority": "disjoint securities",
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "stock_adv_cap": 0.02,
+    "description": "初始60%投入残差跌幅与长期折价，两项分位均达到30%后按模型排序，取20席。第8日收盘及第10日到期分批退出。其余40%投入境内纳指ETF 513100.SH，两户独立资金，无跨账户再平衡。"
+  },
+  "forward_evaluation": {
+    "minimum_mature_rounds": 10,
+    "replay_cutoff": "2026-09-15"
+  },
+  "evidence_archive": "资料/组合资金互补第二批_20261125/冻结证据.zip",
+  "archive_sha256": "931841c835cc1f87b45399b66f1a642b98e25d72306c409404ca03658835f81e",
+  "account_sha256": "38fee6483fa91c237c2ef90afc93ab11b608b79ec39778cf3ba0797bbbe73462",
+  "profile_sha256": "e767760db9a8dfa3ffed9da7d31fa6d6516f8f3dffd012e0b5e84561562ec27a",
+  "parents": {
+    "cagr20_dual_joint_residanchor_v1": "2092e29d0147b976a32e9d765a21f4f069fff3fc722a07f1c20b980ad5c04bdb"
+  }
+}

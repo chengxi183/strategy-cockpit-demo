@@ -1,0 +1,103 @@
+{
+  "strategy_version": "stock_quarterly_free_cash_repair_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 9271738.358255766,
+      "nav": 9271738.358255766,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 8945582.660185503,
+      "nav": 8945582.660185503,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "name": "free_cash_repair",
+    "pool": "tiny",
+    "weights": [
+      2,
+      1,
+      1,
+      1
+    ],
+    "gate": "season",
+    "period": "9",
+    "seats": 6,
+    "cap": 0.92,
+    "phase": 0,
+    "version": "stock_quarterly_free_cash_repair_v1",
+    "rule": "free_cash_repair:tiny:2111:season:9:6:0.92:0",
+    "label": "投资消化与现金流改善",
+    "description": "经营及投资现金流之和占资产的改善、现金实现和现金流估值。",
+    "fields": [
+      "fin_report_age_days",
+      "fin_operating_cashflow_ttm",
+      "fin_investing_cashflow_ttm",
+      "fin_parent_net_profit_ttm",
+      "fin_total_assets"
+    ],
+    "market_cap_cny": [
+      600000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "cagr5": 0.2807440648225794,
+    "cagr4": 0.27565810455494666,
+    "mdd5": -0.20033389277627467,
+    "mdd4": -0.20198674200915334,
+    "nearby": 5,
+    "weight_near": 1,
+    "peer_count": 111,
+    "closest": "stock_multifactor_cash_risk_repair_v1",
+    "correlation": 0.7209880133392903,
+    "cohort": "quality",
+    "coverage": {
+      "fin_report_age_days": 1500,
+      "fin_operating_cashflow_ttm": 1500,
+      "fin_investing_cashflow_ttm": 1500,
+      "fin_parent_net_profit_ttm": 1500,
+      "fin_total_assets": 1500
+    },
+    "step": 9,
+    "execution": "总市值 6–50 亿元，20 日均成交额至少 1000 万元。在 2、3、5、7、8、10、11 月允许新开仓。以 2016 年末为锚每 9 个交易日复查。最多 6 席，目标仓位 92%。收盘确定计划，次日开盘成交。旧仓到期退出，卖出受阻续挂。前收上浮 5% 或 4% 买入保护、100 股整手、单票 2% ADV20。双向佣金万 3 且每笔最低 5 元、单边滑点万 5、历史印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股事件与传导_20261204/冻结名单.json": "b94eebbcbbc558000bae274bb8fc1df2bc8bda043110bbd681487a2d9bdc5702",
+    "开发中策略/A股个股事件与传导_20261204/register_batch.py": "8ac41f784b01f13ab53c7c2d335d4ed117c8e090889be3b3ab2ac53ce2cb081f",
+    "策略研究流水线_本地版/stock_event_transmission_forward.py": "403f1ed337c043eef5cec33ea70140308a555199481e9fdf4161f9fdab1fc1d5",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股个股事件与传导_20261204/quality/quality_rules.py": "a55ba2cda8cd05d28d6e464ebe1b6c084278d9f35ad23f1929a9c72e0ec5650b",
+    "开发中策略/A股个股事件与传导_20261204/quality/quality_study.py": "e5c0dc86f4efee4cd2cf3ab2d2f554e34a8d5c28c0c65d1c15e6625aa77a0904",
+    "开发中策略/A股个股事件与传导_20261204/quality/verify_quality.py": "4d3cde4fc0aecf4854cea8a6b9963692aa482e152e6733fb30c853fe2a07c4df",
+    "开发中策略/A股个股事件与传导_20261204/quality/freeze_data_audit.json": "471d0420d9eaea9de42fd69f748d51ec40618c097b0da02d48c0c789f5a544e9",
+    "开发中策略/A股个股事件与传导_20261204/quality/预登记.md": "b099d7179afaf6706f0b9bc5f88156f6fd53e343c77389902adecb0f8313b901",
+    "开发中策略/A股个股事件与传导_20261204/quality/free_cash_repair_qualified.csv": "dadcf6070d91016a5678b96732eaf5015f9e363ddadc49eb8f19cad372a6e695",
+    "策略研究流水线_本地版/collect_event_transmission.py": "ac10d15acca53795be72da4a5327e5b0fe7353ebaebf20fb99b99f5e4ceff06e",
+    "策略研究流水线_本地版/strategies/stock_quarterly_free_cash_repair_v1/历史账户.csv": "99c7212db56d0d15ea29334c60fed36edb74943b075b70d8e76b8a3aa373faf9",
+    "策略研究流水线_本地版/strategies/stock_quarterly_free_cash_repair_v1/历史净值.csv": "b543fba3037b51271210fedac0e319ba9c4d12f417487babdcecd7754ffde697",
+    "策略研究流水线_本地版/strategies/stock_quarterly_free_cash_repair_v1/历史逐笔.csv": "f311b1818675a7956064a8870d5476b7c04201bf0a66c1bfa8f0479d8ec17c74",
+    "策略研究流水线_本地版/strategies/stock_quarterly_free_cash_repair_v1/historical_state.json": "de90ad139f798fe1d780f74e4bc639399178df533e55059ec15cc4e694c2075c",
+    "策略研究流水线_本地版/strategies/stock_quarterly_free_cash_repair_v1/profile.json": "567cbf1565acfaf60e1179d418e2da98080cefdb7176bbea0873dd823765c7ca",
+    "策略研究流水线_本地版/strategies/stock_quarterly_free_cash_repair_v1/历史评审.md": "40c9b238acc8e76f4ff7147d98ddb129ea357a9f7da007f8707d53156f021a61"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T22:01:37+08:00"
+}

@@ -1,0 +1,79 @@
+{
+  "strategy_version": "treasury_duration_etf_rotation_v1",
+  "registered_on": "2026-11-30",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "assets": [
+      "513100.SH",
+      "518880.SH",
+      "511010.SH"
+    ],
+    "us_symbols": [
+      "tlt",
+      "shy"
+    ],
+    "method": "cross",
+    "signal_kind": "rates",
+    "signal_parameters": {
+      "anchor": "2016-12-30",
+      "clock": 20,
+      "window": 120,
+      "smoothing": 1,
+      "defense_window": 120,
+      "trade_symbols": [
+        "513100.SH",
+        "518880.SH",
+        "511010.SH"
+      ],
+      "us_symbols": [
+        "tlt",
+        "shy"
+      ],
+      "min_adv": 20000000
+    },
+    "initial_cash_cny": 1000000,
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "round_lot": 100,
+    "adv_order_max": 0.02,
+    "commission_rate_per_side": 5e-05,
+    "minimum_commission": 5,
+    "slippage_rate_per_side": 0.0005,
+    "cash_yield": 0,
+    "description": "TLT 相对 SHY 的 120 日收益差为正时选择纳指；否则在黄金与十年国债正动量标的中择强。无合格标的时持有现金。",
+    "clock": "每 20 个 A 股交易日收盘复查，以 2016-12-30 为相位起点。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "files_sha256": {
+    "开发中策略/ETF大类资产轮动_20261130/rates/model.py": "05e32aae7542f26204ef62ff2b6db4d49e7359a9425d545cb927e931ad663f27",
+    "开发中策略/ETF大类资产轮动_20261130/rates/历史复核.md": "720a938127b6aab6a40dd7cd1fbddc3e0a8891ad0118fb7748ddf327ea24378e",
+    "开发中策略/ETF大类资产轮动_20261130/rates/historical_nav.csv": "351bcbce36a9030ed0da769730b112685b9bec3b83ddf9231043bf2e4e97269e",
+    "开发中策略/ETF大类资产轮动_20261130/rates/historical_cases.csv": "99eba3f050184d8277ddf6cf008a94fb8a72595918d60072d03766893a8bc53b",
+    "开发中策略/ETF大类资产轮动_20261130/rates/historical_handoff.json": "3b5d687cc3ff33268e1329afcec634ba7c03c52ae79fab4a9a388eb19b5fe885",
+    "开发中策略/ETF大类资产轮动_20261130/rates/historical_fills.csv": "908d93d255e9f79a81f05f0d634397ece7134cd5a0304341378f01448e510522",
+    "开发中策略/ETF大类资产轮动_20261130/rates/evaluate.py": "55526558a374320c3f3966ffc2cbaa793685a7793216c4373935882b506e48c1",
+    "开发中策略/ETF大类资产轮动_20261130/rates_rotation_scan.py": "a4eb476e58403fd885b15cdc5d2347090048a13a95ba2aa802a1f0339d16aff5",
+    "策略研究流水线_本地版/资料/大类资产ETF单账户轮动_20261130/treasury_duration_etf_rotation_v1.md": "214ad7425c699b594eac3e8f0620dd5a6b33d8658069dd790420bbf87a8c9239",
+    "策略研究流水线_本地版/strategies/treasury_duration_etf_rotation_v1/profile.json": "2053619e0e445e570333a6f339c597be0b1868fc102af6a73a8691624d6d7066",
+    "策略研究流水线_本地版/strategies/treasury_duration_etf_rotation_v1/历史账户.csv": "9ed85e93a51e668845d897c0da692bd7b27785bf7029328fd9ef0b9ce772851b",
+    "策略研究流水线_本地版/strategies/treasury_duration_etf_rotation_v1/historical_state.json": "9ed651a6b05f8861d5a2d79dfc545a33c63d1723b5785fc2a9d4e3cc5ba5bae7",
+    "开发中策略/ETF大类资产轮动_20261130/cross_asset/bridge.py": "4d908f2e3b60ecfce9e7b1413d44f1988fa15d26c9774bd511549128d0508a3a",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/收益机制续研_20261129/ETF/research.py": "d00b716d0f5700d32ef9fb7ac508235fb53f0f2bbb677e8ce172b82b6267dce9"
+  }
+}

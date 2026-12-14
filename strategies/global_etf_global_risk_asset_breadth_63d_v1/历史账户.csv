@@ -1,0 +1,6 @@
+rule,limit,period,variant,cagr,cagr_calendar,mdd
+
+global_etf_global_risk_asset_breadth_63d_v1,5,full,base,0.25086126562202904,0.2407792670342297,-0.18451414867663984
+
+global_etf_global_risk_asset_breadth_63d_v1,4,full,base,0.2532501072435931,0.24306310277150134,-0.1860784797382069
+

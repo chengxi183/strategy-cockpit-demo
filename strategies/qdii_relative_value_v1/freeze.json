@@ -1,0 +1,52 @@
+{
+  "strategy_version": "qdii_relative_value_v1",
+  "registered_on": "2026-11-29",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "signal_family": "overseas_discount",
+    "window": 60,
+    "variant": "0.01_gold",
+    "clock": "month3",
+    "assets": [
+      "513100",
+      "513500",
+      "518880"
+    ],
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "initial_cash": 1000000
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "files_sha256": {
+    "策略研究流水线_本地版/资料/收益机制续研_20261129/qdii_relative_value_v1.md": "8e6c82f5435376fb8de5e34caf0e2203b30bc1357fe2a6acd5e4bacc5ae7f7c1",
+    "策略研究流水线_本地版/strategies/qdii_relative_value_v1/profile.json": "7c1d0db85c96f052c21526904f71aedd45e19da59233c01ea45dae56db529d21",
+    "策略研究流水线_本地版/strategies/qdii_relative_value_v1/历史账户.csv": "ad4a112424333cdc9bf167aaef1ea4035a023fb112a0775f2d2b36627c04d2eb",
+    "策略研究流水线_本地版/cross_market_forward.py": "0065f1fdc8dbc5ab9ddff4dde03b0e96284295d69ea66b24f1aab1b6b7d9e805",
+    "策略研究流水线_本地版/publish_cockpit_snapshot.py": "9618588bc6144714adbed697b6458dc8626bf302c17731706255b14c8621a769",
+    "开发中策略/收益机制续研_20261129/ETF/research.py": "d00b716d0f5700d32ef9fb7ac508235fb53f0f2bbb677e8ce172b82b6267dce9",
+    "开发中策略/收益机制续研_20261129/ETF/validate.py": "62575dba70403affafbcac742b460a480d86c6042161387709d5079934568f23",
+    "开发中策略/收益机制续研_20261129/ETF/bridge.py": "9f7b27de1d4732a5f2ae4404505c8ed21ba516fc74b20da728787ce3859fdbd1",
+    "开发中策略/收益机制续研_20261129/ETF/forward_inputs.py": "8b7d354d15edc5728f333713b65d0ad92ff2c9db3f4571907c808b6265ad27f5",
+    "开发中策略/收益机制续研_20261129/ETF/历史衔接.npz": "b225ccc6f0bbd2575944c58a619de30ba8135d5278012f99e232e72c1915e841",
+    "开发中策略/收益机制续研_20261129/ETF/历史期末状态.json": "a210a886e24503e79f40f52584f5b4cc6f72fadd76d99c78067bb693da1cf0cc",
+    "开发中策略/收益机制续研_20261129/ETF/USDCNH_FXCM_历史.parquet": "01a9f091c3dafa2b9db8e8e3c3e714c886fce2475a3f209bdb2303586e15175e",
+    "开发中策略/收益机制续研_20261129/ETF/复核账户.csv": "a5af7ad5c1e85d94891e3833cc5c9d28a5cdc055b2764538f4ed573a5b995165",
+    "开发中策略/收益机制续研_20261129/ETF/复核净值.npz": "c66541e3cddcc33d23fa6b8abb476984b26a945c49c814fa10bc82d3b8d32bac",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/收益机制续研_20261129/ETF/wind_us.py": "92773c45096dfc5e02552de60aa6ac8edef7d37813e396ad0a6900df6ba9803a"
+  }
+}

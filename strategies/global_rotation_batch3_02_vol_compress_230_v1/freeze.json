@@ -1,0 +1,75 @@
+{
+  "strategy_version": "global_rotation_batch3_02_vol_compress_230_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_source_digest": "c85e00cb5087a41c8618b8123faebec22733bb273bce294e38a2b5767b6df241",
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 378087.8527707858,
+      "units": 2240800.0,
+      "holding": 3,
+      "nav": 7517276.896388034
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "volatility_compression_momentum_230_5D",
+    "assets": [
+      "510300.SH",
+      "518880.SH",
+      "513100.SH",
+      "159915.SZ",
+      "511880.SH"
+    ],
+    "us_symbols": [],
+    "index_symbols": [],
+    "method": "batch3_price",
+    "signal_kind": "global_rotation_batch3",
+    "initial_cash_cny": 1000000.0,
+    "signal_parameters": {
+      "case": "volatility_compression_momentum/230/5D",
+      "family": "volatility_compression_momentum",
+      "window": 230,
+      "cadence": "5D"
+    },
+    "buy_limits": [
+      0.05,
+      0.04
+    ],
+    "round_lot": 100,
+    "adv_order_max": 0.02,
+    "minimum_signal_adv": 20000000,
+    "commission_rate_per_side": 5e-05,
+    "minimum_commission": 5,
+    "slippage_rate_per_side": 0.0005,
+    "cash_yield": 0,
+    "description": "要求长期现金超额动量为正且短期波动不高于长期波动，选择超额收益最强的资产。 信号窗口为 230 个交易日，每5D复查一次，单账户持有一只ETF或现金。",
+    "clock": "5D"
+  },
+  "forward_model": {
+    "type": "fixed",
+    "engine": "global_rotation_batch3_forward.py"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "forward_basis": "post_freeze_shadow",
+  "files_sha256": {
+    "策略研究流水线_本地版/global_rotation_batch3_forward.py": "f4e749dc512fc742071f0b47ebc10b2fc12f73f778773546b5aeed306cd22424",
+    "策略研究流水线_本地版/single_etf_rotation_forward.py": "2bc220e322f304b5f3fb50ed234b0ecf20e41d6215e6e7c8460c77c6bdfdd51a",
+    "策略研究流水线_本地版/strategies/global_rotation_batch3_rules.py": "33cc5d6affc0ef081f8f9b2bfbafb8556b456ed917a91a0eb7c3be9a93b4b728",
+    "策略研究流水线_本地版/strategies/global_rotation_batch2_rules.py": "f6fc17208e823ff695d8634f5d84bf73c8382fc70ddebb29c4f49ebd11f22401",
+    "开发中策略/全球轮动/第三批十策略现金轮动_20261207/锁定清单.json": "17ede117e216caa30992d69fa6d5e90d70366da10d28e03f148ba27832889784",
+    "开发中策略/全球轮动/第三批十策略现金轮动_20261207/最终十策略_2026表现筛选.csv": "0406b2ca1bbabe005a9175960aa13020c1917d9526e749a43a94fb9241304902",
+    "开发中策略/全球轮动/第三批十策略现金轮动_20261207/verify_historical_reproduction.py": "1a1c58e1d61dd6ec7927e8b2c22c89e4f5ae3f231e0d36be71c34c42c006ce83",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "开发中策略/趋势策略研究_2017至2025/market.py": "42034d7882d2a7a5d3695160fdbd63928185e249e9d514da141764698a45b3a4"
+  }
+}

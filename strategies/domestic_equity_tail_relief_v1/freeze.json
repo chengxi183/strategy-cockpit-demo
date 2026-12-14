@@ -1,0 +1,91 @@
+{
+  "strategy_version": "domestic_equity_tail_relief_v1",
+  "registered_on": "2026-12-07",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 268370.08394284826,
+      "units": 3231300.0,
+      "holding": 6,
+      "nav": 5186408.539107281
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 225008.83345605433,
+      "units": 3305800.0,
+      "holding": 6,
+      "nav": 5256436.285281196
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "id": "domestic_equity_tail_relief_v1",
+    "assets": [
+      "510050.SH",
+      "510300.SH",
+      "510500.SH",
+      "159915.SZ",
+      "510880.SH",
+      "159901.SZ",
+      "159949.SZ",
+      "518880.SH",
+      "512100.SH"
+    ],
+    "us_symbols": [],
+    "index_symbols": [],
+    "method": "quality",
+    "signal_kind": "conditional_paths",
+    "initial_cash_cny": 1000000.0,
+    "description": "取沪深300、中证500、创业板的日对数收益等权平均。过去50日的15%分位高于前一个50日，且近50日累计对数收益为正，按50日正动量选择宽基ETF。",
+    "execution": "每 13 个A股交易日复查，以2016-12-30为周期锚，缺合格权益时持黄金ETF。收盘确定目标，下一交易日开盘模拟成交。成交额门槛为20日平均2,000万元，100份整手，双向佣金万0.5且每单最低5元，单边万5滑点，单日2% ADV20容量，买入采用前收上浮5%或4%限价。现金收益为零，初始账户100万元。",
+    "signal_parameters": {
+      "risk": [
+        "510050.SH",
+        "510300.SH",
+        "510500.SH",
+        "159915.SZ",
+        "510880.SH",
+        "159901.SZ",
+        "159949.SZ",
+        "512100.SH"
+      ],
+      "defense": [
+        "518880.SH"
+      ],
+      "model": "negative_tail",
+      "window": 50,
+      "clock": 13,
+      "offset": 0,
+      "active_defense": false
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股主动迭代_20261207/ETF路径冻结选择.md": "8243cc7dc1507ffb0a175b33866b7ec94d251a875060cdafa82c32c9cede29e4",
+    "开发中策略/A股主动迭代_20261207/ETF路径与风格预登记.md": "5eadbf6bd16e5c473505f05df98c868f7549402cab6e75fc656533db2175952f",
+    "开发中策略/A股主动迭代_20261207/etf_path_search.py": "b5df9a4b87b17f1db0d60271b9970a0272853c169773f8038c1416b09b515448",
+    "开发中策略/A股主动迭代_20261207/etf_validation.py": "2f1cd973b66ded0f81511a7b5fba301a5499062eaf58ef0534a141d282a19a5a",
+    "策略研究流水线_本地版/etf_paths.py": "7da92e1f7ad1d8237cc1919480c28438d43797f2629a0532b8c93760b241df06",
+    "策略研究流水线_本地版/etf_diversification.py": "f76d9189eb64e267d32094f9d8134f1c9ec7c19579a42827d824d545aa908119",
+    "开发中策略/趋势策略研究_2017至2025/ETF趋势续研/portfolio_ledger.py": "8319a7a46f562bc8aba4d69fb63d75ef90dc6305f4dda39e2340168d3c99799c",
+    "策略研究流水线_本地版/strategies/domestic_equity_tail_relief_v1/历史近邻.csv": "36332f2dea5c7133db6c567923657cafb54108e9577fe7d1a42989fb87a7bb0c",
+    "策略研究流水线_本地版/strategies/domestic_equity_tail_relief_v1/历史账户.csv": "1dfd845dd6b11350d9f441cb6f69f5a7e853e63c1086651988e3eadb0dbede95",
+    "策略研究流水线_本地版/strategies/domestic_equity_tail_relief_v1/历史净值.csv": "b85947e4b2c848934eab351b1177424050ecc122694d9efd074997896d1063c1",
+    "策略研究流水线_本地版/strategies/domestic_equity_tail_relief_v1/历史逐笔.csv": "d3ea0dd32379796d40579614a8e498cd361730337f4d6ce053aa9f96a5698dc9",
+    "策略研究流水线_本地版/strategies/domestic_equity_tail_relief_v1/historical_state.json": "926c0e226f8d3d993ddc5e0afdaceea41ec98d7a639fdfbfae08b94b4d6f621a",
+    "策略研究流水线_本地版/strategies/domestic_equity_tail_relief_v1/profile.json": "30de47b67e3abb74b691b6bd5680928b990bd3dc12ff7987bdd67532704af6a6",
+    "策略研究流水线_本地版/strategies/domestic_equity_tail_relief_v1/历史评审.md": "8497819d67e96f4faeaa9c0a41355c7a0cc4ea2e6d3f56b88d8d2429948db368"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  }
+}

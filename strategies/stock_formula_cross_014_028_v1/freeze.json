@@ -1,0 +1,97 @@
+{
+  "strategy_version": "stock_formula_cross_014_028_v1",
+  "registered_on": "2026-12-05",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 19015522.714695595,
+      "nav": 19015522.714695595,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 18871429.530841116,
+      "nav": 18871429.530841116,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "version": "stock_formula_cross_014_028_v1",
+    "model": "cross_014_028",
+    "fields": [
+      "alpha101_014",
+      "gtja191_028"
+    ],
+    "directions": [
+      1,
+      1
+    ],
+    "weight": 0.26,
+    "pool": "small",
+    "gate": "season",
+    "step": 9,
+    "seats": 9,
+    "cap": 0.96,
+    "market_cap_cny": [
+      400000000.0,
+      10000000000.0
+    ],
+    "minimum_adv": 15000000.0,
+    "nearby": 7,
+    "coverage": {
+      "alpha101_014": {
+        "cells": 8789833,
+        "minimum": 2189,
+        "history_sha256": "93b33b3d4d8eee0baf9d97b846c1fc1177a68a9cc972aa8c33a8889068e51ffc"
+      },
+      "gtja191_028": {
+        "cells": 8779621,
+        "minimum": 2190,
+        "history_sha256": "bcc5c53879d47207f2a81c71405ee65abe4ed40474a801411d35f02d5d750378"
+      }
+    },
+    "year_end_plan": [],
+    "previous_corr": 0.6584655144883831,
+    "previous_version": "stock_unlock_supply_absorption_v1",
+    "execution": "市值 4–100 亿元，近 20 日均成交额至少 1500 万元。开仓条件为 2、3、5、7、8、10、11 月。每 9 个交易日复查，最多 9 席，目标仓位 96%。信号次日开盘撮合，采用驾驶舱双档限价、费用和成交约束。",
+    "formulas": {
+      "alpha101_014": "((-1 * rank(delta(returns, 3))) * correlation(open, volume, 10))",
+      "gtja191_028": "3*SMA((CLOSE-TSMIN(LOW,9))/(TSMAX(HIGH,9)-TSMIN(LOW,9))*100,3,1)-2*SMA(SMA((CLOSE-TSMIN(LOW,9))/(MAX(HIGH,9)-TSMAX(LOW,9))*100,3,1),3,1)"
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股双Alpha因子_20261205/研究方案.md": "4db666d059931de49dace9e15f2912fa13a99476a728233ebb07ca5f4fe3fc6e",
+    "开发中策略/A股双Alpha因子_20261205/formula_research.py": "f7c503e4dd654afd03cfd3577dda8f3c7478fab9beaf1f2f4393f98a5d036c43",
+    "开发中策略/A股双Alpha因子_20261205/formula_alpha_rules.py": "48c163c8b9e55d3539ab74de3667edbe8605e86601de747609e37b07bd227152",
+    "开发中策略/A股双Alpha因子_20261205/verify.py": "7a00b76f663a784e42f557c244896e2dab20c25b0b41e5f1f4343bdcd4573813",
+    "开发中策略/A股双Alpha因子_20261205/历史输入审计.json": "3589cef453564222072946e5c36eb2e05aeb23c626efe4312631caa876267df8",
+    "开发中策略/A股双Alpha因子_20261205/冻结名单.json": "d72eb22e32942ac8282a268e719d6a007ac2e5a2b9deb89e133e3228d0b00484",
+    "开发中策略/A股双Alpha因子_20261205/同批历史相关.csv": "4d4a44b52a4ca174071a51fd34538a9fd393929c21dcef034c02060b7fbf2994",
+    "策略研究流水线_本地版/stock_formula_alpha_forward.py": "cc183e8e3eb9ed99593e22343809eca51bd9c4100f0731b3e5b78fc3ef2fb36f",
+    "策略研究流水线_本地版/collect_formula_alphas.py": "f0e02619f769f3b0c2def2bf7c334a61d67ff65de934a4e8a0e29315bd9a026a",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "开发中策略/A股双Alpha因子_20261205/cross_014_028_qualified.csv": "1b7beaf75e3992d7002f9bfd47e025049dc3e612bbb91e860417f5a8251ac536",
+    "策略研究流水线_本地版/strategies/stock_formula_cross_014_028_v1/历史账户.csv": "ebc9ffb3a5de95f7b6b37b7b31ec77d5a946d6b71b50928fbd8bee666e693fc0",
+    "策略研究流水线_本地版/strategies/stock_formula_cross_014_028_v1/历史净值.csv": "8374583c0376e23491762bbbfdb085aee75ccfbf65e71bff6f94d4edc584110e",
+    "策略研究流水线_本地版/strategies/stock_formula_cross_014_028_v1/历史逐笔.csv": "252659e3e22369e2316c64b16d4e55f2893bc91d5e96a7e5ad24240eb16b5127",
+    "策略研究流水线_本地版/strategies/stock_formula_cross_014_028_v1/historical_state.json": "f261dd33c4929b1ecf5899c85d760d0f6742df8015c3425bc1ce9220ad9adfb1",
+    "策略研究流水线_本地版/strategies/stock_formula_cross_014_028_v1/profile.json": "d04c8af618ab0dc975831e566ba81ff6dc9b02809f3a8285a937b2c03d1a44c2",
+    "策略研究流水线_本地版/strategies/stock_formula_cross_014_028_v1/历史评审.md": "ab8a1c9eb891eb2b4f7df0d047f90473ee07c160d46c27c181e692c0b1e194ce"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-05T10:58:21+08:00"
+}

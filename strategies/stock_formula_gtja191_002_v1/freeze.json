@@ -1,0 +1,259 @@
+{
+  "strategy_version": "stock_formula_gtja191_002_v1",
+  "registered_on": "2026-12-05",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 3762265.9829720636,
+      "nav": 8752695.32311331,
+      "positions": {
+        "BJ920833": {
+          "units": 221394.03894714484,
+          "pending": false,
+          "cost": 406008.55981384276,
+          "entry": "2025-12-22",
+          "last_close": 1.7418004274368284
+        },
+        "BJ920090": {
+          "units": 655353.2865266349,
+          "pending": false,
+          "cost": 590548.0472698974,
+          "entry": "2025-12-22",
+          "last_close": 0.8584842681884766
+        },
+        "BJ920370": {
+          "units": 433449.7319308446,
+          "pending": false,
+          "cost": 270089.90041786194,
+          "entry": "2025-12-22",
+          "last_close": 0.6093710660934448
+        },
+        "BJ920634": {
+          "units": 211225.48746635616,
+          "pending": false,
+          "cost": 591376.7072570801,
+          "entry": "2025-12-22",
+          "last_close": 2.6613070964813232
+        },
+        "BJ920023": {
+          "units": 466201.46354231273,
+          "pending": false,
+          "cost": 594575.3023338318,
+          "entry": "2025-12-22",
+          "last_close": 1.3161712884902954
+        },
+        "BJ920275": {
+          "units": 179887.70183233684,
+          "pending": false,
+          "cost": 225540.29624633788,
+          "entry": "2025-12-22",
+          "last_close": 1.1620569229125977
+        },
+        "BJ920580": {
+          "units": 168066.86106309475,
+          "pending": false,
+          "cost": 591052.4713682556,
+          "entry": "2025-12-22",
+          "last_close": 3.4083118438720703
+        },
+        "BJ920375": {
+          "units": 254038.89527185555,
+          "pending": false,
+          "cost": 400067.7861373901,
+          "entry": "2025-12-22",
+          "last_close": 1.5023056268692017
+        },
+        "SZ002207": {
+          "units": 919719.5614902991,
+          "pending": false,
+          "cost": 591270.6322457886,
+          "entry": "2025-12-22",
+          "last_close": 0.6485030055046082
+        },
+        "BJ920718": {
+          "units": 90805.55782259475,
+          "pending": false,
+          "cost": 239360.34193450928,
+          "entry": "2025-12-22",
+          "last_close": 2.46549916267395
+        },
+        "BJ920204": {
+          "units": 120434.74549053812,
+          "pending": false,
+          "cost": 358891.87208862306,
+          "entry": "2025-12-22",
+          "last_close": 2.8739640712738037
+        },
+        "BJ920118": {
+          "units": 198566.81071864188,
+          "pending": false,
+          "cost": 287120.5017132568,
+          "entry": "2025-12-22",
+          "last_close": 1.3716838359832761
+        }
+      }
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 3466313.882524066,
+      "nav": 8377585.135347333,
+      "positions": {
+        "BJ920833": {
+          "units": 223270.25961618844,
+          "pending": false,
+          "cost": 409449.31032073975,
+          "entry": "2025-12-22",
+          "last_close": 1.7418004274368286
+        },
+        "BJ920090": {
+          "units": 633902.6710534155,
+          "pending": false,
+          "cost": 571218.5965127563,
+          "entry": "2025-12-22",
+          "last_close": 0.8584842681884766
+        },
+        "BJ920370": {
+          "units": 438205.4499927818,
+          "pending": false,
+          "cost": 273053.2692312241,
+          "entry": "2025-12-22",
+          "last_close": 0.6093710660934448
+        },
+        "BJ920634": {
+          "units": 203941.84996751632,
+          "pending": false,
+          "cost": 570984.4070068359,
+          "entry": "2025-12-22",
+          "last_close": 2.6613070964813232
+        },
+        "BJ920023": {
+          "units": 450063.72057354037,
+          "pending": false,
+          "cost": 573993.8495607376,
+          "entry": "2025-12-22",
+          "last_close": 1.3161712884902954
+        },
+        "BJ920275": {
+          "units": 181386.76601427296,
+          "pending": false,
+          "cost": 227419.79871505738,
+          "entry": "2025-12-22",
+          "last_close": 1.1620569229125977
+        },
+        "BJ920580": {
+          "units": 162406.5781775501,
+          "pending": false,
+          "cost": 571146.559120102,
+          "entry": "2025-12-22",
+          "last_close": 3.4083118438720703
+        },
+        "BJ920375": {
+          "units": 256648.88392190885,
+          "pending": false,
+          "cost": 404178.0716114044,
+          "entry": "2025-12-22",
+          "last_close": 1.5023056268692017
+        },
+        "SZ002207": {
+          "units": 888910.0972716414,
+          "pending": false,
+          "cost": 571463.799651947,
+          "entry": "2025-12-22",
+          "last_close": 0.6485030055046082
+        },
+        "BJ920718": {
+          "units": 91423.28270574166,
+          "pending": false,
+          "cost": 240988.64358032227,
+          "entry": "2025-12-22",
+          "last_close": 2.46549916267395
+        },
+        "BJ920204": {
+          "units": 121669.97364941543,
+          "pending": false,
+          "cost": 362572.8143664551,
+          "entry": "2025-12-22",
+          "last_close": 2.8739640712738037
+        },
+        "BJ920118": {
+          "units": 200207.85874111,
+          "pending": false,
+          "cost": 289493.39842163085,
+          "entry": "2025-12-22",
+          "last_close": 1.3716838359832764
+        }
+      }
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "version": "stock_formula_gtja191_002_v1",
+    "model": "gtja191_002",
+    "fields": [
+      "gtja191_002"
+    ],
+    "directions": [
+      -1
+    ],
+    "weight": 0.26,
+    "pool": "tiny",
+    "gate": "smalltrend",
+    "step": 9,
+    "seats": 12,
+    "cap": 0.84,
+    "market_cap_cny": [
+      400000000.0,
+      5000000000.0
+    ],
+    "minimum_adv": 10000000.0,
+    "nearby": 3,
+    "coverage": {
+      "gtja191_002": {
+        "cells": 8810140,
+        "minimum": 2225,
+        "history_sha256": "e86c7afdea7f56b888cbe9c0eef38ea680a5ddecdc1f6c038817cf57f122c765"
+      }
+    },
+    "year_end_plan": [],
+    "previous_corr": 0.7153689390313286,
+    "previous_version": "stock_multifactor_asset_efficiency_v1",
+    "execution": "市值 4–50 亿元，近 20 日均成交额至少 1000 万元。开仓条件为 小盘趋势。每 9 个交易日复查，最多 12 席，目标仓位 84%。信号次日开盘撮合，采用驾驶舱双档限价、费用和成交约束。",
+    "formulas": {
+      "gtja191_002": "(-1*DELTA((((CLOSE-LOW)-(HIGH-CLOSE))/(HIGH-LOW)),1))"
+    }
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股双Alpha因子_20261205/研究方案.md": "4db666d059931de49dace9e15f2912fa13a99476a728233ebb07ca5f4fe3fc6e",
+    "开发中策略/A股双Alpha因子_20261205/formula_research.py": "f7c503e4dd654afd03cfd3577dda8f3c7478fab9beaf1f2f4393f98a5d036c43",
+    "开发中策略/A股双Alpha因子_20261205/formula_alpha_rules.py": "48c163c8b9e55d3539ab74de3667edbe8605e86601de747609e37b07bd227152",
+    "开发中策略/A股双Alpha因子_20261205/verify.py": "7a00b76f663a784e42f557c244896e2dab20c25b0b41e5f1f4343bdcd4573813",
+    "开发中策略/A股双Alpha因子_20261205/历史输入审计.json": "3589cef453564222072946e5c36eb2e05aeb23c626efe4312631caa876267df8",
+    "开发中策略/A股双Alpha因子_20261205/冻结名单.json": "d72eb22e32942ac8282a268e719d6a007ac2e5a2b9deb89e133e3228d0b00484",
+    "开发中策略/A股双Alpha因子_20261205/同批历史相关.csv": "4d4a44b52a4ca174071a51fd34538a9fd393929c21dcef034c02060b7fbf2994",
+    "策略研究流水线_本地版/stock_formula_alpha_forward.py": "cc183e8e3eb9ed99593e22343809eca51bd9c4100f0731b3e5b78fc3ef2fb36f",
+    "策略研究流水线_本地版/collect_formula_alphas.py": "f0e02619f769f3b0c2def2bf7c334a61d67ff65de934a4e8a0e29315bd9a026a",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "开发中策略/A股双Alpha因子_20261205/gtja191_002_qualified.csv": "277db4b2ad5b644f602b2cc87704d395e2a712de6361096be14489e25e96e1b4",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_002_v1/历史账户.csv": "d1d9e393fab1c3741553461b6cb523781f5b8a470c83b360445079cad2da6c46",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_002_v1/历史净值.csv": "e2480fcf6e13ecf0ecccdf3e051d7fd1d2b4f9a5769ffedf5648c34bc2c6c96a",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_002_v1/历史逐笔.csv": "b30045bb215484c782dcdd6799c3e8e9a301187b1c709472d9f5af1b84cc1352",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_002_v1/historical_state.json": "b08eae91386411355c5c0bb635ebfbe868f1726526a2ccbffbdf3836258be0bf",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_002_v1/profile.json": "bd58570467899be7426d3ce6ed4dbf0f7f3412678c3ee470eae18a9622d4520a",
+    "策略研究流水线_本地版/strategies/stock_formula_gtja191_002_v1/历史评审.md": "4a18be0a4cf0b19c3bea9c675f8fc3dff0299e34e38c04f25daf49a6ff313de7"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-05T10:58:21+08:00"
+}

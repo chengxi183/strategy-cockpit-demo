@@ -1,0 +1,65 @@
+{
+  "strategy_version": "stock_low_abnormal_amount_v2",
+  "registered_on": "2026-12-08",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 4935336.339364628,
+      "nav": 4935336.339364628,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 5004699.447437589,
+      "nav": 5004699.447437589,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "forward_evaluation": "frozen_replay",
+  "rules": {
+    "factor": "low_abnormal_amount",
+    "window": 8,
+    "step": 8,
+    "seats": 9,
+    "cap": 0.9,
+    "phase": 0,
+    "market_cap_cny": [
+      1500000000.0,
+      10000000000.0
+    ],
+    "minimum_adv": 15000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "execution": "历史账户采用次日开盘、前收上浮5%/4%、100股整手、2% ADV20容量及现行股票费用。",
+    "universe": "排除科创板和北交所"
+  },
+  "files_sha256": {
+    "开发中策略/A股个股收益来源扩展_20261202/more_trading_accounts.csv": "b3d6c1db2d129a1bb87aeaf255943d29374070f313d4d9877278e9e79e0de4ef",
+    "开发中策略/A股个股收益来源扩展_20261202/more_trading_qualified.csv": "de408bc858f27c7fc56d8065bbb39ed3e6a4acbdd1efd602b97982461b26e4ad",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v2/历史账户.csv": "78877d95ff83afff94e1c57593134f7abff39771aedb2c77ab6e5a5a54cebf10",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v2/历史净值.csv": "2f556b48e9517c1c3eb991cbe589a78ce9bb815bd701abd0075b3518c771b47d",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v2/期末账户复核.json": "1d366dfac67022175aa2521c55c496dd849a862692572bb5ad671d619d8760a3",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v2/历史评审.md": "1e82fd6be058d6c786a07057c2de25fa08f3588372f55ab2ce160669166ae034",
+    "策略研究流水线_本地版/strategies/stock_low_abnormal_amount_v2/profile.json": "c07fdc6f3491b108252ade76af3163c8966049d0e03843b5c9e1063226380ad6",
+    "策略研究流水线_本地版/stock_new_batch_forward.py": "8e3a06fa3ae2039a86fb868cef0013e302e64d6235bbc94c3100e41ad480f63f",
+    "策略研究流水线_本地版/stock_dual_limit_ledger.py": "a9eba29e387c8f11fb7c36763349c04e0a12514d3636c4dca0416ca31aef254a",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d"
+  },
+  "parent_version": "stock_low_abnormal_amount_v1",
+  "historical_end_states_verified": true,
+  "year_end_plan": []
+}

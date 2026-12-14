@@ -1,0 +1,106 @@
+{
+  "strategy_version": "stock_trend_broker_attention_v1",
+  "registered_on": "2026-12-04",
+  "historical_sample": [
+    "2017-01-01",
+    "2025-12-31"
+  ],
+  "historical_clean_oos": false,
+  "historical_end_states": {
+    "5": {
+      "date": "2025-12-31",
+      "cash": 5463229.1469822,
+      "nav": 5463229.1469822,
+      "positions": {}
+    },
+    "4": {
+      "date": "2025-12-31",
+      "cash": 5436887.479667481,
+      "nav": 5436887.479667481,
+      "positions": {}
+    }
+  },
+  "research_only": true,
+  "production_authorized": false,
+  "rules": {
+    "name": "broker_attention_confirmed",
+    "width": 24,
+    "pool": "small",
+    "weight": "332",
+    "gate": "season",
+    "step": 16,
+    "seats": 6,
+    "cap": 0.92,
+    "rule": "broker_attention_confirmed:24:65:quiet:small:332:season:16:6:0.92",
+    "market_cap_cny": [
+      1200000000.0,
+      10000000000.0
+    ],
+    "minimum_adv": 15000000.0,
+    "open_months": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      10,
+      11
+    ],
+    "phase": 0,
+    "n": 65,
+    "flavor": "quiet",
+    "nearby": 3,
+    "weight_near": 2,
+    "version": "stock_trend_broker_attention_v1",
+    "label": "分析师关注升温与温和上行",
+    "description": "按近30日研报覆盖数较24个交易日前的增加和65日低波上行强度选股，叠加小市值排序。",
+    "note": "历史收益高于同候选池纯趋势和纯市值排序。全合格池最小市值排序的历史年化更高，回撤也更大。",
+    "cohort": "events",
+    "evidence_dir": "events",
+    "account_dir": "broker",
+    "period": "16",
+    "correlation": 0.5255412790483582,
+    "dependencies": [
+      "开发中策略/A股顺势单策略_20261204/events/预登记.md",
+      "开发中策略/A股顺势单策略_20261204/events/trend_event_replay.py",
+      "开发中策略/A股顺势单策略_20261204/events/trend_event_rules.py",
+      "开发中策略/A股顺势单策略_20261204/events/verify_event_trends.py",
+      "开发中策略/A股顺势单策略_20261204/events/broker_related.csv",
+      "开发中策略/A股顺势单策略_20261204/events/broker/spec.json",
+      "开发中策略/A股顺势单策略_20261204/events/scan_trend_events.py",
+      "开发中策略/A股顺势单策略_20261204/events/flow_audit.json",
+      "开发中策略/A股顺势单策略_20261204/events/flow_qualified.csv"
+    ],
+    "execution": "总市值 12–100 亿元，20日均成交额至少 1500 万元。每 16 个交易日复查，最多 6 席，目标仓位 92%。允许在2、3、5、7、8、10、11月开仓。收盘确定计划，次日开盘撮合，旧仓到期退出，卖出受阻续挂。前收上浮5%或4%买入保护，整百股，单票2% ADV20。双向佣金万3且每笔最低5元、单边万5滑点、卖出按当期印花税。"
+  },
+  "forward_model": {
+    "type": "fixed"
+  },
+  "files_sha256": {
+    "开发中策略/A股顺势单策略_20261204/冻结名单.json": "85743dbac552dbe304c1bc7817493eb45400ccd6f02e99a4c914501699d7de9f",
+    "开发中策略/A股顺势单策略_20261204/register_trend.py": "9afe05fa622c3ff69b386836befbef5034a0d681838a1a6e534cee6a6611029d",
+    "策略研究流水线_本地版/stock_single_trend_forward.py": "01215b05cb03eac5746965591889ac30d94b024cd651795b68aa66411882f874",
+    "策略研究流水线_本地版/buyback_forward.py": "31ed61118bc208bce9892f5e64826a394414867b6ab3c6eb5018249b42da5412",
+    "策略研究流水线_本地版/buyback_account.py": "99a3b86cf3f0c1e05826454332ff29e4c03c4fa6531470ed736bb663716e1c6d",
+    "开发中策略/A股顺势单策略_20261204/events/预登记.md": "d4f75e8debf85b1b959de2356cbc4b6c430403ae98b3bb4cae1ccf03937bb774",
+    "开发中策略/A股顺势单策略_20261204/events/trend_event_replay.py": "3f2fcbebcf780ce0a94527662da4fb6bce268918f5a4a9cb3180e4e3b0e7aca5",
+    "开发中策略/A股顺势单策略_20261204/events/trend_event_rules.py": "82c14bc4ed2c4389ba4c4fc35c4c5d7b68e03e39879dfc84f3df1e4018dca852",
+    "开发中策略/A股顺势单策略_20261204/events/verify_event_trends.py": "811d5b461e76ae018289960bb4ff108a068b215a7af7a732fda3d010d18f1d28",
+    "开发中策略/A股顺势单策略_20261204/events/broker_related.csv": "c73fe64f13461678938c522fea555a78a993fcc5a20e9e933d395f209690f152",
+    "开发中策略/A股顺势单策略_20261204/events/broker/spec.json": "9109035df14fc80d56dd2e6cb9dc971e4d5b6470f8cfd8e976a0c2411374b62c",
+    "开发中策略/A股顺势单策略_20261204/events/scan_trend_events.py": "71a88ebe94c325828fed70cb6da4b3692274fa55ab394891cb0e2dfac2cc8c7c",
+    "开发中策略/A股顺势单策略_20261204/events/flow_audit.json": "eaf2b21673dc9942e9ca9d6cbe25147d6ebc1f42881c9ea0533b7d3770886f57",
+    "开发中策略/A股顺势单策略_20261204/events/flow_qualified.csv": "062434365e4ad4289d8cb38bb8f2fcd64d921521aa65a43d6864feb7844cd59a",
+    "策略研究流水线_本地版/strategies/stock_trend_broker_attention_v1/历史账户.csv": "aa37eaa0a1bc70aa6e132bb1747ad413a075bbf3db13947ae2533f3ec92dd544",
+    "策略研究流水线_本地版/strategies/stock_trend_broker_attention_v1/历史净值.csv": "492e17547bc82776db07e0bb2b46bf359588e137e496dbc31f2236d2ee601d7c",
+    "策略研究流水线_本地版/strategies/stock_trend_broker_attention_v1/历史逐笔.csv": "a356ad1959f443822e480f2fb3c9a165a7dbe3fe6326d76f053d9f53c3181c3e",
+    "策略研究流水线_本地版/strategies/stock_trend_broker_attention_v1/historical_state.json": "bb3b3c7bb289741c39d510118601b8fb3a8d951faeda3ccff2472582ca102d84",
+    "策略研究流水线_本地版/strategies/stock_trend_broker_attention_v1/profile.json": "593f725dd6a69c43cb7e67261d113dd9ce62be3073ff47c86b50c426f4035629",
+    "策略研究流水线_本地版/strategies/stock_trend_broker_attention_v1/历史评审.md": "3c13569ce31b338875b18231131424c1865003c10a50fec6bf9a5f608229222a"
+  },
+  "forward_evaluation": {
+    "history_cutoff": "2025-12-31",
+    "status_at_freeze": "AWAITING_DATA"
+  },
+  "registered_at": "2026-12-04T23:53:02+08:00"
+}
